@@ -1681,10 +1681,15 @@
     .kwfield:active { cursor: grabbing; }
     .kwfield-canvas { position: absolute; left: 0; top: 0; display: grid; gap: 14px; transform-origin: 0 0; will-change: transform; }
     .kwf-box { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(45,62,130,.16); user-select: none; -webkit-user-select: none; }
-    .kwf-box .kwf-motif { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-    .kwf-box .kwf-motif svg { height: 88%; width: auto; max-width: 90%; filter: drop-shadow(0 4px 10px rgba(15,23,42,.10)); }
-    .kwf-box .kwf-motif img { height: 86%; width: auto; max-width: 90%; display: block; }
+    .kwf-box .kwf-motif { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; padding-bottom: 34px; box-sizing: border-box; }
+    .kwf-box .kwf-motif svg { height: 82%; width: auto; max-width: 92%; filter: drop-shadow(0 3px 7px rgba(15,23,42,.30)); }
+    .kwf-box .kwf-motif img { height: 82%; width: auto; max-width: 92%; display: block; filter: drop-shadow(0 3px 8px rgba(15,23,42,.25)); }
     .kwf-box .kwf-name { position: absolute; left: 14px; bottom: 12px; right: 10px; font-size: 16px; font-weight: 700; line-height: 1.2; text-shadow: 0 1px 6px rgba(15,23,42,.28); z-index: 2; pointer-events: none; }
+    .kwfs-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .kwfs-head-row .kwfs-sellers-title { margin-top: 0; }
+    .kwfs-sellers-row { margin-top: 32px; }
+    .kwfs-seeall { flex: none; font-size: 12.5px; font-weight: 700; color: #1d4ed8; background: none; border: none; cursor: pointer; font-family: inherit; padding: 4px 2px; }
+    .kwfs-seeall:active { opacity: .55; }
 
     @media (prefers-reduced-motion: reduce) {
       .dir-slide { animation: none !important; opacity: 0; }
@@ -1702,7 +1707,7 @@
     .kwf-box .kwf-motif { overflow: hidden; }
     .kwf-box .kwf-motif::after {
       content: ''; position: absolute; inset: -12% -35%; pointer-events: none;
-      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.38) 50%, transparent 58%);
+      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.20) 50%, transparent 58%);
       transform: translateX(-130%) skewX(-10deg);
       animation: kwfShine 7s ease-in-out infinite; animation-delay: var(--shd, 0s);
     }
@@ -5084,7 +5089,7 @@
             <div class="min-w-0 flex-1">
               <p class="font-bold text-slate-900 text-sm truncate">${kwfsEsc(hero.p.name)}</p>
               <p class="text-xs text-slate-500 truncate">$10.00 · Sold by Kosher Shop</p>
-              <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">Kosher Shop · Every item $10.00 · Ships from AliExpress</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">Kosher Shop · Every item $10.00</p>
             </div>
             <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-blue-50 text-blue-700 shrink-0">Featured</span>
           </button>
@@ -7472,12 +7477,50 @@ const KW_TOOLS = {
         </div>
         <div class="kwfs-pillrow">${['All'].concat(cat.chips || []).map(s => `<button type="button" class="kwfs-pill${kwfsView.strip === s ? ' active' : ''}" data-kwfs-pill="${kwfsEsc(s)}" onclick="kwfsSetCategory('${kwfsEsc(s)}')">${s === 'All' ? 'All Categories' : kwfsEsc(s)}</button>`).join('')}</div>
         ${kwfsItemsHtml(cat.key)}
-        <h3 class="kwfs-prod-title kwfs-sellers-title">Sellers</h3>
+        <div class="kwfs-head-row kwfs-sellers-row"><h3 class="kwfs-prod-title kwfs-sellers-title">Sellers</h3><button type="button" class="kwfs-seeall" onclick="kwfsSeeAll('sellers')">See All</button></div>
         <div class="kwfs-vgrid" id="kwfsVendorGrid"></div>
         <p class="kwfs-empty hidden" id="kwfsEmptyNote">No sample vendors match — try another filter or search.</p>`;
       renderKwfsItems();
       renderKwfsVendorGrid();
       kwfsInitSearch(true);
+    }
+
+    function kwfsBackToCategory() { renderKwfsView(); }
+
+    // "See All" pages: the full selection for a category on one clean
+    // grid page (all products, or all sellers), in the same card style.
+    function kwfsSeeAll(kind) {
+      const cat = kwfsCat(kwfsView.key);
+      const root = document.getElementById('kwfsViewRoot');
+      if (!cat || !root) return;
+      const head = `
+        <button type="button" class="kwshop-back" onclick="kwfsBackToCategory()">${KWFS_BACK_SVG}<span>Back to ${kwfsEsc(cat.name)}</span></button>
+        <div class="kwfs-vhead">
+          <img class="kwfs-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
+          <div><h3 class="kwfs-vtitle">${kind === 'items' ? 'All ' + kwfsEsc(cat.name) : 'All Sellers'}</h3><p class="kwfs-vsubtitle">${kwfsEsc(cat.subtitle)}</p></div>
+          ${kind === 'sellers' ? '<span class="kwfs-demo-badge">Sample vendors \u2014 demo</span>' : ''}
+        </div>`;
+      if (kind === 'items') {
+        const block = KWFS_PRODUCTS[cat.key];
+        const items = block && block.items ? block.items : [];
+        root.innerHTML = head + (items.length ? `<div class="kwfs-items-grid" style="margin-top:16px">${items.map((p, idx) => `
+          <article class="kwfs-prod kwfs-item" role="button" tabindex="0" aria-label="${kwfsEsc(p.name)}" onclick="kwfsOpenItem('${cat.key}', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwfsOpenItem('${cat.key}', ${idx});}">
+            <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
+            <h4 class="kwfs-item-name">${kwfsEsc(p.shortName || p.name)}</h4>
+            <p class="kwfs-item-price">${kwfsEsc(p.price)}</p>
+          </article>`).join('')}</div>` : '<p class="kwfs-empty" style="margin-top:16px">No products in this section yet.</p>');
+      } else {
+        const list = kwfsVendorList(cat);
+        root.innerHTML = head + `<div class="kwfs-vgrid" style="margin-top:16px">${list.map((v, vi) => `
+          <div class="kwfs-vbox${vi === list.length - 1 ? ' kwfs-vbox-wide' : ''}" data-kwfs-vendor="${v.id}" onclick="kwfsOpenVendor('${cat.key}',${v.idx})">
+            <span class="kwfs-sample">Sample</span>
+            <div class="kwfs-vmark"><span class="kwfs-vavatar">${kwfsEsc(kwfsInitials(v.name))}</span></div>
+            <p class="kwfs-vname">${kwfsEsc(v.name)}</p>
+            <p class="kwfs-vspec">${kwfsEsc(v.spec)}</p>
+            <div class="kwfs-vfoot"><span class="kwfs-vtag" style="background:${cat.tagBg};color:${cat.tagColor}">${kwfsEsc(v.cat)}</span><button type="button" class="kwfs-vplus" aria-label="Open ${kwfsEsc(v.name)}" onclick="event.stopPropagation(); kwfsOpenVendor('${cat.key}',${v.idx})">+</button></div>
+          </div>`).join('')}</div>`;
+      }
+      try { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
     }
 
     // Section items block (real, priced products) — rendered FIRST in the
@@ -7490,7 +7533,7 @@ const KW_TOOLS = {
       if (!block || !block.items || !block.items.length) return '';
       return `
       <div class="kwfs-prod-wrap" style="margin-top:22px">
-        <h3 class="kwfs-prod-title">Featured ${kwfsEsc(kwfsCat(key).name)}</h3>
+        <div class="kwfs-head-row"><h3 class="kwfs-prod-title">Featured ${kwfsEsc(kwfsCat(key).name)}</h3><button type="button" class="kwfs-seeall" onclick="kwfsSeeAll('items')">See All</button></div>
         <p class="kwfs-prod-src">${kwfsEsc(block.note)}</p>
         <div class="kwfs-items-grid" id="kwfsItemsGrid"></div>
         <p class="kwfs-empty hidden" id="kwfsItemsEmptyNote">No items match this filter — try another filter or search.</p>
@@ -7797,11 +7840,12 @@ const KW_TOOLS = {
     function kwfsSetSiteQuery(q) { kwfsView.query = q; renderKwfsSiteList(); }
 
     // ---------------------------------------------------------
-    // KOSHER SHOP \u2014 two $10 sections listed inside \u05e1 Websites
-    // (owner go-live order, 2026-12-20). Real items sourced on
-    // AliExpress, every item listed at a flat $10.00. Storefront
-    // name: Kosher Shop. Sold by Kosher Shop \u00b7 Ships from
-    // AliExpress. Buy buttons open the item's AliExpress listing.
+    // ---------------------------------------------------------
+    // KOSHER SHOP — two $10 sections listed inside ס Websites
+    // (owner go-live order, 2026-12-20). Every item listed at a
+    // flat $10.00. Storefront name: Kosher Shop. Sold by Kosher
+    // Shop. Buy buttons open the item’s listing page.
+    // ---------------------------------------------------------
     // ---------------------------------------------------------
     const KWSHOP_SECTIONS = [
       { key: 'exercise', name: 'Exercise Equipment', img: 'assets/kosher-shop/exercise-2.webp' },
@@ -7864,7 +7908,7 @@ const KW_TOOLS = {
             <div class="kwshop-thumbs"><div class="kwshop-thumb"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div></div>
             <div class="kwshop-store" style="margin-top:16px">
               <div class="kwshop-store-logo">K</div>
-              <div><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop • Ships from AliExpress</div></div>
+              <div><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop</div></div>
             </div>
             <h1 class="kwshop-title">${kwfsEsc(p.name)}</h1>
             <div class="kwshop-price">$10.00</div>
@@ -7872,22 +7916,22 @@ const KW_TOOLS = {
             <div class="kwshop-box">
               <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(-1)" aria-label="Decrease quantity">−</button><span class="kwshop-qtyval" id="kwshopQtyVal">1</span><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
               <div class="kwshop-row"><span>Item</span><span id="kwshopItemPrice">$10.00</span></div>
-              <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout on AliExpress</span></div>
+              <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout</span></div>
               <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
               <div class="kwshop-divider"></div>
               <div class="kwshop-total"><span>Total</span><span id="kwshopTotal">$10.00</span></div>
               <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
               <a class="kwshop-buy" href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Buy Direct &amp; Checkout</a>
-              <div class="kwshop-secure">🔒 Secure checkout on AliExpress · Sold by Kosher Shop</div>
+              <div class="kwshop-secure">🔒 Secure checkout · Sold by Kosher Shop</div>
             </div>
             <div class="kwshop-details" id="kwshopDetails">
               <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwshopDetails').classList.toggle('open')">Product Details <span class="chev">▾</span></button>
               <div class="kwshop-details-body">
                 <div class="kwshop-drow"><span>Section</span><span>${kwfsEsc(sec.name)}</span></div>
                 <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
-                <div class="kwshop-drow"><span>Ships from</span><span>AliExpress</span></div>
+                <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
                 <div class="kwshop-drow"><span>Listed price</span><span>$10.00 (before tax &amp; shipping)</span></div>
-                <div class="kwshop-drow"><span>View on AliExpress</span><span><a href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Open listing →</a></span></div>
+                <div class="kwshop-drow"><span>View item</span><span><a href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Open →</a></span></div>
               </div>
             </div>`;
     }
@@ -7923,7 +7967,7 @@ const KW_TOOLS = {
         <button type="button" class="kwshop-back" onclick="kwfsOpenWebsites()">${KWFS_BACK_SVG}<span>Back to ס Websites</span></button>
         <div class="kwfs-vhead">
           <img class="kwfs-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
-          <div><h3 class="kwfs-vtitle">${kwfsEsc(sec.name)}</h3><p class="kwfs-vsubtitle">Kosher Shop · Every item $10.00 · Ships from AliExpress</p></div>
+          <div><h3 class="kwfs-vtitle">${kwfsEsc(sec.name)}</h3><p class="kwfs-vsubtitle">Kosher Shop · Every item $10.00</p></div>
         </div>
         <div class="kwfs-shopsearch">${KWFS_MAG_SVG}<input type="text" id="kwshopSearch" placeholder="Search ${kwfsEsc(sec.name.toLowerCase())}…" oninput="kwshopFilterItems('${key}', this.value)" autocomplete="off"></div>
         <div class="kwshop-split">
@@ -8675,30 +8719,31 @@ updateCaret();
 
     /* ---------- Featured Categories: glass motifs + zoomable field ---------- */
     var KWF_MOTIFS = {
-      realestate: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 47 L48 17 L82 47" stroke="rgba(255,255,255,0.95)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 42 V78 H72 V42" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><rect x="42" y="58" width="12" height="20" fill="rgba(255,255,255,0.45)" stroke="rgba(255,255,255,0.9)" stroke-width="1.6"/><rect x="30" y="50" width="8" height="8" fill="rgba(255,255,255,0.5)"/><rect x="58" y="50" width="8" height="8" fill="rgba(255,255,255,0.5)"/></svg>`,
-      summer: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="16" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><g stroke="rgba(255,255,255,0.95)" stroke-width="3" stroke-linecap="round"><path d="M48 14v9"/><path d="M48 73v9"/><path d="M14 48h9"/><path d="M73 48h9"/><path d="M24 24l6 6"/><path d="M66 66l6 6"/><path d="M72 24l-6 6"/><path d="M30 66l-6 6"/></g></svg>`,
-      music: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M36 68 V28 L60 22 V58" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="28" cy="71" rx="9" ry="6.5" transform="rotate(-16 28 71)" fill="rgba(255,255,255,0.40)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><ellipse cx="52" cy="61" rx="9" ry="6.5" transform="rotate(-16 52 61)" fill="rgba(255,255,255,0.40)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/></svg>`,
-      gifts: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="22" y="42" width="52" height="36" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="17" y="30" width="62" height="13" rx="2" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M48 30 V78" stroke="rgba(255,255,255,0.85)" stroke-width="3"/><ellipse cx="37" cy="21" rx="9" ry="5.5" transform="rotate(-24 37 21)" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><ellipse cx="59" cy="21" rx="9" ry="5.5" transform="rotate(24 59 21)" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/></svg>`,
-      bulk: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 14 L80 30 L48 46 L16 30 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M16 30 L48 46 V82 L16 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M48 46 L80 30 V66 L48 82 Z" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/></svg>`,
-      couches: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="28" y="18" width="40" height="32" rx="10" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="14" y="40" width="16" height="28" rx="8" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="66" y="40" width="16" height="28" rx="8" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="28" y="48" width="40" height="18" rx="6" fill="rgba(255,255,255,0.45)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M30 74 h36" stroke="rgba(255,255,255,0.9)" stroke-width="3" stroke-linecap="round"/></svg>`,
-      appliances: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="32" y="10" width="32" height="76" rx="6" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M32 34 H64" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="57" y="17" width="3.4" height="10" rx="1.7" fill="rgba(255,255,255,0.9)"/><rect x="57" y="42" width="3.4" height="16" rx="1.7" fill="rgba(255,255,255,0.9)"/></svg>`,
-      bags: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M36 38 C36 22 60 22 60 38" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="14" y="36" width="68" height="32" rx="16" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M22 50 H74" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/></svg>`,
-      deals: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M20 20 H52 L78 46 A6 6 0 0 1 78 54 L54 78 A6 6 0 0 1 46 78 L20 52 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><circle cx="33" cy="33" r="5" fill="rgba(255,255,255,0.85)"/></svg>`,
-      messages: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="14" y="26" width="68" height="46" rx="7" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M16 30 L48 54 L80 30" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      chat: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M20 18 H76 A6 6 0 0 1 82 24 V58 A6 6 0 0 1 76 64 H44 L26 80 V64 H20 A6 6 0 0 1 14 58 V24 A6 6 0 0 1 20 18 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M48 30 l3.4 8.6 8.6 3.4 -8.6 3.4 L48 54 l-3.4 -8.6 -8.6 -3.4 8.6 -3.4 Z" fill="rgba(255,255,255,0.85)"/></svg>`,
-      zmanim: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M48 32 V49 L61 56" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="48" r="3.4" fill="rgba(255,255,255,0.95)"/></svg>`,
-      shabbos: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="24" y="14" width="48" height="68" rx="8" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M33 33 l4 4 l7 -8" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 33 H64" stroke="rgba(255,255,255,0.85)" stroke-width="2.6" stroke-linecap="round"/><path d="M33 51 l4 4 l7 -8" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 51 H64" stroke="rgba(255,255,255,0.85)" stroke-width="2.6" stroke-linecap="round"/><path d="M36 68 H64" stroke="rgba(255,255,255,0.85)" stroke-width="2.6" stroke-linecap="round"/></svg>`,
-      cards: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="12" y="24" width="72" height="50" rx="8" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M12 38 H84" stroke="rgba(255,255,255,0.9)" stroke-width="4"/><rect x="20" y="56" width="18" height="6" rx="3" fill="rgba(255,255,255,0.8)"/></svg>`,
-      stocks: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M16 14 V80 H82" stroke="rgba(255,255,255,0.8)" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M22 66 L42 48 L54 56 L76 30" stroke="rgba(255,255,255,0.98)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 28 H78 V42" stroke="rgba(255,255,255,0.98)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      listings: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 84 S22 58 22 38 A26 26 0 0 1 74 38 C74 58 48 84 48 84 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="38" r="10" fill="rgba(255,255,255,0.55)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/></svg>`,
-      exercise: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="10" y="36" width="10" height="24" rx="3" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="22" y="28" width="11" height="40" rx="3" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="63" y="28" width="11" height="40" rx="3" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="76" y="36" width="10" height="24" rx="3" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M33 48 H63" stroke="rgba(255,255,255,0.95)" stroke-width="4" stroke-linecap="round"/></svg>`,
-      clothing: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M34 14 L20 24 C26 30 30 32 33 33 V62 C33 72 40 82 48 82 C56 82 63 72 63 62 V33 C66 32 70 30 76 24 L62 14 A15 15 0 0 1 34 14 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><circle cx="43" cy="74" r="2" fill="rgba(255,255,255,0.95)"/><circle cx="53" cy="74" r="2" fill="rgba(255,255,255,0.95)"/></svg>`,
-      vault: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="24" y="42" width="48" height="38" rx="8" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M34 42 V30 a14 14 0 0 1 28 0 V42" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" fill="none"/><circle cx="48" cy="58" r="5" fill="rgba(255,255,255,0.9)"/><path d="M48 61 v7" stroke="rgba(255,255,255,0.9)" stroke-width="3" stroke-linecap="round"/></svg>`,
-      bakery: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 60 C6 52 10 36 24 31 C36 26.5 60 26.5 72 31 C86 36 90 52 82 60 C76 66 68 64 48 64 C28 64 20 66 14 60 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M31 39 l6 7 M47 37 l6 7 M63 39 l6 7" stroke="rgba(255,255,255,0.9)" stroke-width="2.6" stroke-linecap="round"/><path d="M18 76 H78" stroke="rgba(255,255,255,0.9)" stroke-width="3" stroke-linecap="round"/></svg>`,
-      shopping: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M26 34 H70 L74 76 a5 5 0 0 1 -5 5 H27 a5 5 0 0 1 -5 -5 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M36 34 V27 a12 12 0 0 1 24 0 V34" stroke="rgba(255,255,255,0.95)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="36" cy="43" r="2.4" fill="rgba(255,255,255,0.95)"/><circle cx="60" cy="43" r="2.4" fill="rgba(255,255,255,0.95)"/></svg>`
+      realestate: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 47 L48 17 L82 47" stroke="rgba(255,255,255,1)" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 42 V78 H72 V42" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><rect x="42" y="58" width="12" height="20" fill="rgba(255,255,255,0.77)" stroke="rgba(255,255,255,1)" stroke-width="2.1"/><rect x="30" y="50" width="8" height="8" fill="rgba(255,255,255,0.82)"/><rect x="58" y="50" width="8" height="8" fill="rgba(255,255,255,0.82)"/></svg>`,
+      summer: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="16" fill="rgba(255,255,255,0.67)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><g stroke="rgba(255,255,255,1)" stroke-width="3.9" stroke-linecap="round"><path d="M48 14v9"/><path d="M48 73v9"/><path d="M14 48h9"/><path d="M73 48h9"/><path d="M24 24l6 6"/><path d="M66 66l6 6"/><path d="M72 24l-6 6"/><path d="M30 66l-6 6"/></g></svg>`,
+      music: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M36 68 V28 L60 22 V58" stroke="rgba(255,255,255,1)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="28" cy="71" rx="9" ry="6.5" transform="rotate(-16 28 71)" fill="rgba(255,255,255,0.72)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><ellipse cx="52" cy="61" rx="9" ry="6.5" transform="rotate(-16 52 61)" fill="rgba(255,255,255,0.72)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/></svg>`,
+      gifts: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="22" y="42" width="52" height="36" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="17" y="30" width="62" height="13" rx="2" fill="rgba(255,255,255,0.74)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M48 30 V78" stroke="rgba(255,255,255,0.95)" stroke-width="3.9"/><ellipse cx="37" cy="21" rx="9" ry="5.5" transform="rotate(-24 37 21)" fill="rgba(255,255,255,0.67)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><ellipse cx="59" cy="21" rx="9" ry="5.5" transform="rotate(24 59 21)" fill="rgba(255,255,255,0.67)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/></svg>`,
+      bulk: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 14 L80 30 L48 46 L16 30 Z" fill="rgba(255,255,255,0.74)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 30 L48 46 V82 L16 66 Z" fill="rgba(255,255,255,0.58)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 46 L80 30 V66 L48 82 Z" fill="rgba(255,255,255,0.48)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/></svg>`,
+      couches: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="28" y="18" width="40" height="32" rx="10" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="14" y="40" width="16" height="28" rx="8" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="66" y="40" width="16" height="28" rx="8" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="28" y="48" width="40" height="18" rx="6" fill="rgba(255,255,255,0.77)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M30 74 h36" stroke="rgba(255,255,255,1)" stroke-width="3.9" stroke-linecap="round"/></svg>`,
+      appliances: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="32" y="10" width="32" height="76" rx="6" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M32 34 H64" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="57" y="17" width="3.4" height="10" rx="1.7" fill="rgba(255,255,255,1)"/><rect x="57" y="42" width="3.4" height="16" rx="1.7" fill="rgba(255,255,255,1)"/></svg>`,
+      bags: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M36 38 C36 22 60 22 60 38" stroke="rgba(255,255,255,1)" stroke-width="4.4" fill="none" stroke-linecap="round"/><rect x="14" y="36" width="68" height="32" rx="16" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M22 50 H74" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/></svg>`,
+      deals: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M20 20 H52 L78 46 A6 6 0 0 1 78 54 L54 78 A6 6 0 0 1 46 78 L20 52 Z" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="33" cy="33" r="5" fill="rgba(255,255,255,0.95)"/></svg>`,
+      messages: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="14" y="26" width="68" height="46" rx="7" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M16 30 L48 54 L80 30" stroke="rgba(255,255,255,1)" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      chat: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M20 18 H76 A6 6 0 0 1 82 24 V58 A6 6 0 0 1 76 64 H44 L26 80 V64 H20 A6 6 0 0 1 14 58 V24 A6 6 0 0 1 20 18 Z" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 30 l3.4 8.6 8.6 3.4 -8.6 3.4 L48 54 l-3.4 -8.6 -8.6 -3.4 8.6 -3.4 Z" fill="rgba(255,255,255,0.95)"/></svg>`,
+      zmanim: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="rgba(255,255,255,0.6)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M48 32 V49 L61 56" stroke="rgba(255,255,255,1)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="48" r="3.4" fill="rgba(255,255,255,1)"/></svg>`,
+      shabbos: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="24" y="14" width="48" height="68" rx="8" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M33 33 l4 4 l7 -8" stroke="rgba(255,255,255,1)" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 33 H64" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round"/><path d="M33 51 l4 4 l7 -8" stroke="rgba(255,255,255,1)" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 51 H64" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round"/><path d="M36 68 H64" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round"/></svg>`,
+      cards: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="12" y="24" width="72" height="50" rx="8" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M12 38 H84" stroke="rgba(255,255,255,1)" stroke-width="4.6"/><rect x="20" y="56" width="18" height="6" rx="3" fill="rgba(255,255,255,0.95)"/></svg>`,
+      stocks: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M16 14 V80 H82" stroke="rgba(255,255,255,0.95)" stroke-width="3.1" stroke-linecap="round" fill="none"/><path d="M22 66 L42 48 L54 56 L76 30" stroke="rgba(255,255,255,1)" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 28 H78 V42" stroke="rgba(255,255,255,1)" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      listings: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 84 S22 58 22 38 A26 26 0 0 1 74 38 C74 58 48 84 48 84 Z" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="48" cy="38" r="10" fill="rgba(255,255,255,0.87)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/></svg>`,
+      exercise: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="10" y="36" width="10" height="24" rx="3" fill="rgba(255,255,255,0.82)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="22" y="28" width="11" height="40" rx="3" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="63" y="28" width="11" height="40" rx="3" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><rect x="76" y="36" width="10" height="24" rx="3" fill="rgba(255,255,255,0.82)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M33 48 H63" stroke="rgba(255,255,255,1)" stroke-width="4.6" stroke-linecap="round"/></svg>`,
+      clothing: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M34 14 L20 24 C26 30 30 32 33 33 V62 C33 72 40 82 48 82 C56 82 63 72 63 62 V33 C66 32 70 30 76 24 L62 14 A15 15 0 0 1 34 14 Z" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="43" cy="74" r="2" fill="rgba(255,255,255,1)"/><circle cx="53" cy="74" r="2" fill="rgba(255,255,255,1)"/></svg>`,
+      vault: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="24" y="42" width="48" height="38" rx="8" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6"/><path d="M34 42 V30 a14 14 0 0 1 28 0 V42" stroke="rgba(255,255,255,1)" stroke-width="4.4" fill="none"/><circle cx="48" cy="58" r="5" fill="rgba(255,255,255,1)"/><path d="M48 61 v7" stroke="rgba(255,255,255,1)" stroke-width="3.9" stroke-linecap="round"/></svg>`,
+      bakery: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 60 C6 52 10 36 24 31 C36 26.5 60 26.5 72 31 C86 36 90 52 82 60 C76 66 68 64 48 64 C28 64 20 66 14 60 Z" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 39 l6 7 M47 37 l6 7 M63 39 l6 7" stroke="rgba(255,255,255,1)" stroke-width="3.4" stroke-linecap="round"/><path d="M18 76 H78" stroke="rgba(255,255,255,1)" stroke-width="3.9" stroke-linecap="round"/></svg>`,
+      shopping: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M26 34 H70 L74 76 a5 5 0 0 1 -5 5 H27 a5 5 0 0 1 -5 -5 Z" fill="rgba(255,255,255,0.62)" stroke="rgba(255,255,255,1)" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 34 V27 a12 12 0 0 1 24 0 V34" stroke="rgba(255,255,255,1)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="36" cy="43" r="2.4" fill="rgba(255,255,255,1)"/><circle cx="60" cy="43" r="2.4" fill="rgba(255,255,255,1)"/></svg>`
     };
 
-    var kwf = { scale: 0.9, tx: 0, ty: 0, cols: 5, box: 200, gap: 14, cw: 0, ch: 0, boxes: [], rendered: false, _lz: null };
+    var kwf = { scale: 1, tx: 0, ty: 0, cols: 6, visCols: 4, visRows: 3, box: 80, gap: 14, cw: 0, ch: 0, boxes: [], rendered: false, _lz: null };
+    function kwfSolid(g) { return String(g || '').replace(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g, function (m, r, gg, b, a) { return 'rgba(' + r + ',' + gg + ',' + b + ',' + Math.max(parseFloat(a), 0.97) + ')'; }); }
     function kwfBoxes() {
       const cats = KWFS_CATS.map(c => ({
         name: c.name,
@@ -8722,7 +8767,7 @@ updateCaret();
         { name: 'Baby Clothing', gradient: 'linear-gradient(135deg, rgba(244,150,190,.88), rgba(220,100,150,.92))', motif: KWF_MOTIFS.clothing, img: '', act: function(){ kwfsOpenShopSection('clothing'); } },
         { name: 'Client Vault', gradient: 'linear-gradient(135deg, rgba(60,110,220,.88), rgba(30,70,180,.92))', motif: KWF_MOTIFS.vault, img: '', act: function(){ switchMainView('vault'); } }
       ];
-      return cats.concat(extras);
+      return cats.concat(extras).map(b => { b.gradient = kwfSolid(b.gradient); return b; });
     }
     function kwFieldRender() {
       const canvas = document.getElementById('kwFieldCanvas');
@@ -8732,14 +8777,17 @@ updateCaret();
         `<div class="kwf-box" data-kwf="${i}" style="background:${b.gradient};--bd:${i * 45}ms"><div class="kwf-motif" style="--shd:${(i * 0.55).toFixed(2)}s">${b.img ? `<img src="${b.img}" alt="">` : b.motif}</div><div class="kwf-name">${b.name}</div></div>`
       ).join('');
       kwf.rendered = true;
-      kwfLayout(true);
+      kwfLayout();
       kwfBind();
     }
-    function kwfLayout(center) {
+    function kwfLayout() {
       const field = document.getElementById('kwField');
       const canvas = document.getElementById('kwFieldCanvas');
       if (!field || !canvas || !kwf.boxes.length) return;
-      kwf.cols = kwf.scale <= 0.5 ? 6 : kwf.scale <= 0.85 ? 5 : 4;
+      const fw = field.clientWidth;
+      if (fw < 40) return;
+      kwf.visCols = fw < 560 ? 4 : fw < 900 ? 5 : 6;
+      kwf.box = Math.max(48, Math.floor((fw - (kwf.visCols - 1) * kwf.gap) / kwf.visCols));
       const rows = Math.ceil(kwf.boxes.length / kwf.cols);
       kwf.cw = kwf.cols * kwf.box + (kwf.cols - 1) * kwf.gap;
       kwf.ch = rows * kwf.box + (rows - 1) * kwf.gap;
@@ -8747,21 +8795,23 @@ updateCaret();
       canvas.style.gridAutoRows = kwf.box + 'px';
       canvas.style.width = kwf.cw + 'px';
       canvas.style.height = kwf.ch + 'px';
-      if (center) {
-        const r = field.getBoundingClientRect();
-        kwf.tx = (r.width - kwf.cw * kwf.scale) / 2;
-        kwf.ty = (r.height - kwf.ch * kwf.scale) / 2;
-      }
+      const targetH = kwf.visRows * kwf.box + (kwf.visRows - 1) * kwf.gap;
+      field.style.height = targetH + 'px';
+      if (field.clientHeight !== targetH) field.style.height = (targetH + (targetH - field.clientHeight)) + 'px';
       kwfClamp();
       kwfApply();
+    }
+    function kwfFit() {
+      kwf.scale = 1; kwf.tx = 0; kwf.ty = 0;
+      kwfLayout();
     }
     function kwfClamp() {
       const field = document.getElementById('kwField');
       if (!field) return;
-      const r = field.getBoundingClientRect();
+      const fw = field.clientWidth, fh = field.clientHeight;
       const sw = kwf.cw * kwf.scale, sh = kwf.ch * kwf.scale;
-      kwf.tx = sw <= r.width ? (r.width - sw) / 2 : Math.min(0, Math.max(r.width - sw, kwf.tx));
-      kwf.ty = sh <= r.height ? (r.height - sh) / 2 : Math.min(0, Math.max(r.height - sh, kwf.ty));
+      kwf.tx = sw <= fw ? 0 : Math.min(0, Math.max(fw - sw, kwf.tx));
+      kwf.ty = sh <= fh ? 0 : Math.min(0, Math.max(fh - sh, kwf.ty));
     }
     function kwfApply() {
       const c = document.getElementById('kwFieldCanvas');
@@ -8779,8 +8829,6 @@ updateCaret();
       kwf.scale = ns;
       kwfClamp();
       kwfApply();
-      clearTimeout(kwf._lz);
-      kwf._lz = setTimeout(function(){ kwfLayout(false); }, 180);
     }
     function kwFieldZoom(f) {
       const field = document.getElementById('kwField');
@@ -8788,10 +8836,7 @@ updateCaret();
       const r = field.getBoundingClientRect();
       kwfZoomAt(f, r.left + r.width / 2, r.top + r.height / 2);
     }
-    function kwFieldReset() {
-      kwf.scale = 0.9;
-      kwfLayout(true);
-    }
+    function kwFieldReset() { kwfFit(); }
     function kwfBind() {
       const field = document.getElementById('kwField');
       if (!field || field._kwfBound) return;
@@ -8845,11 +8890,11 @@ updateCaret();
       }, { passive: false });
     }
     kwFieldRender();
-    window.addEventListener('load', function(){ kwfLayout(true); });
+    window.addEventListener('load', function(){ kwfFit(); });
     let kwfRzT = null;
     window.addEventListener('resize', function(){
       clearTimeout(kwfRzT);
-      kwfRzT = setTimeout(function(){ kwfClamp(); kwfApply(); }, 150);
+      kwfRzT = setTimeout(function(){ kwfLayout(); }, 150);
     });
   </script>
 
