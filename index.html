@@ -715,28 +715,6 @@
       border: none; border-radius: 9999px; padding: 8px 16px; font-size: 12px; font-weight: 600;
       background: #1a73e8; color: #fff; cursor: pointer;
     }
-
-    /* New version (preview): section back icon + fuller desktop header */
-    .kw-back-btn {
-      width: 38px; height: 38px; border-radius: 9999px; margin-bottom: 12px;
-      background: rgba(255,255,255,0.85); border: 1px solid rgba(203,213,225,0.8);
-      box-shadow: 0 1px 2px rgba(15,23,42,0.06);
-      display: inline-flex; align-items: center; justify-content: center;
-      color: #334155; cursor: pointer; transition: all .18s ease;
-    }
-    .kw-back-btn:hover { background: #ffffff; }
-    .kw-back-btn:active { transform: scale(0.92); }
-    .kw-back-btn svg { width: 17px; height: 17px; }
-    @media (min-width: 1024px) {
-      #collapsibleSearchWrap { display: block !important; }
-    }
-    .kw-preview-chip {
-      position: fixed; left: 12px; bottom: 108px; z-index: 65;
-      padding: 6px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700;
-      color: #7c2d12; background: rgba(255,247,237,0.92); border: 1px solid rgba(253,186,116,0.9);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 18px rgba(124,45,18,0.14); pointer-events: none;
-    }
     /* ---- Kosher Chat (kwc) — Gemini-style WHITE conversation box, MD3
        geometry (owner rebuild, 2026-12-16): 28px card radius, MD3 elevation,
        24px user pill, 999px composer pill, Material icons at 20/24px.
@@ -1025,6 +1003,50 @@
     @media (prefers-reduced-motion: reduce) {
       .kwfs-card.kwfs-press .kwfs-icon, .kwfs-vicon-anim svg { animation: none; }
     }
+    /* ---- Kosher Shop ($10 sections inside ס Websites) ---- */
+    .kwshop-entry-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; display: block; }
+    .kwshop-topbar { background: #e8eaed; border-radius: 12px; text-align: center; padding: 9px 14px; font-size: 13px; font-weight: 600; color: #0f172a; margin-bottom: 16px; }
+    .kwshop-back { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; color: #111827; background: none; border: none; cursor: pointer; padding: 0; margin-bottom: 6px; font-family: inherit; }
+    .kwshop-back svg { width: 19px; height: 19px; }
+    .kwshop-crumb { font-size: 12px; color: #64748b; margin: 2px 0 16px; }
+    .kwshop-layout { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+    @media (min-width: 760px) { .kwshop-layout { grid-template-columns: 1.05fr 1fr; gap: 28px; } }
+    .kwshop-mainimg { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); overflow: hidden; }
+    .kwshop-mainimg img { width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; display: block; }
+    .kwshop-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    .kwshop-thumb { border-radius: 14px; overflow: hidden; border: 2px solid #3b82f6; background: #fff; }
+    .kwshop-thumb img { width: 100%; aspect-ratio: 1 / 0.82; object-fit: cover; display: block; }
+    .kwshop-store { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .kwshop-store-logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #7456B4, #5B3E99); color: #fff; display: grid; place-items: center; font-size: 19px; font-weight: 800; flex: none; }
+    .kwshop-store-name { font-size: 16px; font-weight: 700; color: #111827; }
+    .kwshop-store-sub { font-size: 13px; color: #16a34a; font-weight: 600; margin-top: 2px; }
+    .kwshop-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #0f172a; margin-bottom: 8px; }
+    .kwshop-price { font-size: 29px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+    .kwshop-desc { font-size: 14.5px; color: #334155; line-height: 1.55; margin-bottom: 20px; }
+    .kwshop-box { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); padding: 20px; }
+    .kwshop-qtyrow { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .kwshop-qtylabel { font-weight: 700; font-size: 14.5px; }
+    .kwshop-qtyctrl { display: inline-flex; align-items: center; border: 1px solid rgba(15,23,42,0.12); border-radius: 10px; overflow: hidden; }
+    .kwshop-qtybtn { width: 38px; height: 36px; border: none; background: #f8fafc; font-size: 17px; cursor: pointer; color: #0f172a; }
+    .kwshop-qtyval { min-width: 40px; text-align: center; font-weight: 700; font-size: 14.5px; }
+    .kwshop-row { display: flex; justify-content: space-between; gap: 14px; font-size: 14px; padding: 5px 0; color: #334155; }
+    .kwshop-row span:last-child { font-weight: 600; color: #0f172a; text-align: right; }
+    .kwshop-divider { border-top: 1px solid rgba(15,23,42,0.08); margin: 10px 0; }
+    .kwshop-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; font-weight: 800; color: #0f172a; padding: 4px 0 2px; }
+    .kwshop-totalnote { font-size: 12px; color: #64748b; text-align: right; margin-bottom: 14px; }
+    .kwshop-buy { display: block; width: 100%; text-align: center; background: #22c55e; color: #fff; font-size: 16px; font-weight: 700; padding: 15px 16px; border-radius: 12px; text-decoration: none; }
+    .kwshop-buy:hover { background: #16a34a; }
+    .kwshop-secure { font-size: 12.5px; color: #64748b; text-align: center; margin-top: 12px; }
+    .kwshop-details { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); margin-top: 18px; overflow: hidden; }
+    .kwshop-details-head { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: none; padding: 18px 20px; font-size: 15.5px; font-weight: 700; color: #0f172a; cursor: pointer; font-family: inherit; }
+    .kwshop-details-head .chev { transition: transform 0.15s ease; color: #64748b; }
+    .kwshop-details.open .kwshop-details-head .chev { transform: rotate(180deg); }
+    .kwshop-details-body { display: none; padding: 0 20px 18px; }
+    .kwshop-details.open .kwshop-details-body { display: block; }
+    .kwshop-drow { display: flex; justify-content: space-between; gap: 16px; font-size: 13.5px; padding: 6px 0; border-top: 1px solid rgba(15,23,42,0.08); color: #334155; }
+    .kwshop-drow span:first-child { color: #64748b; }
+    .kwshop-drow span:last-child { font-weight: 600; text-align: right; }
+    .kwshop-drow a { color: #3b82f6; text-decoration: none; font-weight: 600; }
   </style>
   <style id="kwgStyle">
 .kwg-frame{position:relative;width:100%;max-width:560px;margin:0 auto;height:min(820px,calc(100dvh - 170px));min-height:560px;border-radius:24px;overflow:hidden;border:1px solid #E3E7EC;box-shadow:0 12px 40px rgba(15,23,42,.12);background:#fff;display:flex;flex-direction:column}
@@ -1486,6 +1508,184 @@
     };
   })();
   </script>
+<style>
+    /* =========================================================
+       NEW VERSION PREVIEW (2026-12-20): turned dock + panels,
+       cleaner ס Websites, Aurora-style directory detail,
+       glass zoomable Featured Categories field.
+       ========================================================= */
+    .kw-preview-chip {
+      position: fixed; left: 12px; bottom: 108px; z-index: 65;
+      padding: 6px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+      color: #7c2d12; background: rgba(255,247,237,0.92); border: 1px solid rgba(253,186,116,0.9);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(124,45,18,0.14); pointer-events: none;
+    }
+    .kw-back-btn {
+      width: 38px; height: 38px; border-radius: 9999px; margin-bottom: 12px;
+      background: rgba(255,255,255,0.9); border: 1px solid rgba(203,213,225,0.8);
+      box-shadow: 0 1px 2px rgba(15,23,42,0.06);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #334155; cursor: pointer; transition: all .18s ease; padding: 0;
+    }
+    .kw-back-btn:hover { background: #ffffff; }
+    .kw-back-btn:active { transform: scale(0.92); }
+    .kw-back-btn svg { width: 17px; height: 17px; }
+
+    /* ---- Turned dock image buttons (owner artwork, used as-is) ---- */
+    .kwdock-imgbtn { padding: 0 !important; overflow: hidden; background: #111827; }
+    .kwdock-imgbtn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ---- Dock panels (Our Apps / Google-style apps) ---- */
+    .kw-panel-backdrop { position: fixed; inset: 0; z-index: 44; background: rgba(15,23,42,0.16); }
+    .kw-panel { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 46;
+      width: min(94vw, 440px); max-height: min(64vh, 580px); overflow-y: auto;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.9); border-radius: 26px;
+      box-shadow: 0 24px 50px rgba(15,23,42,0.22); padding: 18px 18px 14px;
+      animation: kwPanelIn .28s cubic-bezier(.22,1,.36,1); }
+    @keyframes kwPanelIn { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .kw-panel-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+    .kw-panel-head h3 { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .kw-panel-head p { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .kw-panel-x { margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #475569; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .kw-panel-x:active { transform: scale(.92); }
+    .kw-panel-x svg { width: 15px; height: 15px; }
+    .kw-panel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; margin-top: 10px; }
+    .kwp-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; font-family: inherit; padding: 2px 0; }
+    .kwp-tile .kwp-ic { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 10px rgba(15,23,42,.08); transition: transform .15s ease; }
+    .kwp-tile span.lbl { font-size: 10.5px; font-weight: 600; color: #334155; text-align: center; line-height: 1.25; }
+    .kwp-tile:active .kwp-ic { transform: scale(.93); }
+    .kwp-row { display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; padding: 11px 10px; border: none; background: none; border-radius: 16px; cursor: pointer; font-family: inherit; }
+    .kwp-row:hover { background: rgba(15,23,42,0.04); }
+    .kwp-row .kwp-ic { width: 44px; height: 44px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+    .kwp-row .kwp-ic svg { width: 21px; height: 21px; }
+    .kwp-row .kwp-name { font-size: 14px; font-weight: 700; color: #0f172a; display: block; }
+    .kwp-row .kwp-sub { font-size: 11.5px; color: #64748b; display: block; margin-top: 1px; }
+    .kwp-row .kwp-chev { margin-left: auto; color: #94a3b8; font-size: 19px; flex: none; }
+    .kwp-soon { opacity: .55; cursor: default; }
+    .kwp-soon:hover { background: none; }
+    .kwp-badge { margin-left: auto; flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #92600A; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 999px; padding: 3px 8px; }
+    .kwp-gimg { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex: none; border: 1px solid #e2e8f0; }
+
+    /* ---- ס Websites: moving + rotating banner pictures ---- */
+    .dir-banner { position: relative; height: 8rem; overflow: hidden; cursor: pointer; background: #e2e8f0; }
+    @media (min-width: 640px) { .dir-banner { height: 9rem; } }
+    .dir-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: opacity, transform; }
+    @keyframes dirFade { 0% { opacity: 0; } 5% { opacity: 1; } 33.3% { opacity: 1; } 38.3% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes kb1 { from { transform: scale(1.13) translate(1.6%, 1%); } to { transform: scale(1.13) translate(-1.6%, 2.6%); } }
+    @keyframes kb2 { from { transform: scale(1.03); } to { transform: scale(1.19); } }
+    @keyframes kb3 { from { transform: scale(1.13) translateY(-2.6%); } to { transform: scale(1.13) translateY(2.6%); } }
+    @keyframes kb4 { from { transform: scale(1.19) translate(-1.2%, 0); } to { transform: scale(1.05) translate(1.6%, 1.2%); } }
+    @keyframes kb5 { from { transform: scale(1.13) translate(-2.1%, 2%); } to { transform: scale(1.13) translate(2.1%, -1.6%); } }
+    @keyframes kb6 { from { transform: scale(1.06) translate(1.2%, -1.2%); } to { transform: scale(1.17) translate(-1.6%, 1.6%); } }
+    .dir-kb-1 { animation: dirFade 18s linear infinite backwards, kb1 19s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
+    .dir-kb-2 { animation: dirFade 18s linear infinite backwards, kb2 21s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
+    .dir-kb-3 { animation: dirFade 18s linear infinite backwards, kb3 20s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
+    .dir-kb-4 { animation: dirFade 18s linear infinite backwards, kb4 22s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
+    .dir-kb-5 { animation: dirFade 18s linear infinite backwards, kb5 19.5s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
+    .dir-kb-6 { animation: dirFade 18s linear infinite backwards, kb6 23s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
+
+    /* ---- ס Websites: long boxes instead of framed chips ---- */
+    .dir-longboxes { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #f1f5f9; }
+    .dir-longbox { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.92); border: 1px solid rgba(226,232,240,0.95); box-shadow: 0 2px 8px rgba(15,23,42,0.04); cursor: pointer; font-family: inherit; transition: transform .15s ease, background .15s ease; }
+    .dir-longbox:hover { background: #f8fafc; }
+    .dir-longbox:active { transform: scale(.99); }
+    .dir-lb-mark { width: 42px; height: 42px; flex: none; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+    .dir-lb-text { min-width: 0; flex: 1; }
+    .dir-lb-name { display: block; font-size: 13.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dir-lb-desc { display: block; font-size: 11.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .dir-lb-chev { flex: none; color: #94a3b8; font-size: 20px; line-height: 1; }
+
+    /* ---- Directory detail (Aurora-style) ---- */
+    .dd-hero { position: relative; border-radius: 22px; overflow: hidden; height: 230px; box-shadow: 0 14px 30px rgba(15,23,42,.16); background: #e2e8f0; }
+    @media (min-width: 640px) { .dd-hero { height: 280px; } }
+    .dd-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; will-change: transform, opacity; }
+    .dd-slide.on { opacity: 1; }
+    .dd-kb-1 { animation: kb1 9s ease-in-out infinite alternate; }
+    .dd-kb-2 { animation: kb2 10s ease-in-out infinite alternate; }
+    .dd-kb-3 { animation: kb3 9.5s ease-in-out infinite alternate; }
+    .dd-kb-4 { animation: kb4 10.5s ease-in-out infinite alternate; }
+    .dd-kb-5 { animation: kb5 9s ease-in-out infinite alternate; }
+    .dd-kb-6 { animation: kb6 11s ease-in-out infinite alternate; }
+    .dd-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(15,10,20,0.5); color: #fff; font-size: 19px; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 3; padding: 0; }
+    .dd-arrow.prev { left: 10px; } .dd-arrow.next { right: 10px; }
+    .dd-arrow:active { transform: translateY(-50%) scale(.92); }
+    .dd-titlewrap { position: absolute; left: 0; right: 0; bottom: 0; padding: 38px 18px 14px; background: linear-gradient(to top, rgba(10,6,14,.62), transparent); color: #fff; z-index: 2; pointer-events: none; }
+    .dd-titlewrap h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 600; letter-spacing: .01em; line-height: 1.15; }
+    .dd-titlewrap p { font-size: 12px; opacity: .92; margin-top: 3px; }
+    .dd-dots { display: flex; justify-content: center; gap: 7px; margin: 12px 0 2px; }
+    .dd-dot { width: 6px; height: 6px; border-radius: 999px; border: none; background: rgba(15,23,42,.18); cursor: pointer; padding: 0; transition: width .25s ease, background .25s ease; }
+    .dd-dot.active { width: 22px; background: #0f172a; }
+    .dd-featured { display: grid; grid-template-columns: 1fr; margin-top: 16px; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 10px 24px rgba(15,23,42,.07); }
+    @media (min-width: 640px) { .dd-featured { grid-template-columns: 1fr 1fr; } }
+    .dd-featured-img { min-height: 170px; }
+    .dd-featured-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dd-featured-body { padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .dd-badge { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #92600A; background: #FEF3C7; border: 1px solid #FDE68A; padding: 3px 9px; border-radius: 999px; }
+    .dd-featured-body h4 { font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 600; color: #0f172a; line-height: 1.2; }
+    .dd-featured-body p { font-size: 12.5px; color: #475569; line-height: 1.5; }
+    .dd-pill { margin-top: 8px; background: #0f172a; color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: .04em; cursor: pointer; font-family: inherit; }
+    .dd-pill:active { transform: scale(.96); }
+    .dd-cards-title { font-family: Georgia, 'Times New Roman', serif; font-size: 19px; font-weight: 600; color: #0f172a; margin: 22px 0 10px; }
+    .dd-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 760px) { .dd-cards { grid-template-columns: repeat(3, 1fr); } }
+    .dd-card { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; padding: 15px 14px; border-radius: 18px; background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.95); box-shadow: 0 4px 14px rgba(15,23,42,.05); cursor: pointer; font-family: inherit; transition: transform .15s ease; }
+    .dd-card:active { transform: scale(.98); }
+    .dd-card-mark { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+    .dd-card-name { font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .dd-card-desc { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+    .dd-card-btn { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: 4px 11px; }
+
+    /* ---- Featured Categories: zoomable glass field ---- */
+    .kwfield-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 2px 10px; }
+    .kwfield-hint { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    .kwfield-btns { display: flex; gap: 6px; align-items: center; flex: none; }
+    .kwfield-zbtn { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(203,213,225,.9); background: rgba(255,255,255,.92); font-size: 16px; font-weight: 800; color: #334155; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.06); font-family: inherit; }
+    .kwfield-zbtn:active { transform: scale(.93); }
+    .kwfield-zreset { font-size: 11px; letter-spacing: .02em; }
+    .kwfield { position: relative; height: 540px; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,.22)); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 14px 30px rgba(45,62,130,.12); touch-action: none; cursor: grab; }
+    .kwfield:active { cursor: grabbing; }
+    .kwfield-canvas { position: absolute; left: 0; top: 0; display: grid; gap: 14px; transform-origin: 0 0; will-change: transform; }
+    .kwf-box { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 22px rgba(45,62,130,.16); user-select: none; -webkit-user-select: none; }
+    .kwf-box .kwf-motif { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .kwf-box .kwf-motif svg { height: 88%; width: auto; max-width: 90%; filter: drop-shadow(0 4px 10px rgba(15,23,42,.10)); }
+    .kwf-box .kwf-motif img { height: 86%; width: auto; max-width: 90%; display: block; }
+    .kwf-box .kwf-name { position: absolute; left: 14px; bottom: 12px; right: 10px; font-size: 16px; font-weight: 700; line-height: 1.2; text-shadow: 0 1px 6px rgba(15,23,42,.28); z-index: 2; pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dir-slide { animation: none !important; opacity: 0; }
+      .dir-slide:first-child { opacity: 1; }
+      .dd-slide { animation: none !important; }
+      .kw-panel { animation: none; }
+    }
+</style>
+
+<style>
+    /* Muse's additions (2026-12-20): shine sweep on the glass icons,
+       staggered fade/rise-in for the field boxes, "New" ribbon. */
+    .kwf-box { animation: kwfIn .55s cubic-bezier(.22,1,.36,1) backwards; animation-delay: var(--bd, 0s); }
+    @keyframes kwfIn { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .kwf-box .kwf-motif { overflow: hidden; }
+    .kwf-box .kwf-motif::after {
+      content: ''; position: absolute; inset: -12% -35%; pointer-events: none;
+      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.38) 50%, transparent 58%);
+      transform: translateX(-130%) skewX(-10deg);
+      animation: kwfShine 7s ease-in-out infinite; animation-delay: var(--shd, 0s);
+    }
+    @keyframes kwfShine { 0% { transform: translateX(-130%) skewX(-10deg); } 38% { transform: translateX(130%) skewX(-10deg); } 100% { transform: translateX(130%) skewX(-10deg); } }
+    .kwshop-new {
+      display: inline-block; margin-left: 7px; padding: 2px 7px; border-radius: 999px;
+      background: #059669; color: #fff; font-size: 9px; font-weight: 800;
+      letter-spacing: .05em; text-transform: uppercase; vertical-align: 2px;
+      box-shadow: 0 2px 6px rgba(5,150,105,.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kwf-box { animation: none; }
+      .kwf-box .kwf-motif::after { animation: none; display: none; }
+    }
+</style>
+
 </head>
 <body class="pb-28">
 
@@ -1506,12 +1706,6 @@
   ========================================================= -->
   <header class="sticky top-0 z-30 px-4 sm:px-8 pt-3 pb-2">
     <div class="max-w-5xl mx-auto flex items-center justify-between h-11">
-      <!-- Desktop only: brand next to the search (computers show more) -->
-      <div class="hidden lg:flex items-center gap-2">
-        <img src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web" class="w-8 h-8 rounded-[10px] border border-slate-200/80 shadow-sm object-cover bg-white" />
-        <span class="text-sm font-bold tracking-tight text-slate-800">Kosher Web</span>
-      </div>
-
       <!-- Left: Collapsible Search Trigger -->
       <div class="relative flex items-center">
         <button onclick="toggleSearchBar()" class="w-9 h-9 rounded-full bg-white/85 hover:bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-slate-600 transition-all" title="Search">
@@ -1622,8 +1816,17 @@
           <p class="kwfs-sub">Every section of Kosher Web in one place — tap a card to open it.</p>
         </div>
       </div>
-      <div class="kwfs-row-top" id="kwfsRowTop"></div>
-      <div class="kwfs-grid6" id="kwfsGrid6"></div>
+          <div class="kwfield-tools">
+            <span class="kwfield-hint">Pinch or scroll to zoom &middot; drag to move around &middot; tap a box to open it</span>
+            <span class="kwfield-btns">
+              <button type="button" class="kwfield-zbtn" onclick="kwFieldZoom(0.8)" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="kwfield-zbtn" onclick="kwFieldZoom(1.25)" aria-label="Zoom in">+</button>
+              <button type="button" class="kwfield-zbtn kwfield-zreset" onclick="kwFieldReset()">Reset</button>
+            </span>
+          </div>
+          <div class="kwfield" id="kwField">
+            <div class="kwfield-canvas" id="kwFieldCanvas"></div>
+          </div>
     </section>
 
     <!-- =======================================================
@@ -1940,8 +2143,6 @@
          VIEW 2: DEALS & IT HARDWARE HUB (BOTTOM DOCK ICON 1 - GREEN TAG)
     ======================================================= -->
     <section id="view-deals" class="hidden glass-card rounded-[28px] p-5 sm:p-7 space-y-6">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <!-- Header: title + wallet pill + search + animated filter panel (new design 2026-12-16) -->
       <div class="kwd-header">
         <div class="kwd-header-left">
@@ -2070,8 +2271,6 @@
          4-Digit PIN + Image Upload & Persistent Notes
     ======================================================= -->
     <section id="view-vault" class="hidden glass-card rounded-[28px] p-5 sm:p-7">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <!-- Locked PIN Gate -->
       <div id="vaultPinGate" class="max-w-sm mx-auto py-8 text-center">
         <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-600 text-white flex items-center justify-center shadow-lg">
@@ -2176,8 +2375,6 @@
          (Kept Intact + Upgraded Modal with 3-Piece Direct Contact Puzzle)
     ======================================================= -->
     <section id="view-skver" class="hidden glass-card rounded-[28px] p-5 sm:p-7 space-y-6">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/70">
         <div class="flex items-center gap-4">
           <div class="w-14 h-14 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0">
@@ -2205,14 +2402,16 @@
 
       <div id="skverTradeSections" class="space-y-6"></div>
     </section>
+    <!-- VIEW: DIRECTORY DETAIL (Aurora-style detail page, preview) -->
+    <section id="view-dirdetail" class="hidden glass-card rounded-[28px] p-5 sm:p-7">
+      <div id="dirDetailRoot"></div>
+    </section>
 
 
     <!-- =========================================================
          VIEW 5 (PORTAL): ZMANIM & CALENDAR
          ========================================================= -->
     <section id="view-zmanim" class="view-panel hidden flex flex-col gap-4">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-slate-900">Zmanim &amp; Calendar</h2>
         <p class="text-xs text-slate-600" id="zmanDateLine">—</p>
@@ -2235,8 +2434,6 @@
          VIEW 6 (PORTAL): CREDIT CARDS & ESTIMATOR
          ========================================================= -->
     <section id="view-cards" class="view-panel hidden flex flex-col gap-4">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-slate-900">Credit Cards &amp; Estimator</h2>
         <p class="text-xs text-slate-600">Real card types, rates and fees. You apply on the bank's own site — the issuer sets the final terms.</p>
@@ -2254,8 +2451,6 @@
          VIEW 7 (PORTAL): BUY STOCKS (REAL BROKERS)
          ========================================================= -->
     <section id="view-stocks" class="view-panel hidden flex flex-col gap-4">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-slate-900">Buy Stocks</h2>
         <p class="text-xs text-slate-600">Six real US brokers. Buying happens on the broker's own site — Kosher Web never takes your money or login.</p>
@@ -2267,8 +2462,6 @@
          VIEW 8 (PORTAL): SPONSOR SPOTLIGHT
          ========================================================= -->
     <section id="view-sponsor" class="view-panel hidden flex flex-col gap-4">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-slate-900">Sponsor Spotlight</h2>
         <p class="text-xs text-slate-500">Featured local businesses on Kosher Web.</p>
@@ -2283,8 +2476,6 @@
          live back-end wiring and honest unreachable state.
          ========================================================= -->
     <section id="view-chat" class="view-panel hidden flex flex-col gap-4">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 class="text-lg sm:text-xl font-bold text-slate-900">Kosher Chat</h2>
@@ -2322,8 +2513,6 @@
          kwg-prefixed ids (style block: kwgStyle).
          ========================================================= -->
     <section id="view-messages" class="view-panel hidden flex flex-col gap-4">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div class="kwg-frame">
         <div class="kwg-honesty">Sample messages — demo • On-device • Works offline</div>
         <div class="kwg" id="kwgApp">
@@ -2515,8 +2704,6 @@
          Content rendered by the Star Section script.
     ======================================================= -->
     <section id="view-starcat" class="hidden glass-card rounded-[28px] p-5 sm:p-7">
-      <button class="kw-back-btn" onclick="switchMainView('realestate')" aria-label="Back" title="Back"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
-      
       <div id="kwfsViewRoot"></div>
     </section>
   </main>
@@ -2614,40 +2801,91 @@
   <!-- =========================================================
        BOTTOM FROSTED-GLASS DOCK — STRICTLY THE 4 ORIGINAL ICONS ONLY
   ========================================================= -->
+    <!-- =========================================================
+       BOTTOM DOCK — TURNED ORDER (owner, 2026-12-20):
+       Homepage (four dots) | ס Websites (his pinwheel) |
+       Our Apps (his hexagon ring) | Google-style apps (his "G")
+       ========================================================= -->
   <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
     <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-[26px] px-3.5 py-2.5 flex items-center gap-3 shadow-[0_14px_36px_rgba(15,23,42,0.12)]">
 
-      <!-- 1. Green Price Tag Icon (Deals & IT Catalog) -->
-      <button onclick="switchMainView('deals')" data-nav="deals" class="dock-btn w-12 h-12 rounded-2xl bg-[#27a844] text-white flex items-center justify-center shadow-sm" title="Deals & IT Hardware">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/>
-        </svg>
+      <!-- 1. Homepage — four dots -->
+      <button onclick="kwClosePanels(); switchMainView('realestate')" data-nav="realestate" class="dock-btn w-12 h-12 rounded-2xl bg-[#18181b] text-white flex items-center justify-center shadow-sm" title="Homepage" aria-label="Homepage">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
       </button>
 
-      <!-- 2. Red/Coral Map Pin Icon (The Home of Housing) -->
-      <button onclick="switchMainView('realestate')" data-nav="realestate" class="dock-btn w-12 h-12 rounded-2xl bg-[#ea4335] text-white flex items-center justify-center shadow-sm ring-2 ring-offset-2 ring-slate-900/15" title="The Home of Housing">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>
-        </svg>
+      <!-- 2. ס Websites — owner's pinwheel artwork, used as-is -->
+      <button onclick="kwClosePanels(); switchMainView('skver')" data-nav="skver" class="dock-btn kwdock-imgbtn w-12 h-12 rounded-2xl shadow-sm" title="ס Websites" aria-label="ס Websites">
+        <img src="assets/dock-pinwheel.jpg" alt="ס Websites">
       </button>
 
-      <!-- 3. Blue Padlock Icon (Private Client Vault) -->
-      <button onclick="switchMainView('vault')" data-nav="vault" class="dock-btn w-12 h-12 rounded-2xl bg-[#2563eb] text-white flex items-center justify-center shadow-sm" title="Client PIN Vault">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-        </svg>
+      <!-- 3. Our Apps — owner's rainbow hexagon ring artwork, used as-is -->
+      <button onclick="kwTogglePanel('apps')" class="dock-btn kwdock-imgbtn w-12 h-12 rounded-2xl shadow-sm" title="Our Apps" aria-label="Our Apps">
+        <img src="assets/dock-ring.jpg" alt="Our Apps">
       </button>
 
-      <!-- 4. Dark 4-Square Grid Icon (ס Websites Skverer Directory) -->
-      <button onclick="switchMainView('skver')" data-nav="skver" class="dock-btn w-12 h-12 rounded-2xl bg-[#18181b] text-white flex items-center justify-center shadow-sm" title="ס Websites Directory">
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/>
-          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>
-        </svg>
+      <!-- 4. Apps in the Google style — owner's "G" artwork, used as-is -->
+      <button onclick="kwTogglePanel('g')" class="dock-btn kwdock-imgbtn w-12 h-12 rounded-2xl shadow-sm" title="Apps in the Google style" aria-label="Apps in the Google style">
+        <img src="assets/dock-g.jpg" alt="Apps">
       </button>
 
     </div>
   </nav>
+
+  <!-- Dock panels -->
+  <div id="kwPanelBackdrop" class="kw-panel-backdrop hidden" onclick="kwClosePanels()"></div>
+
+  <div id="kwPanelApps" class="kw-panel hidden" role="dialog" aria-label="Our apps">
+    <div class="kw-panel-head">
+      <div>
+        <h3>Our Apps</h3>
+        <p>Every Kosher Web section — tap to open.</p>
+      </div>
+      <button class="kw-panel-x" onclick="kwClosePanels()" aria-label="Close panel">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="kw-panel-grid" id="kwAppsGrid"></div>
+  </div>
+
+  <div id="kwPanelG" class="kw-panel hidden" role="dialog" aria-label="Apps in the Google style">
+    <div class="kw-panel-head">
+      <img class="kwp-gimg" src="assets/dock-g.jpg" alt="">
+      <div>
+        <h3>Apps in the Google style</h3>
+        <p>Kosher Web's own apps, made to feel familiar.</p>
+      </div>
+      <button class="kw-panel-x" onclick="kwClosePanels()" aria-label="Close panel">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div>
+      <button class="kwp-row" onclick="kwClosePanels(); openPortal('messages')">
+        <span class="kwp-ic" style="background:#E8F0FE;color:#1A73E8">&#9993;</span>
+        <span><span class="kwp-name">Messages</span><span class="kwp-sub">Your Kosher Web mail &amp; chat inbox</span></span>
+        <span class="kwp-chev">&rsaquo;</span>
+      </button>
+      <button class="kwp-row" onclick="kwClosePanels(); openPortal('chat')">
+        <span class="kwp-ic" style="background:#EDE9FE;color:#6D28D9">&#10022;</span>
+        <span><span class="kwp-name">Kosher Chat</span><span class="kwp-sub">Ask Kosher Web anything</span></span>
+        <span class="kwp-chev">&rsaquo;</span>
+      </button>
+      <div class="kwp-row kwp-soon" aria-disabled="true">
+        <span class="kwp-ic" style="background:#FEF7E0;color:#B06000">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path stroke-linecap="round" d="M9 12h7M9 16h7"/></svg>
+        </span>
+        <span><span class="kwp-name">Notes</span><span class="kwp-sub">Quick notes, saved on this device</span></span>
+        <span class="kwp-badge">Coming soon</span>
+      </div>
+      <div class="kwp-row kwp-soon" aria-disabled="true">
+        <span class="kwp-ic" style="background:#FCE8E6;color:#C5221F">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </span>
+        <span><span class="kwp-name">Voice</span><span class="kwp-sub">Voice notes &amp; voice search</span></span>
+        <span class="kwp-badge">Coming soon</span>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
        1-SECOND BACKDROP-BLUR + SPINNER OVERLAY
@@ -4749,45 +4987,53 @@
         return;
       }
 
-      container.innerHTML = sections.map(sec => {
+      container.innerHTML = sections.map((sec, sIdx) => {
         const hero = sec.providers[0];
-        const tickerItems = sec.providers.slice(1);
+        const rest = sec.providers.slice(1);
+        const pat = (sIdx % 6) + 1;
+        const slides = [0, 1, 2].map(i => DIR_SECTION_IMGS[(sIdx + i) % DIR_SECTION_IMGS.length]);
         return `
         <div class="glass-card rounded-3xl overflow-hidden shadow-sm">
-          <div class="relative h-32 sm:h-36">
-            <img src="${sec.headerImg}" alt="${sec.title}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"></div>
+          <div class="dir-banner" onclick="openDirDetail('${sec.id}')" role="button" aria-label="Open ${sec.title} details">
+            ${slides.map((src, i) => `<img src="${src}" alt="${sec.title}" class="dir-slide dir-kb-${pat}" style="--fd:${i * 6}s" ${i ? 'loading="lazy"' : ''} />`).join('')}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none"></div>
             <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
               <h3 class="text-white font-extrabold text-base sm:text-lg drop-shadow">${sec.title}</h3>
-              <button onclick="openExpandedTradeModal('${sec.id}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/95 text-slate-900 text-[11px] font-bold shadow active:scale-95 transition">Expand Full List &rarr;</button>
+              <button onclick="event.stopPropagation(); openDirDetail('${sec.id}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/95 text-slate-900 text-[11px] font-bold shadow active:scale-95 transition">Expand Full List &rarr;</button>
             </div>
           </div>
 
           <button onclick="openSkverProviderDetail('${sec.id}', '${hero.id}')" class="w-full text-left p-4 flex items-center gap-3.5 hover:bg-slate-50/70 transition">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0" style="background:${hero.bg};color:${hero.color}">${hero.initials}</div>
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0" style="background:${hero.bg}; color:${hero.color}">${hero.initials}</div>
             <div class="min-w-0 flex-1">
-              <p class="font-bold text-slate-900 text-sm truncate">${hero.name}</p>
-              <p class="text-xs text-slate-500 truncate">${hero.desc}</p>
-              <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">${sec.heroSummary}</p>
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-slate-900 text-sm sm:text-[15px] truncate">${hero.name}</h4>
+                ${hero.badge ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md ${hero.badge === 'Partner' ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-100'}">${hero.badge}</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${hero.desc}</p>
+              <p class="text-[11px] font-semibold text-slate-400 mt-1 flex items-center gap-1">
+                <svg class="w-3 h-3 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+                ${hero.loc} &middot; Tap card for details
+              </p>
             </div>
-            <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-blue-50 text-blue-700 shrink-0">Featured</span>
+            <div class="shrink-0 w-8 h-8 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 text-lg">&rsaquo;</div>
           </button>
 
-          ${tickerItems.length ? `
-          <div class="border-t border-slate-100 py-2.5 overflow-hidden">
-            <div class="ticker-track gap-2.5 px-3">
-              ${[...tickerItems, ...tickerItems].map(p => `
-                <button onclick="openSkverProviderDetail('${sec.id}', '${p.id}')" class="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm shrink-0 active:scale-95 transition">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-extrabold" style="background:${p.bg};color:${p.color}">${p.initials}</span>
-                  <span class="text-[11px] font-semibold text-slate-700 whitespace-nowrap">${p.name}</span>
-                </button>
-              `).join('')}
-            </div>
+          ${rest.length ? `
+          <div class="dir-longboxes">
+            ${rest.map(p => `
+              <button onclick="openSkverProviderDetail('${sec.id}', '${p.id}')" class="dir-longbox">
+                <span class="dir-lb-mark" style="background:${p.bg};color:${p.color}">${p.initials}</span>
+                <span class="dir-lb-text">
+                  <span class="dir-lb-name">${p.name}</span>
+                  <span class="dir-lb-desc">${p.desc}</span>
+                </span>
+                <span class="dir-lb-chev">&rsaquo;</span>
+              </button>`).join('')}
           </div>` : ''}
         </div>`;
       }).join('');
     }
-
     function openExpandedTradeModal(sectionId) {
       const sec = buildDirSections().find(s => s.id === sectionId);
       if (!sec) return;
@@ -5051,6 +5297,14 @@
       // (the Kosher Chat entry is added first, at the top of buildSearchIndex.)
       items.push({ label: 'Client Vault', sub: 'On-device records', tag: 'Portal', keywords: 'vault pin records private client notes', fn: () => switchMainView('vault') });
       items.push({ label: 'Credit Cards & Estimator', sub: 'Card types, rates & estimator', tag: 'Portal', keywords: 'credit card estimator bank cash back apr', fn: () => openPortal('cards') });
+      // Kosher Shop products (Muse addition, 2026-12-20): real search over
+      // the shop items; a result opens that item's product page.
+      try {
+        Object.keys(KWSHOP_ITEMS).forEach(key => {
+          const secName = key === 'exercise' ? 'Exercise Equipment' : key === 'clothing' ? 'Baby Clothing' : key;
+          KWSHOP_ITEMS[key].forEach((it, idx) => items.push({ label: it.name, sub: 'Kosher Shop \u00b7 $10.00 \u00b7 ' + secName, tag: 'Kosher Shop', keywords: (it.name + ' kosher shop ' + secName + ' buy shopping').toLowerCase(), fn: () => kwfsOpenShopProduct(key, idx) }));
+        });
+      } catch (e) {}
       return items;
     }
 
@@ -7093,11 +7347,7 @@ const KW_TOOLS = {
     }
 
     function renderKwfsCards() {
-      const top = document.getElementById('kwfsRowTop');
-      const grid = document.getElementById('kwfsGrid6');
-      if (!top || !grid) return;
-      top.innerHTML = KWFS_CATS.filter(c => c.hero).map(kwfsCardHtml).join('');
-      grid.innerHTML = KWFS_CATS.filter(c => !c.hero).map(kwfsCardHtml).join('');
+      kwFieldRender();
     }
 
     function kwfsOpenCard(key, ev) {
@@ -7448,17 +7698,154 @@ const KW_TOOLS = {
       if (!cat || !list) return;
       const q = (kwfsView.query || '').trim().toLowerCase();
       const sites = KWFS_SITES.filter(s => !q || (s.name + ' ' + s.cat).toLowerCase().includes(q));
-      list.innerHTML = sites.map(s => `
+      const shopSecs = KWSHOP_SECTIONS.filter(sec => !q || (sec.name + ' kosher shop').toLowerCase().includes(q));
+      list.innerHTML = shopSecs.map(sec => `
+        <a class="kwfs-site" href="#" onclick="event.preventDefault(); kwfsOpenShopSection('${sec.key}')">
+          <span class="kwfs-site-mark"><img class="kwshop-entry-img" src="${kwfsEsc(sec.img)}" alt="${kwfsEsc(sec.name)}"></span>
+          <span><span class="kwfs-site-name">${kwfsEsc(sec.name)}</span><span class="kwshop-new">New</span><br/><span class="kwfs-site-cat">Kosher Shop \u00b7 Every item $10.00</span></span>
+          <span class="kwfs-site-open">Shop now</span>
+        </a>`).join('') + sites.map(s => `
         <a class="kwfs-site" href="${kwfsEsc(s.url)}" target="_blank" rel="noopener">
           <span class="kwfs-site-mark">${kwfsMarkSvg(cat, s.name)}</span>
           <span><span class="kwfs-site-name">${kwfsEsc(s.name)}</span><br/><span class="kwfs-site-cat">${kwfsEsc(s.cat)}</span></span>
           <span class="kwfs-site-open">Visit site</span>
         </a>`).join('');
       const empty = document.getElementById('kwfsSiteEmptyNote');
-      if (empty) empty.classList.toggle('hidden', sites.length > 0);
+      if (empty) empty.classList.toggle('hidden', (sites.length + shopSecs.length) > 0);
     }
 
     function kwfsSetSiteQuery(q) { kwfsView.query = q; renderKwfsSiteList(); }
+
+    // ---------------------------------------------------------
+    // KOSHER SHOP \u2014 two $10 sections listed inside \u05e1 Websites
+    // (owner go-live order, 2026-12-20). Real items sourced on
+    // AliExpress, every item listed at a flat $10.00. Storefront
+    // name: Kosher Shop. Sold by Kosher Shop \u00b7 Ships from
+    // AliExpress. Buy buttons open the item's AliExpress listing.
+    // ---------------------------------------------------------
+    const KWSHOP_SECTIONS = [
+      { key: 'exercise', name: 'Exercise Equipment', img: 'assets/kosher-shop/exercise-2.webp' },
+      { key: 'clothing', name: 'Baby Clothing', img: 'assets/kosher-shop/clothing-5.webp' }
+    ];
+    const KWSHOP_ITEMS = {
+      exercise: [
+        { name: 'Yoga Resistance Bands Set \u2013 4 Levels 20\u201390 lbs', desc: 'A yoga resistance bands set with four resistance levels, from 20 to 90 lbs. Made for home workouts, stretching and strength training.', img: 'assets/kosher-shop/exercise-1.webp', url: 'https://www.aliexpress.us/item/3256812831970939.html' },
+        { name: 'Resistance Bands Set \u2013 Home Fitness', desc: 'A resistance bands set for home fitness \u2014 stretching and strength workouts at home.', img: 'assets/kosher-shop/exercise-2.webp', url: 'https://www.aliexpress.us/item/3256813502656550.html' },
+        { name: 'Mini Loop Resistance Bands \u2013 5 Levels', desc: 'Mini loop resistance bands in five resistance levels, for home workouts and stretching.', img: 'assets/kosher-shop/exercise-3.webp', url: 'https://www.aliexpress.us/item/3256812680235475.html' },
+        { name: 'Fabric Resistance Bands \u2013 Non-Slip Loops', desc: 'Fabric resistance bands with non-slip loops, for home workouts and stretching.', img: 'assets/kosher-shop/exercise-4.webp', url: 'https://www.aliexpress.us/item/3256812088069644.html' },
+        { name: 'Aluminum Speed Jump Rope \u2013 Adjustable', desc: 'An aluminum speed jump rope with adjustable length, for cardio and fitness training.', img: 'assets/kosher-shop/exercise-5.webp', url: 'https://www.aliexpress.us/item/3256812647438066.html' },
+        { name: 'Silicone Grip Ring \u2013 Hand Exerciser', desc: 'A silicone grip ring that works as a hand exerciser, for grip strength training.', img: 'assets/kosher-shop/exercise-6.webp', url: 'https://www.aliexpress.us/item/3256813146055325.html' },
+        { name: 'EVA Yoga Block', desc: 'An EVA yoga block for support and balance during yoga and stretching.', img: 'assets/kosher-shop/exercise-7.webp', url: 'https://www.aliexpress.us/item/3256811457928612.html' },
+        { name: 'Yoga Block \u2013 Pilates Brick', desc: 'A yoga block and pilates brick for support during yoga and pilates exercises.', img: 'assets/kosher-shop/exercise-8.webp', url: 'https://www.aliexpress.us/item/3256812854810606.html' },
+        { name: 'Foam Roller 30cm \u2013 Back Massage', desc: 'A 30cm foam roller for back massage and post-workout recovery.', img: 'assets/kosher-shop/exercise-9.webp', url: 'https://www.aliexpress.us/item/3256807434126290.html' },
+        { name: 'Foam Roller 30cm \u2013 Fitness & Massage', desc: 'A 30cm foam roller for fitness exercises and massage.', img: 'assets/kosher-shop/exercise-10.webp', url: 'https://www.aliexpress.us/item/3256807434365332.html' },
+        { name: 'Finger Gripper Exerciser \u2013 6 Resistance Levels', desc: 'A finger gripper exerciser with six resistance levels, for finger and hand strength training.', img: 'assets/kosher-shop/exercise-11.webp', url: 'https://www.aliexpress.us/item/3256806675392008.html' }
+      ],
+      clothing: [
+        { name: 'Baby Bowknot Hat \u2013 White', desc: 'A baby hat in white, finished with a bowknot.', img: 'assets/kosher-shop/clothing-1.webp', url: 'https://www.aliexpress.us/item/3256808786328345.html' },
+        { name: 'Floral Baby Turban Hat', desc: 'A baby turban hat with a floral print.', img: 'assets/kosher-shop/clothing-2.webp', url: 'https://www.aliexpress.us/item/3256810937617144.html' },
+        { name: 'Baby Bowknot Hat \u2013 12 Colors', desc: 'A baby bowknot hat \u2014 the listing offers it in 12 colors.', img: 'assets/kosher-shop/clothing-3.webp', url: 'https://www.aliexpress.us/item/3256808782545245.html' },
+        { name: 'Lace Ruffle Baby Bonnet', desc: 'A baby bonnet with lace ruffle trim.', img: 'assets/kosher-shop/clothing-4.webp', url: 'https://www.aliexpress.us/item/3256806604995450.html' },
+        { name: 'Baby Romper \u2013 Cotton', desc: 'A cotton baby romper.', img: 'assets/kosher-shop/clothing-5.webp', url: 'https://www.aliexpress.us/item/3256810269698268.html' },
+        { name: 'Baby Mittens & Socks Set', desc: 'A baby set of mittens and socks.', img: 'assets/kosher-shop/clothing-6.webp', url: 'https://www.aliexpress.us/item/3256809613855595.html' },
+        { name: 'Baby Knee Pads & Floor Socks Set', desc: 'A baby set of knee pads and floor socks.', img: 'assets/kosher-shop/clothing-7.webp', url: 'https://www.aliexpress.us/item/3256808189371328.html' },
+        { name: '3 Pairs Baby Thick Warm Socks', desc: 'Three pairs of thick, warm baby socks.', img: 'assets/kosher-shop/clothing-8.webp', url: 'https://www.aliexpress.us/item/3256809604728317.html' }
+      ]
+    };
+    let kwshopState = { section: null, idx: -1, qty: 1 };
+
+    function kwshopSection(key) { return KWSHOP_SECTIONS.find(s => s.key === key); }
+
+    function kwshopShowStarcat() {
+      switchMainView('starcat');
+      const cat = kwfsCat('websites');
+      if (cat) {
+        document.body.classList.add('kwfs-tint');
+        document.body.style.setProperty('--kwfs-tint', cat.tint);
+      }
+      try { document.getElementById('view-starcat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
+    }
+
+    function kwfsOpenShopSection(key) {
+      const sec = kwshopSection(key);
+      const root = document.getElementById('kwfsViewRoot');
+      if (!sec || !root) return;
+      kwshopState = { section: key, idx: -1, qty: 1 };
+      const items = KWSHOP_ITEMS[key] || [];
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwfsOpenWebsites()">${KWFS_BACK_SVG}<span>Back to \u05e1 Websites</span></button>
+        <div class="kwfs-vhead">
+          <div><h3 class="kwfs-vtitle">${kwfsEsc(sec.name)}</h3><p class="kwfs-vsubtitle">Kosher Shop \u00b7 Every item $10.00 \u00b7 Ships from AliExpress</p></div>
+        </div>
+        <div class="kwfs-items-grid">${items.map((p, idx) => `
+          <article class="kwfs-prod kwfs-item" role="button" tabindex="0" aria-label="${kwfsEsc(p.name)}" onclick="kwfsOpenShopProduct('${key}', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwfsOpenShopProduct('${key}', ${idx});}">
+            <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
+            <h4 class="kwfs-item-name">${kwfsEsc(p.name)}</h4>
+            <p class="kwfs-item-price">$10.00</p>
+          </article>`).join('')}
+        </div>`;
+      kwshopShowStarcat();
+    }
+
+    function kwfsOpenShopProduct(key, idx) {
+      const sec = kwshopSection(key);
+      const p = (KWSHOP_ITEMS[key] || [])[idx];
+      const root = document.getElementById('kwfsViewRoot');
+      if (!sec || !p || !root) return;
+      kwshopState = { section: key, idx: idx, qty: 1 };
+      root.innerHTML = `
+        <div class="kwshop-topbar">${kwfsEsc(p.name)} \u2022 Product Detail</div>
+        <button type="button" class="kwshop-back" onclick="kwfsOpenShopSection('${key}')">${KWFS_BACK_SVG}<span>Back to ${kwfsEsc(sec.name)}</span></button>
+        <div class="kwshop-crumb">${kwfsEsc(sec.name)} / ${kwfsEsc(p.name)}</div>
+        <div class="kwshop-layout">
+          <div>
+            <div class="kwshop-mainimg"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div>
+            <div class="kwshop-thumbs"><div class="kwshop-thumb"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div></div>
+          </div>
+          <div>
+            <div class="kwshop-store">
+              <div class="kwshop-store-logo">K</div>
+              <div><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop \u2022 Ships from AliExpress</div></div>
+            </div>
+            <h1 class="kwshop-title">${kwfsEsc(p.name)}</h1>
+            <div class="kwshop-price">$10.00</div>
+            <p class="kwshop-desc">${kwfsEsc(p.desc)}</p>
+            <div class="kwshop-box">
+              <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(-1)" aria-label="Decrease quantity">\u2212</button><span class="kwshop-qtyval" id="kwshopQtyVal">1</span><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
+              <div class="kwshop-row"><span>Item</span><span id="kwshopItemPrice">$10.00</span></div>
+              <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout on AliExpress</span></div>
+              <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
+              <div class="kwshop-divider"></div>
+              <div class="kwshop-total"><span>Total</span><span id="kwshopTotal">$10.00</span></div>
+              <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
+              <a class="kwshop-buy" href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Buy Direct &amp; Checkout</a>
+              <div class="kwshop-secure">\uD83D\uDD12 Secure checkout on AliExpress \u00b7 Sold by Kosher Shop</div>
+            </div>
+            <div class="kwshop-details" id="kwshopDetails">
+              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwshopDetails').classList.toggle('open')">Product Details <span class="chev">\u25be</span></button>
+              <div class="kwshop-details-body">
+                <div class="kwshop-drow"><span>Section</span><span>${kwfsEsc(sec.name)}</span></div>
+                <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
+                <div class="kwshop-drow"><span>Ships from</span><span>AliExpress</span></div>
+                <div class="kwshop-drow"><span>Listed price</span><span>$10.00 (before tax &amp; shipping)</span></div>
+                <div class="kwshop-drow"><span>View on AliExpress</span><span><a href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Open listing \u2192</a></span></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      kwshopShowStarcat();
+    }
+
+    function kwshopQtyChange(d) {
+      kwshopState.qty = Math.max(1, (kwshopState.qty || 1) + d);
+      const total = '$' + (10 * kwshopState.qty).toFixed(2);
+      const q = document.getElementById('kwshopQtyVal');
+      if (q) q.textContent = kwshopState.qty;
+      const ip = document.getElementById('kwshopItemPrice');
+      if (ip) ip.textContent = total;
+      const tp = document.getElementById('kwshopTotal');
+      if (tp) tp.textContent = total;
+    }
 
     // ---------------------------------------------------------
     // STAR SECTION — VENDOR PANEL & ISOLATED DEMO BAG
@@ -8025,5 +8412,332 @@ updateCaret();
 })();
   </script>
   <div class="kw-preview-chip">New version — preview</div>
+  <script>
+    /* =========================================================
+       NEW VERSION PREVIEW (2026-12-20): dock panels, Aurora-style
+       directory detail, glass zoomable categories field.
+       ========================================================= */
+
+    /* ---------- Dock panels ---------- */
+    function kwTogglePanel(which) {
+      const apps = document.getElementById('kwPanelApps');
+      const g = document.getElementById('kwPanelG');
+      const bd = document.getElementById('kwPanelBackdrop');
+      if (!apps || !g || !bd) return;
+      const target = which === 'apps' ? apps : g;
+      const other = which === 'apps' ? g : apps;
+      const willOpen = target.classList.contains('hidden');
+      other.classList.add('hidden');
+      target.classList.toggle('hidden', !willOpen);
+      bd.classList.toggle('hidden', !willOpen);
+    }
+    function kwClosePanels() {
+      ['kwPanelApps', 'kwPanelG', 'kwPanelBackdrop'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') kwClosePanels(); });
+
+    var KWP_APPS = [
+      { n: 'Real Estate',    g: '&#8962;',  bg: '#E8F0FE', fg: '#1A73E8', act: function(){ switchMainView('realestate'); } },
+      { n: "Today's Specials", g: '%',      bg: '#FCE8E6', fg: '#C5221F', act: function(){ switchMainView('deals'); } },
+      { n: '&#1505; Websites', g: '&#1505;', bg: '#FEF7E0', fg: '#B06000', act: function(){ switchMainView('skver'); } },
+      { n: 'Messages',       g: '&#9993;',  bg: '#E8F0FE', fg: '#1A73E8', act: function(){ openPortal('messages'); } },
+      { n: 'Kosher Chat',    g: '&#10022;', bg: '#EDE9FE', fg: '#6D28D9', act: function(){ openPortal('chat'); } },
+      { n: 'Zmanim',         g: '&#9719;',  bg: '#FEF7E0', fg: '#B06000', act: function(){ openPortal('zmanim'); } },
+      { n: 'Shabbos Lists',  g: '&#9745;',  bg: '#F1F3F4', fg: '#3C4043', act: function(){ openShabbosLists(); } },
+      { n: 'Credit Cards',   g: '&#9645;',  bg: '#E8F0FE', fg: '#1A73E8', act: function(){ openPortal('cards'); } },
+      { n: 'Buy Stocks',     g: '&#8599;',  bg: '#E6F4EA', fg: '#188038', act: function(){ openPortal('stocks'); } },
+      { n: 'Client Vault',   g: '&#9636;',  bg: '#E6F4EA', fg: '#188038', act: function(){ switchMainView('vault'); } },
+      { n: 'Exercise Equipment', g: 'Ex',   bg: '#E0F2F1', fg: '#00695C', act: function(){ kwfsOpenShopSection('exercise'); } },
+      { n: 'Baby Clothing',  g: 'Bb',       bg: '#FCE4EC', fg: '#AD1457', act: function(){ kwfsOpenShopSection('clothing'); } }
+    ];
+    function kwRenderAppsPanel() {
+      const grid = document.getElementById('kwAppsGrid');
+      if (!grid) return;
+      grid.innerHTML = KWP_APPS.map((a, i) =>
+        `<button class="kwp-tile" onclick="kwClosePanels(); KWP_APPS[${i}].act()"><span class="kwp-ic" style="background:${a.bg};color:${a.fg}">${a.g}</span><span class="lbl">${a.n}</span></button>`
+      ).join('');
+    }
+    kwRenderAppsPanel();
+
+    /* ---------- Directory detail (Aurora-style) ---------- */
+    var dirDetail = { id: null, slide: 0, timer: null };
+    function ddSlidesFor(sIdx) { return [0, 1, 2].map(i => DIR_SECTION_IMGS[(sIdx + i) % DIR_SECTION_IMGS.length]); }
+    function openDirDetail(sectionId) {
+      const sections = buildDirSections();
+      if (sections.findIndex(s => s.id === sectionId) < 0) return;
+      dirDetail.id = sectionId;
+      dirDetail.slide = 0;
+      renderDirDetail();
+      switchMainView('dirdetail');
+      ddStartTimer();
+    }
+    function renderDirDetail() {
+      const sections = buildDirSections();
+      const sIdx = sections.findIndex(s => s.id === dirDetail.id);
+      const sec = sections[sIdx];
+      const root = document.getElementById('dirDetailRoot');
+      if (!sec || !root) return;
+      const hero = sec.providers[0];
+      const rest = sec.providers.slice(1);
+      const pat = (sIdx % 6) + 1;
+      const slides = ddSlidesFor(sIdx);
+      root.innerHTML = `
+        <button class="kw-back-btn" onclick="switchMainView('skver')" aria-label="Back to &#1505; Websites">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="dd-hero">
+          ${slides.map((src, i) => `<img src="${src}" alt="${sec.title}" class="dd-slide dd-kb-${pat}${i === 0 ? ' on' : ''}">`).join('')}
+          <button class="dd-arrow prev" onclick="ddShift(-1)" aria-label="Previous photo">&#8249;</button>
+          <button class="dd-arrow next" onclick="ddShift(1)" aria-label="Next photo">&#8250;</button>
+          <div class="dd-titlewrap">
+            <h3>${sec.title}</h3>
+            <p>${sec.providers.length} verified listing${sec.providers.length === 1 ? '' : 's'} &middot; Williamsburg &amp; Monroe areas</p>
+          </div>
+        </div>
+        <div class="dd-dots">
+          ${slides.map((_, i) => `<button class="dd-dot${i === 0 ? ' active' : ''}" onclick="ddGo(${i})" aria-label="Photo ${i + 1}"></button>`).join('')}
+        </div>
+        <div class="dd-featured">
+          <div class="dd-featured-img"><img src="${sec.headerImg}" alt="${hero.name}"></div>
+          <div class="dd-featured-body">
+            <span class="dd-badge">Featured</span>
+            <h4>${hero.name}</h4>
+            <p>${hero.desc}</p>
+            <p style="font-size:11.5px;color:#94a3b8;">${hero.loc}</p>
+            <button class="dd-pill" onclick="openSkverProviderDetail('${sec.id}', '${hero.id}')">View Details &rarr;</button>
+          </div>
+        </div>
+        ${rest.length ? `
+        <h4 class="dd-cards-title">More in ${sec.title}</h4>
+        <div class="dd-cards">
+          ${rest.map(p => `
+            <button class="dd-card" onclick="openSkverProviderDetail('${sec.id}', '${p.id}')">
+              <span class="dd-card-mark" style="background:${p.bg};color:${p.color}">${p.initials}</span>
+              <span class="dd-card-name">${p.name}</span>
+              <span class="dd-card-desc">${p.desc}</span>
+              <span class="dd-card-btn">View Details</span>
+            </button>`).join('')}
+        </div>` : ''}`;
+    }
+    function ddGo(i) {
+      dirDetail.slide = ((i % 3) + 3) % 3;
+      document.querySelectorAll('#dirDetailRoot .dd-slide').forEach((el, j) => el.classList.toggle('on', j === dirDetail.slide));
+      document.querySelectorAll('#dirDetailRoot .dd-dot').forEach((el, j) => el.classList.toggle('active', j === dirDetail.slide));
+      ddStartTimer();
+    }
+    function ddShift(d) { ddGo(dirDetail.slide + d); }
+    function ddStartTimer() {
+      clearInterval(dirDetail.timer);
+      dirDetail.timer = setInterval(() => {
+        const v = document.getElementById('view-dirdetail');
+        if (v && !v.classList.contains('hidden')) {
+          dirDetail.slide = (dirDetail.slide + 1) % 3;
+          document.querySelectorAll('#dirDetailRoot .dd-slide').forEach((el, j) => el.classList.toggle('on', j === dirDetail.slide));
+          document.querySelectorAll('#dirDetailRoot .dd-dot').forEach((el, j) => el.classList.toggle('active', j === dirDetail.slide));
+        }
+      }, 5000);
+    }
+
+    /* view-dirdetail is not in switchMainView's built-in list — integrate it here */
+    (function() {
+      const origSwitch = switchMainView;
+      switchMainView = function(viewName) {
+        if (viewName !== 'dirdetail') {
+          const dd = document.getElementById('view-dirdetail');
+          if (dd) dd.classList.add('hidden');
+          clearInterval(dirDetail.timer);
+        }
+        origSwitch(viewName);
+        if (viewName === 'dirdetail') {
+          const dd = document.getElementById('view-dirdetail');
+          if (dd) dd.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+    })();
+
+    /* ---------- Featured Categories: glass motifs + zoomable field ---------- */
+    var KWF_MOTIFS = {
+      realestate: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 47 L48 17 L82 47" stroke="rgba(255,255,255,0.95)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 42 V78 H72 V42" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><rect x="42" y="58" width="12" height="20" fill="rgba(255,255,255,0.45)" stroke="rgba(255,255,255,0.9)" stroke-width="1.6"/><rect x="30" y="50" width="8" height="8" fill="rgba(255,255,255,0.5)"/><rect x="58" y="50" width="8" height="8" fill="rgba(255,255,255,0.5)"/></svg>`,
+      summer: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="16" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><g stroke="rgba(255,255,255,0.95)" stroke-width="3" stroke-linecap="round"><path d="M48 14v9"/><path d="M48 73v9"/><path d="M14 48h9"/><path d="M73 48h9"/><path d="M24 24l6 6"/><path d="M66 66l6 6"/><path d="M72 24l-6 6"/><path d="M30 66l-6 6"/></g></svg>`,
+      music: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M36 68 V28 L60 22 V58" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="28" cy="71" rx="9" ry="6.5" transform="rotate(-16 28 71)" fill="rgba(255,255,255,0.40)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><ellipse cx="52" cy="61" rx="9" ry="6.5" transform="rotate(-16 52 61)" fill="rgba(255,255,255,0.40)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/></svg>`,
+      gifts: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="22" y="42" width="52" height="36" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="17" y="30" width="62" height="13" rx="2" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M48 30 V78" stroke="rgba(255,255,255,0.85)" stroke-width="3"/><ellipse cx="37" cy="21" rx="9" ry="5.5" transform="rotate(-24 37 21)" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><ellipse cx="59" cy="21" rx="9" ry="5.5" transform="rotate(24 59 21)" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/></svg>`,
+      bulk: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 14 L80 30 L48 46 L16 30 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M16 30 L48 46 V82 L16 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M48 46 L80 30 V66 L48 82 Z" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      couches: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="28" y="18" width="40" height="32" rx="10" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="14" y="40" width="16" height="28" rx="8" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="66" y="40" width="16" height="28" rx="8" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="28" y="48" width="40" height="18" rx="6" fill="rgba(255,255,255,0.45)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M30 74 h36" stroke="rgba(255,255,255,0.9)" stroke-width="3" stroke-linecap="round"/></svg>`,
+      appliances: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="32" y="10" width="32" height="76" rx="6" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M32 34 H64" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="57" y="17" width="3.4" height="10" rx="1.7" fill="rgba(255,255,255,0.9)"/><rect x="57" y="42" width="3.4" height="16" rx="1.7" fill="rgba(255,255,255,0.9)"/></svg>`,
+      bags: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M36 38 C36 22 60 22 60 38" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="14" y="36" width="68" height="32" rx="16" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M22 50 H74" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/></svg>`,
+      deals: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M20 20 H52 L78 46 A6 6 0 0 1 78 54 L54 78 A6 6 0 0 1 46 78 L20 52 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><circle cx="33" cy="33" r="5" fill="rgba(255,255,255,0.85)"/></svg>`,
+      messages: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="14" y="26" width="68" height="46" rx="7" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M16 30 L48 54 L80 30" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      chat: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M20 18 H76 A6 6 0 0 1 82 24 V58 A6 6 0 0 1 76 64 H44 L26 80 V64 H20 A6 6 0 0 1 14 58 V24 A6 6 0 0 1 20 18 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M48 30 l3.4 8.6 8.6 3.4 -8.6 3.4 L48 54 l-3.4 -8.6 -8.6 -3.4 8.6 -3.4 Z" fill="rgba(255,255,255,0.85)"/></svg>`,
+      zmanim: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M48 32 V49 L61 56" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="48" r="3.4" fill="rgba(255,255,255,0.95)"/></svg>`,
+      shabbos: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="24" y="14" width="48" height="68" rx="8" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M33 33 l4 4 l7 -8" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 33 H64" stroke="rgba(255,255,255,0.85)" stroke-width="2.6" stroke-linecap="round"/><path d="M33 51 l4 4 l7 -8" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 51 H64" stroke="rgba(255,255,255,0.85)" stroke-width="2.6" stroke-linecap="round"/><path d="M36 68 H64" stroke="rgba(255,255,255,0.85)" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+      cards: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="12" y="24" width="72" height="50" rx="8" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M12 38 H84" stroke="rgba(255,255,255,0.9)" stroke-width="4"/><rect x="20" y="56" width="18" height="6" rx="3" fill="rgba(255,255,255,0.8)"/></svg>`,
+      stocks: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M16 14 V80 H82" stroke="rgba(255,255,255,0.8)" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M22 66 L42 48 L54 56 L76 30" stroke="rgba(255,255,255,0.98)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 28 H78 V42" stroke="rgba(255,255,255,0.98)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      listings: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 84 S22 58 22 38 A26 26 0 0 1 74 38 C74 58 48 84 48 84 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="38" r="10" fill="rgba(255,255,255,0.55)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/></svg>`,
+      exercise: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="10" y="36" width="10" height="24" rx="3" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="22" y="28" width="11" height="40" rx="3" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="63" y="28" width="11" height="40" rx="3" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><rect x="76" y="36" width="10" height="24" rx="3" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M33 48 H63" stroke="rgba(255,255,255,0.95)" stroke-width="4" stroke-linecap="round"/></svg>`,
+      clothing: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M34 14 L20 24 C26 30 30 32 33 33 V62 C33 72 40 82 48 82 C56 82 63 72 63 62 V33 C66 32 70 30 76 24 L62 14 A15 15 0 0 1 34 14 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><circle cx="43" cy="74" r="2" fill="rgba(255,255,255,0.95)"/><circle cx="53" cy="74" r="2" fill="rgba(255,255,255,0.95)"/></svg>`,
+      vault: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="24" y="42" width="48" height="38" rx="8" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/><path d="M34 42 V30 a14 14 0 0 1 28 0 V42" stroke="rgba(255,255,255,0.95)" stroke-width="3.4" fill="none"/><circle cx="48" cy="58" r="5" fill="rgba(255,255,255,0.9)"/><path d="M48 61 v7" stroke="rgba(255,255,255,0.9)" stroke-width="3" stroke-linecap="round"/></svg>`,
+      bakery: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 60 C6 52 10 36 24 31 C36 26.5 60 26.5 72 31 C86 36 90 52 82 60 C76 66 68 64 48 64 C28 64 20 66 14 60 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M31 39 l6 7 M47 37 l6 7 M63 39 l6 7" stroke="rgba(255,255,255,0.9)" stroke-width="2.6" stroke-linecap="round"/><path d="M18 76 H78" stroke="rgba(255,255,255,0.9)" stroke-width="3" stroke-linecap="round"/></svg>`,
+      shopping: `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M26 34 H70 L74 76 a5 5 0 0 1 -5 5 H27 a5 5 0 0 1 -5 -5 Z" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.95)" stroke-width="2" stroke-linejoin="round"/><path d="M36 34 V27 a12 12 0 0 1 24 0 V34" stroke="rgba(255,255,255,0.95)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="36" cy="43" r="2.4" fill="rgba(255,255,255,0.95)"/><circle cx="60" cy="43" r="2.4" fill="rgba(255,255,255,0.95)"/></svg>`
+    };
+
+    var kwf = { scale: 0.9, tx: 0, ty: 0, cols: 5, box: 200, gap: 14, cw: 0, ch: 0, boxes: [], rendered: false, _lz: null };
+    function kwfBoxes() {
+      const cats = KWFS_CATS.map(c => ({
+        name: c.name,
+        gradient: c.gradient,
+        motif: KWF_MOTIFS[c.key] || '',
+        img: c.key === 'websites' ? 'assets/samech-glass.png' : '',
+        act: function(){ kwfsOpenCard(c.key); }
+      }));
+      const extras = [
+        { name: 'Bakery', gradient: 'linear-gradient(135deg, rgba(217,164,65,.90), rgba(160,105,20,.92))', motif: KWF_MOTIFS.bakery, img: '', act: function(){ const secs = buildDirSections(); const sec = secs.find(s => s.title === 'Bakery') || secs.find(s => /bakery/i.test(s.title)) || secs.find(s => /food/i.test(s.title)); if (sec) openDirDetail(sec.id); else switchMainView('skver'); } },
+        { name: 'Shopping', gradient: 'linear-gradient(135deg, rgba(249,115,22,.88), rgba(194,65,12,.92))', motif: KWF_MOTIFS.shopping, img: '', act: function(){ kwfsOpenCard('websites'); } },
+        { name: "Today's Specials", gradient: 'linear-gradient(135deg, rgba(64,180,90,.88), rgba(28,130,60,.92))', motif: KWF_MOTIFS.deals, img: '', act: function(){ switchMainView('deals'); } },
+        { name: 'Messages', gradient: 'linear-gradient(135deg, rgba(66,133,244,.88), rgba(30,90,200,.92))', motif: KWF_MOTIFS.messages, img: '', act: function(){ openPortal('messages'); } },
+        { name: 'Kosher Chat', gradient: 'linear-gradient(135deg, rgba(120,110,230,.88), rgba(80,70,190,.92))', motif: KWF_MOTIFS.chat, img: '', act: function(){ openPortal('chat'); } },
+        { name: 'Zmanim', gradient: 'linear-gradient(135deg, rgba(245,166,35,.90), rgba(217,119,6,.92))', motif: KWF_MOTIFS.zmanim, img: '', act: function(){ openPortal('zmanim'); } },
+        { name: 'Shabbos Lists', gradient: 'linear-gradient(135deg, rgba(226,110,140,.88), rgba(190,60,100,.92))', motif: KWF_MOTIFS.shabbos, img: '', act: function(){ openShabbosLists(); } },
+        { name: 'Credit Cards', gradient: 'linear-gradient(135deg, rgba(90,110,140,.88), rgba(50,70,100,.92))', motif: KWF_MOTIFS.cards, img: '', act: function(){ openPortal('cards'); } },
+        { name: 'Buy Stocks', gradient: 'linear-gradient(135deg, rgba(40,160,110,.88), rgba(16,110,70,.92))', motif: KWF_MOTIFS.stocks, img: '', act: function(){ openPortal('stocks'); } },
+        { name: 'Live Listings by ZIP', gradient: 'linear-gradient(135deg, rgba(234,88,60,.88), rgba(200,50,30,.92))', motif: KWF_MOTIFS.listings, img: '', act: function(){ switchMainView('realestate'); } },
+        { name: 'Exercise Equipment', gradient: 'linear-gradient(135deg, rgba(30,160,170,.88), rgba(14,110,120,.92))', motif: KWF_MOTIFS.exercise, img: '', act: function(){ kwfsOpenShopSection('exercise'); } },
+        { name: 'Baby Clothing', gradient: 'linear-gradient(135deg, rgba(244,150,190,.88), rgba(220,100,150,.92))', motif: KWF_MOTIFS.clothing, img: '', act: function(){ kwfsOpenShopSection('clothing'); } },
+        { name: 'Client Vault', gradient: 'linear-gradient(135deg, rgba(60,110,220,.88), rgba(30,70,180,.92))', motif: KWF_MOTIFS.vault, img: '', act: function(){ switchMainView('vault'); } }
+      ];
+      return cats.concat(extras);
+    }
+    function kwFieldRender() {
+      const canvas = document.getElementById('kwFieldCanvas');
+      if (!canvas || kwf.rendered) return;
+      kwf.boxes = kwfBoxes();
+      canvas.innerHTML = kwf.boxes.map((b, i) =>
+        `<div class="kwf-box" data-kwf="${i}" style="background:${b.gradient};--bd:${i * 45}ms"><div class="kwf-motif" style="--shd:${(i * 0.55).toFixed(2)}s">${b.img ? `<img src="${b.img}" alt="">` : b.motif}</div><div class="kwf-name">${b.name}</div></div>`
+      ).join('');
+      kwf.rendered = true;
+      kwfLayout(true);
+      kwfBind();
+    }
+    function kwfLayout(center) {
+      const field = document.getElementById('kwField');
+      const canvas = document.getElementById('kwFieldCanvas');
+      if (!field || !canvas || !kwf.boxes.length) return;
+      kwf.cols = kwf.scale <= 0.5 ? 6 : kwf.scale <= 0.85 ? 5 : 4;
+      const rows = Math.ceil(kwf.boxes.length / kwf.cols);
+      kwf.cw = kwf.cols * kwf.box + (kwf.cols - 1) * kwf.gap;
+      kwf.ch = rows * kwf.box + (rows - 1) * kwf.gap;
+      canvas.style.gridTemplateColumns = `repeat(${kwf.cols}, ${kwf.box}px)`;
+      canvas.style.gridAutoRows = kwf.box + 'px';
+      canvas.style.width = kwf.cw + 'px';
+      canvas.style.height = kwf.ch + 'px';
+      if (center) {
+        const r = field.getBoundingClientRect();
+        kwf.tx = (r.width - kwf.cw * kwf.scale) / 2;
+        kwf.ty = (r.height - kwf.ch * kwf.scale) / 2;
+      }
+      kwfClamp();
+      kwfApply();
+    }
+    function kwfClamp() {
+      const field = document.getElementById('kwField');
+      if (!field) return;
+      const r = field.getBoundingClientRect();
+      const sw = kwf.cw * kwf.scale, sh = kwf.ch * kwf.scale;
+      kwf.tx = sw <= r.width ? (r.width - sw) / 2 : Math.min(0, Math.max(r.width - sw, kwf.tx));
+      kwf.ty = sh <= r.height ? (r.height - sh) / 2 : Math.min(0, Math.max(r.height - sh, kwf.ty));
+    }
+    function kwfApply() {
+      const c = document.getElementById('kwFieldCanvas');
+      if (c) c.style.transform = `translate(${kwf.tx}px, ${kwf.ty}px) scale(${kwf.scale})`;
+    }
+    function kwfZoomAt(factor, cx, cy) {
+      const field = document.getElementById('kwField');
+      if (!field) return;
+      const r = field.getBoundingClientRect();
+      const px = cx - r.left, py = cy - r.top;
+      const ns = Math.min(1.8, Math.max(0.32, kwf.scale * factor));
+      const k = ns / kwf.scale;
+      kwf.tx = px - (px - kwf.tx) * k;
+      kwf.ty = py - (py - kwf.ty) * k;
+      kwf.scale = ns;
+      kwfClamp();
+      kwfApply();
+      clearTimeout(kwf._lz);
+      kwf._lz = setTimeout(function(){ kwfLayout(false); }, 180);
+    }
+    function kwFieldZoom(f) {
+      const field = document.getElementById('kwField');
+      if (!field) return;
+      const r = field.getBoundingClientRect();
+      kwfZoomAt(f, r.left + r.width / 2, r.top + r.height / 2);
+    }
+    function kwFieldReset() {
+      kwf.scale = 0.9;
+      kwfLayout(true);
+    }
+    function kwfBind() {
+      const field = document.getElementById('kwField');
+      if (!field || field._kwfBound) return;
+      field._kwfBound = true;
+      const ptrs = new Map();
+      let moved = 0, downT = 0, pinchD = 0;
+      field.addEventListener('pointerdown', e => {
+        try { field.setPointerCapture(e.pointerId); } catch (err) {}
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        moved = 0; downT = Date.now();
+        if (ptrs.size === 2) {
+          const v = [...ptrs.values()];
+          pinchD = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y);
+        }
+      });
+      field.addEventListener('pointermove', e => {
+        if (!ptrs.has(e.pointerId)) return;
+        const prev = ptrs.get(e.pointerId);
+        const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (ptrs.size === 1) {
+          moved += Math.abs(dx) + Math.abs(dy);
+          kwf.tx += dx; kwf.ty += dy;
+          kwfClamp(); kwfApply();
+        } else if (ptrs.size === 2) {
+          moved += 10;
+          const v = [...ptrs.values()];
+          const d = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y);
+          if (pinchD > 0 && d > 0) kwfZoomAt(d / pinchD, (v[0].x + v[1].x) / 2, (v[0].y + v[1].y) / 2);
+          pinchD = d;
+        }
+      });
+      const up = e => {
+        const wasTap = ptrs.size === 1 && ptrs.has(e.pointerId) && moved < 9 && (Date.now() - downT) < 600;
+        ptrs.delete(e.pointerId);
+        if (ptrs.size < 2) pinchD = 0;
+        if (wasTap) {
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const box = el && el.closest ? el.closest('.kwf-box') : null;
+          if (box) {
+            const b = kwf.boxes[+box.getAttribute('data-kwf')];
+            if (b) b.act();
+          }
+        }
+      };
+      field.addEventListener('pointerup', up);
+      field.addEventListener('pointercancel', up);
+      field.addEventListener('wheel', e => {
+        e.preventDefault();
+        kwfZoomAt(e.deltaY < 0 ? 1.09 : 0.92, e.clientX, e.clientY);
+      }, { passive: false });
+    }
+    kwFieldRender();
+    window.addEventListener('load', function(){ kwfLayout(true); });
+    let kwfRzT = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(kwfRzT);
+      kwfRzT = setTimeout(function(){ kwfClamp(); kwfApply(); }, 150);
+    });
+  </script>
+
 </body>
 </html>
