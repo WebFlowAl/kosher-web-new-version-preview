@@ -1586,16 +1586,49 @@
     .dir-kb-5 { animation: dirFade 18s linear infinite backwards, kb5 19.5s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
     .dir-kb-6 { animation: dirFade 18s linear infinite backwards, kb6 23s ease-in-out infinite alternate; animation-delay: var(--fd, 0s), 0s; }
 
-    /* ---- ס Websites: long boxes instead of framed chips ---- */
-    .dir-longboxes { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #f1f5f9; }
-    .dir-longbox { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.92); border: 1px solid rgba(226,232,240,0.95); box-shadow: 0 2px 8px rgba(15,23,42,0.04); cursor: pointer; font-family: inherit; transition: transform .15s ease, background .15s ease; }
-    .dir-longbox:hover { background: #f8fafc; }
-    .dir-longbox:active { transform: scale(.99); }
-    .dir-lb-mark { width: 42px; height: 42px; flex: none; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
-    .dir-lb-text { min-width: 0; flex: 1; }
-    .dir-lb-name { display: block; font-size: 13.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dir-lb-desc { display: block; font-size: 11.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-    .dir-lb-chev { flex: none; color: #94a3b8; font-size: 20px; line-height: 1; }
+    /* ---- Section styles by type (owner mapping, 2026-12-20):
+       LIGHT VERSION almost-white glass for directory category pages;
+       clean grid + split detail panel (never stacks) for shop pages;
+       Sameach banner + featured + rotating chips for ס Websites. ---- */
+    .kwfs-headlogo { width: 52px; height: 52px; flex: none; border-radius: 16px; object-fit: cover; background: #fff; border: 1px solid rgba(226,232,240,0.95); box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+    .kwfs-pillrow { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 2px; }
+    .kwfs-pill { border: 1px solid rgba(203,213,225,0.9); background: rgba(255,255,255,0.9); color: #475569; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: background .15s ease, color .15s ease, transform .15s ease; }
+    .kwfs-pill:active { transform: scale(.96); }
+    .kwfs-pill.active { background: #1f2a37; border-color: #1f2a37; color: #fff; }
+    .kwfs-vavatar { width: 52px; height: 52px; border-radius: 50%; background: #edf1f6; color: #5a6b84; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; border: 1px solid rgba(226,232,240,0.9); }
+    .kwfs-vbox-wide .kwfs-vavatar { width: 76px; height: 76px; font-size: 22px; }
+    .kwfs-items-grid .kwfs-item { background: rgba(255,255,255,0.94); border: 1px solid rgba(226,232,240,0.95); border-radius: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); padding: 12px; }
+    .kwfs-item-imgwrap { background: #fbfcfe; }
+    .kwfs-shopsearch { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.95); border: 1px solid rgba(226,232,240,0.95); border-radius: 999px; padding: 9px 15px; margin: 14px 0 4px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    .kwfs-shopsearch svg { width: 16px; height: 16px; flex: none; color: #64748b; }
+    .kwfs-shopsearch input { border: none; background: transparent; font-size: 13.5px; color: #111827; width: 100%; font-family: inherit; }
+    .kwfs-shopsearch input:focus { outline: none; }
+    .kwshop-store-logo { background: #ffffff; border: 1px solid rgba(226,232,240,0.95); color: #5B3E99; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+    .dd-card-mark { border-radius: 50%; }
+    .dd-hero { touch-action: pan-y; }
+    /* Shop split layout: grid + sticky detail panel, never stacks (Car Leases style) */
+    .kwshop-split { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 22px; align-items: start; margin-top: 6px; }
+    .kwshop-panel { position: sticky; top: 14px; background: #fff; border: 1px solid rgba(226,232,240,0.95); border-radius: 22px; padding: 18px; box-shadow: 0 10px 26px rgba(15,23,42,0.07); }
+    .kwshop-grid .kwfs-item-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .kwshop-grid .kwfs-item.active { border-color: #2563eb; box-shadow: 0 6px 18px rgba(37,99,235,0.14); }
+    @media (max-width: 520px) {
+      .kwshop-split { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: 10px; }
+      .kwshop-panel { top: 10px; padding: 12px; border-radius: 18px; }
+      .kwshop-grid { gap: 8px; }
+      .kwshop-grid .kwfs-item { padding: 8px; border-radius: 14px; }
+      .kwshop-grid .kwfs-item-imgwrap { height: 74px; margin-bottom: 6px; }
+      .kwshop-grid .kwfs-item-name { font-size: 11.5px; }
+      .kwshop-grid .kwfs-item-price { font-size: 13px; }
+      .kwshop-panel .kwshop-title { font-size: 17px; }
+      .kwshop-panel .kwshop-price { font-size: 21px; }
+      .kwshop-panel .kwshop-desc { font-size: 12.5px; }
+      .kwshop-panel .kwshop-box { padding: 13px; }
+      .kwshop-panel .kwshop-buy { font-size: 13.5px; padding: 12px 10px; }
+    }
+    /* Draggable chip tickers: JS-driven marquee with drag + momentum
+       (the CSS marquee above stays as the no-JS fallback). */
+    .ticker-track.kw-tick { animation: none; cursor: grab; touch-action: pan-y; will-change: transform; }
+    .ticker-track.kw-tick:active { cursor: grabbing; }
 
     /* ---- Directory detail (Aurora-style) ---- */
     .dd-hero { position: relative; border-radius: 22px; overflow: hidden; height: 230px; box-shadow: 0 14px 30px rgba(15,23,42,.16); background: #e2e8f0; }
@@ -2790,13 +2823,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Explore-all-services pill (opens the app drawer; the 4-icon dock is untouched) -->
-  <button id="explorePill" onclick="toggleAppDrawer(true)" class="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 pl-3 pr-3.5 py-2 rounded-full bg-white/85 backdrop-blur-xl border border-slate-200/80 shadow-lg text-xs font-semibold text-slate-700 active:scale-95 transition">
-    <svg class="w-4 h-4 text-slate-500" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg>
-    Tap to explore all services
-    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-  </button>
 
   <!-- =========================================================
        BOTTOM FROSTED-GLASS DOCK — STRICTLY THE 4 ORIGINAL ICONS ONLY
@@ -4982,12 +5008,13 @@
         .filter(sec => sec.providers.length > 0);
 
       const container = document.getElementById('skverTradeSections');
-      if (!sections.length) {
+      const shopHtml = renderShopDirSections(q);
+      if (!sections.length && !shopHtml) {
         container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">No directory matches found.</p>';
         return;
       }
 
-      container.innerHTML = sections.map((sec, sIdx) => {
+      const dirCards = sections.map((sec, sIdx) => {
         const hero = sec.providers[0];
         const rest = sec.providers.slice(1);
         const pat = (sIdx % 6) + 1;
@@ -5014,19 +5041,78 @@
           </button>
 
           ${rest.length ? `
-          <div class="dir-longboxes">
-            ${rest.map(p => `
-              <button onclick="openSkverProviderDetail('${sec.id}', '${p.id}')" class="dir-longbox">
-                <span class="dir-lb-mark" style="background:${p.bg};color:${p.color}">${p.initials}</span>
-                <span class="dir-lb-text">
-                  <span class="dir-lb-name">${p.name}</span>
-                  <span class="dir-lb-desc">${p.desc}</span>
-                </span>
-                <span class="dir-lb-chev">&rsaquo;</span>
-              </button>`).join('')}
+          <div class="border-t border-slate-100 py-2.5 overflow-hidden">
+            <div class="ticker-track gap-2.5 px-3">
+              ${[...rest, ...rest].map(p => `
+                <button onclick="openSkverProviderDetail('${sec.id}', '${p.id}')" class="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm shrink-0 active:scale-95 transition">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-extrabold" style="background:${p.bg};color:${p.color}">${p.initials}</span>
+                  <span class="text-[11px] font-semibold text-slate-700 whitespace-nowrap">${p.name}</span>
+                </button>
+              `).join('')}
+            </div>
           </div>` : ''}
         </div>`;
-      }).join('');
+      });
+      if (shopHtml) dirCards.splice(1, 0, shopHtml);
+      container.innerHTML = dirCards.join('');
+      if (typeof kwInitTickers === 'function') kwInitTickers();
+    }
+
+    // Kosher Shop sections (Exercise Equipment, Baby Clothing) follow the
+    // same ס-menu pattern as every directory category: a banner box with
+    // rotating product photos, a featured item under the banner, and the
+    // rotating chip row underneath with the other items. Used both in the
+    // directory (view-skver) and in the ס Websites list (view-starcat).
+    function kwShopSectionCardHtml(sec, items, pat) {
+      if (!items || !items.length) return '';
+      const hero = items[0];
+      const rest = items.slice(1);
+      const slides = items.slice(0, 3);
+      return `
+        <div class="glass-card rounded-3xl overflow-hidden shadow-sm">
+          <div class="dir-banner" onclick="kwfsOpenShopSection('${sec.key}')" role="button" aria-label="Open ${kwfsEsc(sec.name)}">
+            ${slides.map(({ p }, i) => `<img src="${p.img}" alt="${kwfsEsc(sec.name)}" class="dir-slide dir-kb-${pat}" style="--fd:${i * 6}s" ${i ? 'loading="lazy"' : ''} />`).join('')}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
+              <h3 class="text-white font-extrabold text-base sm:text-lg drop-shadow">${kwfsEsc(sec.name)}</h3>
+              <button onclick="event.stopPropagation(); kwfsOpenShopSection('${sec.key}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/95 text-slate-900 text-[11px] font-bold shadow active:scale-95 transition">Open Shop &rarr;</button>
+            </div>
+          </div>
+
+          <button onclick="kwfsOpenShopProduct('${sec.key}', ${hero.idx})" class="w-full text-left p-4 flex items-center gap-3.5 hover:bg-slate-50/70 transition">
+            <img src="${hero.p.img}" alt="${kwfsEsc(hero.p.name)}" class="w-12 h-12 rounded-2xl object-cover shrink-0 border border-slate-200/80" />
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-slate-900 text-sm truncate">${kwfsEsc(hero.p.name)}</p>
+              <p class="text-xs text-slate-500 truncate">$10.00 · Sold by Kosher Shop</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">Kosher Shop · Every item $10.00 · Ships from AliExpress</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-blue-50 text-blue-700 shrink-0">Featured</span>
+          </button>
+
+          ${rest.length ? `
+          <div class="border-t border-slate-100 py-2.5 overflow-hidden">
+            <div class="ticker-track gap-2.5 px-3">
+              ${[...rest, ...rest].map(({ p, idx }) => `
+                <button onclick="kwfsOpenShopProduct('${sec.key}', ${idx})" class="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm shrink-0 active:scale-95 transition">
+                  <span class="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center shrink-0"><img src="${p.img}" alt="" class="w-full h-full object-cover" /></span>
+                  <span class="text-[11px] font-semibold text-slate-700 whitespace-nowrap">${kwfsEsc(p.name)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>` : ''}
+        </div>`;
+    }
+
+    function renderShopDirSections(q) {
+      try {
+        if (typeof KWSHOP_SECTIONS === 'undefined' || typeof KWSHOP_ITEMS === 'undefined') return '';
+        const query = (q || '').trim().toLowerCase();
+        return KWSHOP_SECTIONS.map((sec, si) => {
+          const items = (KWSHOP_ITEMS[sec.key] || []).map((p, idx) => ({ p, idx }))
+            .filter(({ p }) => !query || p.name.toLowerCase().includes(query) || sec.name.toLowerCase().includes(query));
+          return kwShopSectionCardHtml(sec, items, ((si + 1) % 6) + 1);
+        }).join('');
+      } catch (e) { return ''; }
     }
     function openExpandedTradeModal(sectionId) {
       const sec = buildDirSections().find(s => s.id === sectionId);
@@ -7380,10 +7466,11 @@ const KW_TOOLS = {
       root.innerHTML = `
         ${kwfsSearchPillHtml(cat, true)}
         <div class="kwfs-vhead">
-          <div class="kwfs-vicon kwfs-vicon-anim" style="background:${cat.gradient}">${KWFS_ICONS[cat.key]}</div>
+          <img class="kwfs-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
           <div><h3 class="kwfs-vtitle">${kwfsEsc(cat.viewTitle)}</h3><p class="kwfs-vsubtitle">${kwfsEsc(cat.subtitle)}</p></div>
           <span class="kwfs-demo-badge">Sample vendors — demo</span>
         </div>
+        <div class="kwfs-pillrow">${['All'].concat(cat.chips || []).map(s => `<button type="button" class="kwfs-pill${kwfsView.strip === s ? ' active' : ''}" data-kwfs-pill="${kwfsEsc(s)}" onclick="kwfsSetCategory('${kwfsEsc(s)}')">${s === 'All' ? 'All Categories' : kwfsEsc(s)}</button>`).join('')}</div>
         ${kwfsItemsHtml(cat.key)}
         <h3 class="kwfs-prod-title kwfs-sellers-title">Sellers</h3>
         <div class="kwfs-vgrid" id="kwfsVendorGrid"></div>
@@ -7403,7 +7490,7 @@ const KW_TOOLS = {
       if (!block || !block.items || !block.items.length) return '';
       return `
       <div class="kwfs-prod-wrap" style="margin-top:22px">
-        <h3 class="kwfs-prod-title">${kwfsEsc(kwfsCat(key).name)} — popular items</h3>
+        <h3 class="kwfs-prod-title">Featured ${kwfsEsc(kwfsCat(key).name)}</h3>
         <p class="kwfs-prod-src">${kwfsEsc(block.note)}</p>
         <div class="kwfs-items-grid" id="kwfsItemsGrid"></div>
         <p class="kwfs-empty hidden" id="kwfsItemsEmptyNote">No items match this filter — try another filter or search.</p>
@@ -7561,6 +7648,9 @@ const KW_TOOLS = {
       document.querySelectorAll('#kwfsCatMenu button').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-kwfs-cat') === s);
       });
+      document.querySelectorAll('.kwfs-pill').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-kwfs-pill') === s);
+      });
       renderKwfsItems();
       renderKwfsVendorGrid();
     }
@@ -7638,7 +7728,7 @@ const KW_TOOLS = {
       grid.innerHTML = list.map((v, vi) => `
         <div class="kwfs-vbox${vi === list.length - 1 ? ' kwfs-vbox-wide' : ''}" data-kwfs-vendor="${v.id}" onclick="kwfsOpenVendor('${cat.key}',${v.idx})">
           <span class="kwfs-sample">Sample</span>
-          <div class="kwfs-vmark">${kwfsMarkSvg(cat, v.name)}</div>
+          <div class="kwfs-vmark"><span class="kwfs-vavatar">${kwfsEsc(kwfsInitials(v.name))}</span></div>
           <p class="kwfs-vname">${kwfsEsc(v.name)}</p>
           <p class="kwfs-vspec">${kwfsEsc(v.spec)}</p>
           <div class="kwfs-vfoot"><span class="kwfs-vtag" style="background:${cat.tagBg};color:${cat.tagColor}">${kwfsEsc(v.cat)}</span><button type="button" class="kwfs-vplus" aria-label="Open ${kwfsEsc(v.name)}" onclick="event.stopPropagation(); kwfsOpenVendor('${cat.key}',${v.idx})">+</button></div>
@@ -7693,12 +7783,7 @@ const KW_TOOLS = {
       const q = (kwfsView.query || '').trim().toLowerCase();
       const sites = KWFS_SITES.filter(s => !q || (s.name + ' ' + s.cat).toLowerCase().includes(q));
       const shopSecs = KWSHOP_SECTIONS.filter(sec => !q || (sec.name + ' kosher shop').toLowerCase().includes(q));
-      list.innerHTML = shopSecs.map(sec => `
-        <a class="kwfs-site" href="#" onclick="event.preventDefault(); kwfsOpenShopSection('${sec.key}')">
-          <span class="kwfs-site-mark"><img class="kwshop-entry-img" src="${kwfsEsc(sec.img)}" alt="${kwfsEsc(sec.name)}"></span>
-          <span><span class="kwfs-site-name">${kwfsEsc(sec.name)}</span><span class="kwshop-new">New</span><br/><span class="kwfs-site-cat">Kosher Shop \u00b7 Every item $10.00</span></span>
-          <span class="kwfs-site-open">Shop now</span>
-        </a>`).join('') + sites.map(s => `
+      list.innerHTML = shopSecs.map((sec, si) => kwShopSectionCardHtml(sec, (KWSHOP_ITEMS[sec.key] || []).map((p, idx) => ({ p, idx })), ((si + 2) % 6) + 1)).join('') + sites.map(s => `
         <a class="kwfs-site" href="${kwfsEsc(s.url)}" target="_blank" rel="noopener">
           <span class="kwfs-site-mark">${kwfsMarkSvg(cat, s.name)}</span>
           <span><span class="kwfs-site-name">${kwfsEsc(s.name)}</span><br/><span class="kwfs-site-cat">${kwfsEsc(s.cat)}</span></span>
@@ -7706,6 +7791,7 @@ const KW_TOOLS = {
         </a>`).join('');
       const empty = document.getElementById('kwfsSiteEmptyNote');
       if (empty) empty.classList.toggle('hidden', (sites.length + shopSecs.length) > 0);
+      if (typeof kwInitTickers === 'function') kwInitTickers();
     }
 
     function kwfsSetSiteQuery(q) { kwfsView.query = q; renderKwfsSiteList(); }
@@ -7760,52 +7846,31 @@ const KW_TOOLS = {
       try { document.getElementById('view-starcat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
     }
 
-    function kwfsOpenShopSection(key) {
-      const sec = kwshopSection(key);
-      const root = document.getElementById('kwfsViewRoot');
-      if (!sec || !root) return;
-      kwshopState = { section: key, idx: -1, qty: 1 };
-      const items = KWSHOP_ITEMS[key] || [];
-      root.innerHTML = `
-        <button type="button" class="kwshop-back" onclick="kwfsOpenWebsites()">${KWFS_BACK_SVG}<span>Back to \u05e1 Websites</span></button>
-        <div class="kwfs-vhead">
-          <div><h3 class="kwfs-vtitle">${kwfsEsc(sec.name)}</h3><p class="kwfs-vsubtitle">Kosher Shop \u00b7 Every item $10.00 \u00b7 Ships from AliExpress</p></div>
-        </div>
-        <div class="kwfs-items-grid">${items.map((p, idx) => `
-          <article class="kwfs-prod kwfs-item" role="button" tabindex="0" aria-label="${kwfsEsc(p.name)}" onclick="kwfsOpenShopProduct('${key}', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwfsOpenShopProduct('${key}', ${idx});}">
+    function kwshopCardHtml(key, p, idx) {
+      return `
+          <article class="kwfs-prod kwfs-item${kwshopState.idx === idx ? ' active' : ''}" data-kwshop-card="${idx}" role="button" tabindex="0" aria-label="${kwfsEsc(p.name)}" onclick="kwshopSelectProduct('${key}', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwshopSelectProduct('${key}', ${idx});}">
             <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
             <h4 class="kwfs-item-name">${kwfsEsc(p.name)}</h4>
             <p class="kwfs-item-price">$10.00</p>
-          </article>`).join('')}
-        </div>`;
-      kwshopShowStarcat();
+          </article>`;
     }
 
-    function kwfsOpenShopProduct(key, idx) {
+    function kwshopDetailHtml(key, idx) {
       const sec = kwshopSection(key);
       const p = (KWSHOP_ITEMS[key] || [])[idx];
-      const root = document.getElementById('kwfsViewRoot');
-      if (!sec || !p || !root) return;
-      kwshopState = { section: key, idx: idx, qty: 1 };
-      root.innerHTML = `
-        <div class="kwshop-topbar">${kwfsEsc(p.name)} \u2022 Product Detail</div>
-        <button type="button" class="kwshop-back" onclick="kwfsOpenShopSection('${key}')">${KWFS_BACK_SVG}<span>Back to ${kwfsEsc(sec.name)}</span></button>
-        <div class="kwshop-crumb">${kwfsEsc(sec.name)} / ${kwfsEsc(p.name)}</div>
-        <div class="kwshop-layout">
-          <div>
+      if (!sec || !p) return '';
+      return `
             <div class="kwshop-mainimg"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div>
             <div class="kwshop-thumbs"><div class="kwshop-thumb"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div></div>
-          </div>
-          <div>
-            <div class="kwshop-store">
+            <div class="kwshop-store" style="margin-top:16px">
               <div class="kwshop-store-logo">K</div>
-              <div><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop \u2022 Ships from AliExpress</div></div>
+              <div><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop • Ships from AliExpress</div></div>
             </div>
             <h1 class="kwshop-title">${kwfsEsc(p.name)}</h1>
             <div class="kwshop-price">$10.00</div>
             <p class="kwshop-desc">${kwfsEsc(p.desc)}</p>
             <div class="kwshop-box">
-              <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(-1)" aria-label="Decrease quantity">\u2212</button><span class="kwshop-qtyval" id="kwshopQtyVal">1</span><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
+              <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(-1)" aria-label="Decrease quantity">−</button><span class="kwshop-qtyval" id="kwshopQtyVal">1</span><button type="button" class="kwshop-qtybtn" onclick="kwshopQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
               <div class="kwshop-row"><span>Item</span><span id="kwshopItemPrice">$10.00</span></div>
               <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout on AliExpress</span></div>
               <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
@@ -7813,21 +7878,64 @@ const KW_TOOLS = {
               <div class="kwshop-total"><span>Total</span><span id="kwshopTotal">$10.00</span></div>
               <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
               <a class="kwshop-buy" href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Buy Direct &amp; Checkout</a>
-              <div class="kwshop-secure">\uD83D\uDD12 Secure checkout on AliExpress \u00b7 Sold by Kosher Shop</div>
+              <div class="kwshop-secure">🔒 Secure checkout on AliExpress · Sold by Kosher Shop</div>
             </div>
             <div class="kwshop-details" id="kwshopDetails">
-              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwshopDetails').classList.toggle('open')">Product Details <span class="chev">\u25be</span></button>
+              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwshopDetails').classList.toggle('open')">Product Details <span class="chev">▾</span></button>
               <div class="kwshop-details-body">
                 <div class="kwshop-drow"><span>Section</span><span>${kwfsEsc(sec.name)}</span></div>
                 <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
                 <div class="kwshop-drow"><span>Ships from</span><span>AliExpress</span></div>
                 <div class="kwshop-drow"><span>Listed price</span><span>$10.00 (before tax &amp; shipping)</span></div>
-                <div class="kwshop-drow"><span>View on AliExpress</span><span><a href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Open listing \u2192</a></span></div>
+                <div class="kwshop-drow"><span>View on AliExpress</span><span><a href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Open listing →</a></span></div>
               </div>
-            </div>
-          </div>
-        </div>`;
+            </div>`;
+    }
+
+    function kwshopSelectProduct(key, idx) {
+      kwshopState = { section: key, idx: idx, qty: 1 };
+      const panel = document.getElementById('kwshopPanel');
+      if (panel) {
+        panel.innerHTML = kwshopDetailHtml(key, idx);
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ }
+      }
+      document.querySelectorAll('[data-kwshop-card]').forEach(c => c.classList.toggle('active', Number(c.getAttribute('data-kwshop-card')) === idx));
+    }
+
+    function kwshopFilterItems(key, q) {
+      const grid = document.getElementById('kwshopGrid');
+      if (!grid) return;
+      const query = (q || '').trim().toLowerCase();
+      const list = (KWSHOP_ITEMS[key] || []).map((p, idx) => ({ p, idx })).filter(({ p }) => !query || p.name.toLowerCase().includes(query));
+      grid.innerHTML = list.map(({ p, idx }) => kwshopCardHtml(key, p, idx)).join('');
+      const empty = document.getElementById('kwshopEmptyNote');
+      if (empty) empty.classList.toggle('hidden', list.length > 0);
+    }
+
+    function kwfsOpenShopSection(key, selIdx) {
+      const sec = kwshopSection(key);
+      const root = document.getElementById('kwfsViewRoot');
+      if (!sec || !root) return;
+      const items = KWSHOP_ITEMS[key] || [];
+      const sel = (typeof selIdx === 'number' && items[selIdx]) ? selIdx : 0;
+      kwshopState = { section: key, idx: sel, qty: 1 };
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwfsOpenWebsites()">${KWFS_BACK_SVG}<span>Back to ס Websites</span></button>
+        <div class="kwfs-vhead">
+          <img class="kwfs-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
+          <div><h3 class="kwfs-vtitle">${kwfsEsc(sec.name)}</h3><p class="kwfs-vsubtitle">Kosher Shop · Every item $10.00 · Ships from AliExpress</p></div>
+        </div>
+        <div class="kwfs-shopsearch">${KWFS_MAG_SVG}<input type="text" id="kwshopSearch" placeholder="Search ${kwfsEsc(sec.name.toLowerCase())}…" oninput="kwshopFilterItems('${key}', this.value)" autocomplete="off"></div>
+        <div class="kwshop-split">
+          <div class="kwfs-items-grid kwshop-grid" id="kwshopGrid">${items.map((p, idx) => kwshopCardHtml(key, p, idx)).join('')}</div>
+          <aside class="kwshop-panel" id="kwshopPanel">${kwshopDetailHtml(key, sel)}</aside>
+        </div>
+        <p class="kwfs-empty hidden" id="kwshopEmptyNote">No items match — try another search.</p>`;
       kwshopShowStarcat();
+    }
+
+    function kwfsOpenShopProduct(key, idx) {
+      kwfsOpenShopSection(key, idx);
     }
 
     function kwshopQtyChange(d) {
@@ -8465,6 +8573,7 @@ updateCaret();
       dirDetail.id = sectionId;
       dirDetail.slide = 0;
       renderDirDetail();
+      ddInitSwipe();
       switchMainView('dirdetail');
       ddStartTimer();
     }
@@ -8514,6 +8623,18 @@ updateCaret();
               <span class="dd-card-btn">View Details</span>
             </button>`).join('')}
         </div>` : ''}`;
+    }
+    function ddInitSwipe() {
+      var heroEl = document.querySelector('#dirDetailRoot .dd-hero');
+      if (!heroEl) return;
+      var hx = null;
+      heroEl.addEventListener('pointerdown', function (e) { hx = e.clientX; });
+      heroEl.addEventListener('pointerup', function (e) {
+        if (hx === null) return;
+        var d = e.clientX - hx; hx = null;
+        if (Math.abs(d) > 42) ddShift(d < 0 ? 1 : -1);
+      });
+      heroEl.addEventListener('pointercancel', function () { hx = null; });
     }
     function ddGo(i) {
       dirDetail.slide = ((i % 3) + 3) % 3;
@@ -8732,5 +8853,67 @@ updateCaret();
     });
   </script>
 
+
+<script>
+    /* Draggable chip tickers: one rAF loop drives every .ticker-track with
+       auto-scroll, pointer drag and momentum (transform-only, light).
+       If this script does not run, the CSS marquee remains as fallback. */
+    var kwTickers = new Set();
+    var kwTickRaf = null;
+    function kwInitTickers() {
+      document.querySelectorAll('.ticker-track').forEach(function (tr) {
+        if (tr.dataset.kwTick) return;
+        tr.dataset.kwTick = '1';
+        tr.classList.add('kw-tick');
+        var t = { el: tr, x: 0, mom: 0, drag: false, hover: false, lx: 0, dx: 0 };
+        kwTickers.add(t);
+        tr.addEventListener('pointerdown', function (e) {
+          t.drag = true; t.dx = 0; t.mom = 0; t.lx = e.clientX;
+          var move = function (ev) {
+            if (!t.drag) return;
+            var d = ev.clientX - t.lx; t.lx = ev.clientX;
+            t.x += d; t.dx += Math.abs(d); t.mom = d;
+          };
+          var up = function () {
+            t.drag = false;
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', up);
+            window.removeEventListener('pointercancel', up);
+          };
+          window.addEventListener('pointermove', move);
+          window.addEventListener('pointerup', up);
+          window.addEventListener('pointercancel', up);
+        });
+        tr.addEventListener('click', function (e) {
+          if (t.dx > 8) { e.preventDefault(); e.stopPropagation(); t.dx = 0; }
+        }, true);
+        tr.addEventListener('mouseenter', function () { t.hover = true; });
+        tr.addEventListener('mouseleave', function () { t.hover = false; });
+      });
+      if (!kwTickRaf) {
+        var step = function () {
+          kwTickers.forEach(function (t) {
+            if (!t.el.isConnected) { kwTickers.delete(t); return; }
+            var half = t.el.scrollWidth / 2;
+            if (half < 10) return;
+            if (!t.drag) {
+              if (Math.abs(t.mom) > 0.4) { t.x += t.mom; t.mom *= 0.94; }
+              else if (!t.hover) { t.x -= 0.45; }
+            }
+            while (t.x <= -half) t.x += half;
+            while (t.x > 0) t.x -= half;
+            t.el.style.transform = 'translate3d(' + t.x + 'px,0,0)';
+          });
+          kwTickRaf = requestAnimationFrame(step);
+        };
+        kwTickRaf = requestAnimationFrame(step);
+      }
+    }
+    window.kwInitTickers = kwInitTickers;
+    document.addEventListener('DOMContentLoaded', function () {
+      try { renderSkverDirectory(); } catch (e) { /* directory re-render is best-effort */ }
+      kwInitTickers();
+    });
+</script>
 </body>
 </html>
