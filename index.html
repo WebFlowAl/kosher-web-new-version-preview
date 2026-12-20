@@ -7341,7 +7341,7 @@ const KW_TOOLS = {
     }
 
     function renderKwfsCards() {
-      kwFieldRender();
+      if (typeof kwFieldRender === 'function') kwFieldRender();
     }
 
     function kwfsOpenCard(key, ev) {
