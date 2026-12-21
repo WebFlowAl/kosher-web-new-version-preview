@@ -1998,7 +1998,153 @@
          Rendered by the Star Section script at the end of body.
          Shows on the home (Real Estate) view only.
     ======================================================= -->
-    <section id="kwfsSection" aria-label="Featured Categories">
+
+<style>
+  /* ===== Option 5 homepage — Adaptive Spotlight + Memory Strip (2026-12-20) ===== */
+  .o5-wrap { display:flex; flex-direction:column; gap:26px; padding:6px 0 10px; }
+  .o5-head { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .o5-brand { display:flex; align-items:center; gap:12px; min-width:0; }
+  .o5-logo { width:52px; height:52px; border-radius:16px; background:#fff; box-shadow:0 4px 14px rgba(15,23,42,.10); overflow:hidden; flex:none; display:grid; place-items:center; }
+  .o5-logo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .o5-title { font-size:24px; font-weight:800; letter-spacing:-.02em; color:#0f172a; line-height:1.05; }
+  .o5-sub { font-size:12.5px; color:#64748b; margin-top:2px; }
+  .o5-headbtns { display:flex; align-items:center; gap:10px; flex:none; }
+  .o5-iconbtn { position:relative; width:44px; height:44px; border-radius:14px; border:none; background:rgba(255,255,255,.85); box-shadow:0 4px 14px rgba(15,23,42,.08); color:#334155; display:grid; place-items:center; cursor:pointer; transition:transform .18s ease, background .18s ease; }
+  .o5-iconbtn:hover { background:#fff; transform:translateY(-1px); }
+  .o5-iconbtn svg { width:21px; height:21px; }
+  .o5-badge { position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:#16a34a; color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center; box-shadow:0 2px 6px rgba(22,163,74,.4); }
+  .o5-searchwrap { position:relative; }
+  .o5-search { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.9); border-radius:999px; padding:13px 18px; box-shadow:0 6px 20px rgba(15,23,42,.07); }
+  .o5-search svg { width:19px; height:19px; color:#94a3b8; flex:none; }
+  .o5-search input { border:none; outline:none; background:transparent; font-size:15px; width:100%; color:#0f172a; font-family:inherit; }
+  .o5-results { position:absolute; left:0; right:0; top:calc(100% + 8px); z-index:35; background:rgba(255,255,255,.97); border-radius:18px; box-shadow:0 18px 44px rgba(15,23,42,.16); overflow:hidden; display:none; }
+  .o5-results.open { display:block; }
+  .o5-result { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:none; padding:11px 14px; cursor:pointer; font-family:inherit; transition:background .15s ease; }
+  .o5-result:hover { background:#f1f5f9; }
+  .o5-result img { width:40px; height:40px; border-radius:10px; object-fit:cover; flex:none; background:#f1f5f9; }
+  .o5-result .t { font-size:13.5px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .o5-result .s { font-size:11.5px; color:#64748b; }
+  .o5-result .p { margin-left:auto; font-size:13px; font-weight:800; color:#0f172a; flex:none; }
+  .o5-strip { display:flex; gap:6px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .o5-strip::-webkit-scrollbar { display:none; }
+  .o5-cat { flex:none; border:none; background:transparent; font-family:inherit; font-size:14px; font-weight:600; color:#475569; padding:9px 15px; border-radius:999px; cursor:pointer; transition:all .18s ease; white-space:nowrap; }
+  .o5-cat:hover { color:#0f172a; }
+  .o5-cat.active { background:#0f172a; color:#fff; box-shadow:0 6px 16px rgba(15,23,42,.22); }
+  .o5-heropair { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:760px){ .o5-heropair { grid-template-columns:1fr 1fr; } }
+  .o5-hero { position:relative; display:flex; gap:14px; align-items:stretch; text-align:left; border:none; cursor:pointer; font-family:inherit; background:rgba(255,255,255,.78); backdrop-filter:blur(14px); border-radius:22px; padding:18px; box-shadow:0 10px 28px rgba(15,23,42,.07); transition:transform .18s ease, box-shadow .18s ease; overflow:hidden; }
+  .o5-hero:hover { transform:translateY(-2px); box-shadow:0 16px 34px rgba(15,23,42,.10); }
+  .o5-hero-txt { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .o5-hero-badge { align-self:flex-start; font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#92400e; background:#fef3c7; padding:4px 9px; border-radius:999px; margin-bottom:9px; }
+  .o5-hero-title { font-size:19px; font-weight:800; color:#0f172a; letter-spacing:-.01em; line-height:1.15; }
+  .o5-hero-desc { font-size:13px; color:#64748b; margin-top:5px; line-height:1.45; }
+  .o5-hero-foot { margin-top:auto; padding-top:12px; display:flex; align-items:center; gap:10px; }
+  .o5-hero-price { font-size:15px; font-weight:800; color:#0f172a; }
+  .o5-hero-link { font-size:13px; font-weight:700; color:#16a34a; }
+  .o5-hero-img { width:118px; flex:none; border-radius:16px; object-fit:cover; display:block; }
+  @media (max-width:480px){ .o5-hero-img { width:96px; } }
+  .o5-bandhead { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .o5-bandtitle { font-size:17px; font-weight:800; color:#0f172a; letter-spacing:-.01em; }
+  .o5-bandsub { font-size:12px; color:#94a3b8; font-weight:600; }
+  .o5-recent { display:flex; gap:12px; overflow-x:auto; padding:6px 2px 10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .o5-recent::-webkit-scrollbar { display:none; }
+  .o5-mini { flex:none; width:238px; display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.82); border-radius:16px; padding:10px 12px; box-shadow:0 6px 18px rgba(15,23,42,.06); }
+  .o5-mini img { width:52px; height:52px; border-radius:12px; object-fit:cover; flex:none; background:#f1f5f9; }
+  .o5-mini .t { font-size:13px; font-weight:700; color:#0f172a; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .o5-mini .s { font-size:11px; color:#94a3b8; font-weight:600; margin-top:1px; }
+  .o5-mini .p { font-size:12.5px; font-weight:800; color:#0f172a; margin-top:2px; }
+  .o5-view { margin-left:auto; flex:none; border:none; background:#0f172a; color:#fff; font-family:inherit; font-size:12px; font-weight:700; padding:8px 13px; border-radius:999px; cursor:pointer; transition:transform .15s ease, background .15s ease; }
+  .o5-view:hover { background:#1e293b; transform:translateY(-1px); }
+  .o5-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media (min-width:640px){ .o5-grid { grid-template-columns:1fr 1fr; } }
+  @media (min-width:1024px){ .o5-grid { grid-template-columns:1fr 1fr 1fr; } }
+  .o5-card { display:flex; align-items:center; gap:13px; text-align:left; border:none; cursor:pointer; font-family:inherit; background:rgba(255,255,255,.82); border-radius:18px; padding:15px 16px; box-shadow:0 6px 18px rgba(15,23,42,.06); transition:transform .18s ease, box-shadow .18s ease; text-decoration:none; }
+  .o5-card:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(15,23,42,.09); }
+  .o5-card-icon { width:52px; height:52px; flex:none; border-radius:14px; background:#fff; box-shadow:0 3px 10px rgba(15,23,42,.08); display:grid; place-items:center; overflow:hidden; }
+  .o5-card-icon svg { width:40px; height:40px; }
+  .o5-card-icon img { width:100%; height:100%; object-fit:cover; }
+  .o5-card-icon .ltr { font-size:20px; font-weight:800; color:#334155; }
+  .o5-card .t { font-size:15px; font-weight:800; color:#0f172a; }
+  .o5-card .s { font-size:12px; color:#64748b; margin-top:2px; }
+  .o5-card .go { margin-left:auto; flex:none; color:#94a3b8; font-size:17px; font-weight:700; }
+  .o5-ext { font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#0369a1; background:#e0f2fe; border-radius:999px; padding:3px 8px; margin-left:8px; vertical-align:2px; }
+</style>
+
+    <!-- =======================================================
+         OPTION 5 HOMEPAGE — Adaptive Spotlight + Memory Strip
+         (additive, 2026-12-20; preview only)
+    ======================================================= -->
+    <section id="view-home5" aria-label="KosherWeb Home">
+      <div class="o5-wrap">
+        <div class="o5-head">
+          <div class="o5-brand">
+            <div class="o5-logo"><img src="assets/kosher-web-logo-clean.jpg" alt="KosherWeb"></div>
+            <div>
+              <div class="o5-title">KosherWeb</div>
+              <div class="o5-sub">New Square Community Directory</div>
+            </div>
+          </div>
+          <div class="o5-headbtns">
+            <button type="button" class="o5-iconbtn" onclick="o5BagTap()" aria-label="Your recent selections" title="Your recent selections">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h15l-1.5 9.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.7L4.5 4.5A1 1 0 0 0 3.5 4H2"/><circle cx="9.5" cy="21" r="1" fill="currentColor"/><circle cx="17" cy="21" r="1" fill="currentColor"/></svg>
+              <span class="o5-badge" id="o5CartCount">0</span>
+            </button>
+            <button type="button" class="o5-iconbtn" onclick="kwGoogleSignIn()" aria-label="Account" title="Account">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="o5-searchwrap">
+          <div class="o5-search">
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="o5SearchInput" type="text" placeholder="Search products, businesses, sections..." autocomplete="off" oninput="o5Search(this.value)" onfocus="o5Search(this.value)">
+          </div>
+          <div class="o5-results" id="o5SearchResults"></div>
+        </div>
+
+        <div class="o5-strip" id="o5CatStrip" role="tablist" aria-label="Categories"></div>
+
+        <div class="o5-heropair">
+          <button type="button" class="o5-hero" onclick="o5HeroCookies()">
+            <span class="o5-hero-txt">
+              <span class="o5-hero-badge">Kosher Shop &middot; Featured Seasonal</span>
+              <span class="o5-hero-title">Fresh Jumbo Cookie Box</span>
+              <span class="o5-hero-desc">Crisp edges, soft chewy centers &mdash; small-batch baked and boxed fresh.</span>
+              <span class="o5-hero-foot"><span class="o5-hero-price">From $12.00</span><span class="o5-hero-link">Order Direct &rarr;</span></span>
+            </span>
+            <img class="o5-hero-img" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=70" alt="Chocolate chip cookie box">
+          </button>
+          <button type="button" class="o5-hero" onclick="o5HeroCatering()">
+            <span class="o5-hero-txt">
+              <span class="o5-hero-badge">Kosher Shop &middot; Featured Seasonal</span>
+              <span class="o5-hero-title">Chef-Crafted Catering Platter</span>
+              <span class="o5-hero-desc">Party trays and platters arranged fresh for your event, ready to serve.</span>
+              <span class="o5-hero-foot"><span class="o5-hero-price">From $59.95</span><span class="o5-hero-link">Order Direct &rarr;</span></span>
+            </span>
+            <img class="o5-hero-img" src="assets/items/gifts/broadway-royal-heights-gift-tower.jpg" alt="Catering gift tower">
+          </button>
+        </div>
+
+        <div>
+          <div class="o5-bandhead">
+            <span class="o5-bandtitle">Recent Selections &middot; Fast Resume</span>
+            <span class="o5-bandsub">Pick up where you left off &middot; Kosher Shop</span>
+          </div>
+          <div class="o5-recent" id="o5RecentRow"></div>
+        </div>
+
+        <div>
+          <div class="o5-bandhead">
+            <span class="o5-bandtitle">Explore Categories</span>
+            <span class="o5-bandsub">Every section, one tap away</span>
+          </div>
+          <div class="o5-grid" id="o5Grid" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kwfsSection" class="hidden" aria-label="Featured Categories">
       <div class="kwfs-head">
         <div class="kwfs-star-badge" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="kwfsGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#D97706"/></linearGradient></defs><path d="M12 2.6l2.83 5.94 6.55.8-4.8 4.5 1.27 6.46L12 17.1l-5.85 3.2 1.27-6.46-4.8-4.5 6.55-.8L12 2.6z" fill="url(#kwfsGold)" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/></svg>
@@ -2025,7 +2171,7 @@
          VIEW 1: THE HOME OF HOUSING (REAL ESTATE — DEFAULT VIEW)
          Includes Kosher Web Logo Pill + Icon-Labeled Room Specs
     ======================================================= -->
-    <section id="view-realestate" class="glass-card rounded-[28px] p-5 sm:p-7">
+    <section id="view-realestate" class="hidden glass-card rounded-[28px] p-5 sm:p-7">
       <!-- Top Brand Identity Strip (Smooth Kosher Web Logo + Tagline) -->
       <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/60">
         <div class="flex items-center gap-2.5 group cursor-pointer" onclick="replayLogoPulse()">
@@ -2995,7 +3141,7 @@
     <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-[26px] px-3.5 py-2.5 flex items-center gap-3 shadow-[0_14px_36px_rgba(15,23,42,0.12)]">
 
       <!-- 1. Homepage — four dots -->
-      <button onclick="kwClosePanels(); switchMainView('realestate')" data-nav="realestate" class="dock-btn w-12 h-12 rounded-2xl bg-[#18181b] text-white flex items-center justify-center shadow-sm" title="Homepage" aria-label="Homepage">
+      <button onclick="kwClosePanels(); switchMainView('home5')" data-nav="home5" class="dock-btn w-12 h-12 rounded-2xl bg-[#18181b] text-white flex items-center justify-center shadow-sm" title="Homepage" aria-label="Homepage">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
       </button>
 
@@ -9669,6 +9815,276 @@ updateCaret();
       try { renderSkverDirectory(); } catch (e) { /* directory re-render is best-effort */ }
       kwInitTickers();
     });
+</script>
+
+<script>
+/* ===== Option 5 homepage logic — Adaptive Spotlight + Memory Strip ===== */
+(function () {
+  'use strict';
+  var LS_KEY = 'kwO5RecentV1';
+
+  function o5Esc(s) { return (typeof kwfsEsc === 'function') ? kwfsEsc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ---------- Recent Selections state (internal fields only) ---------- */
+  function o5Load() {
+    try { var v = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function o5Save(list) { try { localStorage.setItem(LS_KEY, JSON.stringify(list.slice(0, 8))); } catch (e) {} }
+  function o5Record(rec) {
+    if (!rec || !rec.id || !rec.title) return;
+    var list = o5Load().filter(function (r) { return r.id !== rec.id; });
+    list.unshift({ id: rec.id, title: rec.title, price: rec.price || '', img: rec.img || '', route: rec.route });
+    o5Save(list);
+    o5RenderRecent();
+  }
+  function o5Starters() {
+    var out = [];
+    try {
+      var picks = [['exercise', 0], ['clothing', 4], ['exercise', 4], ['clothing', 0]];
+      picks.forEach(function (pk) {
+        var p = (typeof KWSHOP_ITEMS !== 'undefined' && KWSHOP_ITEMS[pk[0]] || [])[pk[1]];
+        if (p) out.push({ id: 'shop:' + pk[0] + ':' + pk[1], title: p.name, price: '$10.00', img: p.img, route: { t: 'shop', key: pk[0], idx: pk[1] } });
+      });
+    } catch (e) {}
+    return out;
+  }
+  function o5RenderRecent() {
+    var row = document.getElementById('o5RecentRow');
+    var badge = document.getElementById('o5CartCount');
+    var list = o5Load();
+    if (badge) badge.textContent = list.length;
+    if (!row) return;
+    var show = list.length ? list : o5Starters();
+    row.innerHTML = show.map(function (r, i) {
+      return '<div class="o5-mini"><img src="' + o5Esc(r.img) + '" alt="">' +
+        '<div style="min-width:0"><div class="t">' + o5Esc(r.title) + '</div><div class="s">Kosher Shop</div>' +
+        (r.price ? '<div class="p">' + o5Esc(r.price) + '</div>' : '') + '</div>' +
+        '<button type="button" class="o5-view" onclick="o5Resume(' + i + ')">View</button></div>';
+    }).join('');
+    row._o5show = show;
+  }
+  window.o5Resume = function (i) {
+    var row = document.getElementById('o5RecentRow');
+    var show = (row && row._o5show) || o5Starters();
+    var r = show[i];
+    if (r) o5GoRoute(r.route);
+  };
+  window.o5BagTap = function () {
+    var row = document.getElementById('o5RecentRow');
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  function o5GoRoute(rt) {
+    if (!rt) return;
+    try {
+      if (rt.t === 'item') kwfsOpenItem(rt.key, rt.idx);
+      else if (rt.t === 'shop') kwfsOpenShopProduct(rt.key, rt.idx);
+      else if (rt.t === 'gear') kwMuOpenGear(rt.idx);
+      else if (rt.t === 'cookie') { openCookieShop(); ckOpenItem(rt.idx); }
+      else if (rt.t === 'svc') kwMuOpenSvc(rt.idx);
+      else if (rt.t === 'dir') { switchMainView('skver'); if (typeof openDirByName === 'function') openDirByName(rt.name); }
+    } catch (e) {}
+  }
+
+  /* ---------- Record views from the existing open/select functions ---------- */
+  function o5Wrap(name, make) {
+    var orig = window[name];
+    if (typeof orig !== 'function' || orig._o5wrapped) return;
+    var w = function () {
+      var res = orig.apply(this, arguments);
+      try { var rec = make.apply(null, arguments); if (rec) o5Record(rec); } catch (e) {}
+      return res;
+    };
+    w._o5wrapped = true;
+    window[name] = w;
+  }
+  o5Wrap('kwfsOpenItem', function (key, idx) {
+    var b = (typeof KWFS_PRODUCTS !== 'undefined') && KWFS_PRODUCTS[key];
+    var p = b && b.items && b.items[idx]; if (!p) return null;
+    return { id: 'item:' + key + ':' + idx, title: p.shortName || p.name, price: p.price || '', img: p.img || '', route: { t: 'item', key: key, idx: idx } };
+  });
+  function o5ShopRec(key, idx) {
+    var p = (typeof KWSHOP_ITEMS !== 'undefined' && KWSHOP_ITEMS[key] || [])[idx]; if (!p) return null;
+    return { id: 'shop:' + key + ':' + idx, title: p.name, price: '$10.00', img: p.img || '', route: { t: 'shop', key: key, idx: idx } };
+  }
+  o5Wrap('kwfsOpenShopProduct', o5ShopRec);
+  o5Wrap('kwshopSelectProduct', o5ShopRec);
+  function o5GearRec(idx) {
+    var p = (typeof KWMU_GEAR !== 'undefined') && KWMU_GEAR[idx]; if (!p) return null;
+    return { id: 'gear:' + idx, title: p.name, price: '$' + Number(p.price).toFixed(2), img: p.img || '', route: { t: 'gear', idx: idx } };
+  }
+  o5Wrap('kwMuSelectGear', o5GearRec);
+  o5Wrap('kwMuOpenGear', o5GearRec);
+  o5Wrap('ckOpenItem', function (i) {
+    var it = (typeof CK_ITEMS !== 'undefined') && CK_ITEMS[i]; if (!it) return null;
+    return { id: 'cookie:' + i, title: it.name, price: '$' + Number(it.price).toFixed(2), img: it.img || '', route: { t: 'cookie', idx: i } };
+  });
+  function o5SvcRec(i) {
+    var s = (typeof KWMU_SERVICES !== 'undefined') && KWMU_SERVICES[i]; if (!s) return null;
+    return { id: 'svc:' + i, title: s.name, price: s.rateLabel || '', img: s.img || '', route: { t: 'svc', idx: i } };
+  }
+  o5Wrap('kwMuOpenSvc', o5SvcRec);
+  o5Wrap('kwMuSelectSvc', o5SvcRec);
+
+  /* ---------- Category strip ---------- */
+  var O5_CATS = ['All Categories', 'Bakery & Food', 'Catering', 'Baby & Strollers', 'Car Leases', 'Exercise Equipment', 'Music', 'ס Websites'];
+  var o5ActiveCat = 'All Categories';
+  function o5RenderStrip() {
+    var el = document.getElementById('o5CatStrip');
+    if (!el) return;
+    el.innerHTML = O5_CATS.map(function (c) {
+      return '<button type="button" role="tab" class="o5-cat' + (c === o5ActiveCat ? ' active' : '') + '" onclick="o5CatTap(this)" data-o5cat="' + o5Esc(c) + '">' + o5Esc(c) + '</button>';
+    }).join('');
+  }
+  window.o5CatTap = function (btn) {
+    var c = btn.getAttribute('data-o5cat');
+    o5ActiveCat = c;
+    o5RenderStrip();
+    if (c === 'All Categories') { var g = document.getElementById('o5Grid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    o5RouteCat(c);
+  };
+  function o5OpenDir(reList) {
+    try {
+      var secs = buildDirSections();
+      var sec = null;
+      for (var i = 0; i < reList.length && !sec; i++) sec = secs.find(function (s) { return reList[i].test(s.title); });
+      if (sec) { openDirDetail(sec.id); return; }
+    } catch (e) {}
+    switchMainView('skver');
+  }
+  function o5RouteCat(c) {
+    if (c === 'Bakery & Food') o5OpenDir([/bakery/i]);
+    else if (c === 'Catering') o5OpenDir([/catering/i, /bakery/i, /food/i]);
+    else if (c === 'Baby & Strollers' || c === 'Car Leases') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (c === 'Exercise Equipment') kwfsOpenShopSection('exercise');
+    else if (c === 'Music') kwMuOpen();
+    else if (c === 'ס Websites') kwfsOpenWebsites();
+  }
+
+  /* ---------- Explore Categories grid ---------- */
+  var O5_GRID = [
+    { t: 'Bakery & Food', s: 'Open Selection', icon: 'bakery', act: function () { o5RouteCat('Bakery & Food'); } },
+    { t: 'Catering', s: 'Open Selection', icon: 'gifts', act: function () { o5RouteCat('Catering'); } },
+    { t: 'Baby & Strollers', s: 'Shop Baby Gear', icon: 'clothing', ext: true, act: function () { o5RouteCat('Baby & Strollers'); } },
+    { t: 'Car Leases', s: 'Browse Leases', icon: 'car', ext: true, act: function () { o5RouteCat('Car Leases'); } },
+    { t: 'Exercise Equipment', s: 'Open Selection', icon: 'exercise', act: function () { o5RouteCat('Exercise Equipment'); } },
+    { t: 'Music', s: 'Gear, Studios & Live Events', icon: 'music', act: function () { o5RouteCat('Music'); } },
+    { t: 'ס Websites', s: 'Directory & Stores', icon: 'websites', act: function () { o5RouteCat('ס Websites'); } }
+  ];
+  function o5Icon(name) {
+    if (name === 'websites') return '<img src="assets/samech-glass.png" alt="">';
+    try {
+      if (typeof KWF_MOTIFS !== 'undefined' && KWF_MOTIFS[name]) return KWF_MOTIFS[name];
+      if (typeof KWFS_ICONS !== 'undefined' && KWFS_ICONS[name]) return KWFS_ICONS[name];
+    } catch (e) {}
+    return '<span class="ltr">' + name.charAt(0).toUpperCase() + '</span>';
+  }
+  function o5RenderGrid() {
+    var el = document.getElementById('o5Grid');
+    if (!el) return;
+    el.innerHTML = '';
+    O5_GRID.forEach(function (g) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'o5-card';
+      b.innerHTML = '<span class="o5-card-icon">' + o5Icon(g.icon) + '</span><span><span class="t">' + o5Esc(g.t) + '</span>' +
+        (g.ext ? '<span class="o5-ext">Sections Preview</span>' : '') +
+        '<div class="s">' + o5Esc(g.s) + '</div></span><span class="go">&rarr;</span>';
+      b.addEventListener('click', g.act);
+      el.appendChild(b);
+    });
+  }
+
+  /* ---------- Heroes ---------- */
+  window.o5HeroCookies = function () { try { openCookieShop(); } catch (e) {} };
+  window.o5HeroCatering = function () { o5OpenDir([/catering/i, /bakery/i, /food/i]); };
+
+  /* ---------- Unified search (results labeled Kosher Shop) ---------- */
+  var o5Index = null;
+  function o5BuildIndex() {
+    var items = [];
+    try {
+      Object.keys(KWSHOP_ITEMS || {}).forEach(function (key) {
+        KWSHOP_ITEMS[key].forEach(function (p, idx) {
+          items.push({ label: p.name, sub: 'Kosher Shop', price: '$10.00', img: p.img, kw: (p.name + ' kosher shop').toLowerCase(), route: { t: 'shop', key: key, idx: idx } });
+        });
+      });
+    } catch (e) {}
+    try {
+      Object.keys(KWFS_PRODUCTS || {}).forEach(function (key) {
+        (KWFS_PRODUCTS[key].items || []).forEach(function (p, idx) {
+          items.push({ label: p.shortName || p.name, sub: 'Kosher Shop', price: p.price || '', img: p.img, kw: (p.name + ' kosher shop').toLowerCase(), route: { t: 'item', key: key, idx: idx } });
+        });
+      });
+    } catch (e) {}
+    try {
+      (KWMU_GEAR || []).forEach(function (p, idx) {
+        items.push({ label: p.name, sub: 'Kosher Shop · Music', price: '$' + Number(p.price).toFixed(2), img: p.img, kw: (p.name + ' music gear').toLowerCase(), route: { t: 'gear', idx: idx } });
+      });
+      (KWMU_SERVICES || []).forEach(function (s, idx) {
+        items.push({ label: s.name, sub: 'Kosher Shop · Music', price: s.rateLabel || '', img: s.img, kw: (s.name + ' music studio event').toLowerCase(), route: { t: 'svc', idx: idx } });
+      });
+    } catch (e) {}
+    try {
+      (CK_ITEMS || []).forEach(function (it, idx) {
+        items.push({ label: it.name, sub: 'Kosher Shop · Bakery', price: '$' + Number(it.price).toFixed(2), img: it.img, kw: (it.name + ' cookies bakery').toLowerCase(), route: { t: 'cookie', idx: idx } });
+      });
+    } catch (e) {}
+    try {
+      (storesData || []).forEach(function (s) {
+        items.push({ label: s.name, sub: 'Directory · ' + (s.category || ''), price: '', img: '', kw: (s.name + ' ' + (s.category || '') + ' directory store').toLowerCase(), route: { t: 'dir', name: s.name } });
+      });
+      (directoryPros || []).forEach(function (p) {
+        items.push({ label: p.name, sub: 'Directory · ' + (p.role || ''), price: '', img: '', kw: (p.name + ' ' + (p.role || '') + ' professional directory').toLowerCase(), route: { t: 'dir', name: p.name } });
+      });
+    } catch (e) {}
+    return items;
+  }
+  window.o5Search = function (q) {
+    var box = document.getElementById('o5SearchResults');
+    if (!box) return;
+    q = (q || '').trim().toLowerCase();
+    if (q.length < 2) { box.classList.remove('open'); box.innerHTML = ''; return; }
+    if (!o5Index) o5Index = o5BuildIndex();
+    var hits = o5Index.filter(function (it) { return it.kw.indexOf(q) > -1 || it.label.toLowerCase().indexOf(q) > -1; }).slice(0, 8);
+    if (!hits.length) {
+      box.innerHTML = '<div style="padding:14px 16px;font-size:13px;color:#64748b">No matches on KosherWeb &mdash; try another word.</div>';
+    } else {
+      box.innerHTML = hits.map(function (h, i) {
+        return '<button type="button" class="o5-result" onclick="o5PickResult(' + i + ')">' +
+          (h.img ? '<img src="' + o5Esc(h.img) + '" alt="">' : '') +
+          '<span style="min-width:0"><div class="t">' + o5Esc(h.label) + '</div><div class="s">' + o5Esc(h.sub) + '</div></span>' +
+          (h.price ? '<span class="p">' + o5Esc(h.price) + '</span>' : '') + '</button>';
+      }).join('');
+    }
+    box._o5hits = hits;
+    box.classList.add('open');
+  };
+  window.o5PickResult = function (i) {
+    var box = document.getElementById('o5SearchResults');
+    var h = box && box._o5hits && box._o5hits[i];
+    box.classList.remove('open');
+    if (h) o5GoRoute(h.route);
+  };
+  document.addEventListener('click', function (e) {
+    var w = document.querySelector('.o5-searchwrap');
+    var box = document.getElementById('o5SearchResults');
+    if (w && box && !w.contains(e.target)) box.classList.remove('open');
+  });
+
+  /* ---------- View integration: home5 is a main view ---------- */
+  var o5PrevSwitch = switchMainView;
+  switchMainView = function (viewName) {
+    o5PrevSwitch(viewName);
+    var h = document.getElementById('view-home5');
+    if (h) h.classList.toggle('hidden', viewName !== 'home5');
+    if (viewName === 'home5') o5RenderRecent();
+  };
+
+  o5RenderStrip();
+  o5RenderGrid();
+  o5RenderRecent();
+})();
 </script>
 </body>
 </html>
