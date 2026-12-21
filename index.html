@@ -1633,6 +1633,51 @@
       .kwshop-panel .kwshop-box { padding: 13px; }
       .kwshop-panel .kwshop-buy { font-size: 13.5px; padding: 12px 10px; }
     }
+    /* Music section: two-band hybrid (owner mockups, 2026-12-20) */
+    .kwmu-icon { width: 52px; height: 52px; flex: none; border-radius: 16px; background: #fff; border: 1px solid rgba(226,232,240,0.95); box-shadow: 0 2px 8px rgba(15,23,42,0.05); display: grid; place-items: center; }
+    .kwmu-icon svg { width: 38px; height: 38px; display: block; }
+    .kwmu-filterbar { display: flex; gap: 4px; overflow-x: auto; flex-wrap: nowrap; margin: 14px 0 4px; padding-bottom: 2px; scrollbar-width: none; }
+    .kwmu-filterbar::-webkit-scrollbar { display: none; }
+    .kwmu-filter { flex: none; border: none; background: transparent; color: #475569; font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 999px; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background .15s ease, color .15s ease, transform .15s ease; }
+    .kwmu-filter:active { transform: scale(.96); }
+    .kwmu-filter.active { background: #1f2a37; color: #fff; }
+    .kwmu-bandhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 0 4px; }
+    .kwmu-bandtitle { font-size: 17px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+    .kwmu-bandnote { font-size: 12px; color: #64748b; margin: 2px 0 10px; }
+    .kwmu-seeall { flex: none; border: none; background: none; color: #2563eb; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 2px 0; }
+    .kwmu-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+    .kwmu-row::-webkit-scrollbar { display: none; }
+    .kwmu-card { flex: none; width: 168px; background: rgba(255,255,255,0.94); border: 1px solid rgba(226,232,240,0.95); border-radius: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); padding: 12px; cursor: pointer; transition: transform .15s ease; display: flex; flex-direction: column; }
+    .kwmu-card:active { transform: scale(.985); }
+    .kwmu-card-img { background: #fbfcfe; border-radius: 12px; height: 110px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+    .kwmu-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kwmu-card-name { font-size: 13.5px; font-weight: 600; color: #1F2937; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
+    .kwmu-card-price { font-size: 16px; font-weight: 800; color: #030712; margin: 4px 0 10px; }
+    .kwmu-viewbtn { margin-top: auto; width: 100%; border: 1px solid rgba(15,23,42,0.14); background: #f8fafc; color: #0f172a; font-size: 13px; font-weight: 700; padding: 9px 10px; border-radius: 10px; cursor: pointer; font-family: inherit; transition: background .15s ease; }
+    .kwmu-viewbtn:hover { background: #eef2f7; }
+    .kwmu-svccard { flex: none; width: 248px; background: rgba(255,255,255,0.94); border: 1px solid rgba(226,232,240,0.95); border-radius: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); overflow: hidden; cursor: pointer; transition: transform .15s ease; display: flex; flex-direction: column; }
+    .kwmu-svccard:active { transform: scale(.985); }
+    .kwmu-svccard.active { border-color: #2563eb; box-shadow: 0 6px 18px rgba(37,99,235,0.14); }
+    .kwmu-svcimg { height: 128px; overflow: hidden; background: #fbfcfe; }
+    .kwmu-svcimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kwmu-svcbody { padding: 13px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+    .kwmu-svcname { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .kwmu-svcsub { font-size: 12px; color: #64748b; line-height: 1.45; margin-top: 4px; }
+    .kwmu-svcprice { font-size: 14px; font-weight: 800; color: #030712; margin: 10px 0; }
+    .kwmu-svcgrid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .kwmu-svcgrid .kwmu-svccard { width: auto; }
+    .kwmu-field { margin-bottom: 12px; }
+    .kwmu-field label { display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .kwmu-field input, .kwmu-field select { width: 100%; border: 1px solid rgba(15,23,42,0.14); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; color: #0f172a; background: #fff; }
+    .kwmu-reqnote { font-size: 12.5px; color: #475569; text-align: center; margin-top: 10px; line-height: 1.5; min-height: 18px; }
+    .kwmu-bookbtn { display: block; width: 100%; text-align: center; background: #2563eb; color: #fff; font-size: 15.5px; font-weight: 700; padding: 14px 16px; border: none; border-radius: 12px; cursor: pointer; font-family: inherit; transition: background .15s ease; }
+    .kwmu-bookbtn:hover { background: #1d4ed8; }
+    .kwmu-stock { font-size: 12.5px; color: #16a34a; font-weight: 600; white-space: nowrap; }
+    @media (max-width: 520px) {
+      .kwmu-card { width: 148px; }
+      .kwmu-svccard { width: 218px; }
+      .kwmu-svcgrid .kwmu-svccard { width: auto; }
+    }
     /* Draggable chip tickers: JS-driven marquee with drag + momentum
        (the CSS marquee above stays as the no-JS fallback). */
     .ticker-track.kw-tick { animation: none; cursor: grab; touch-action: pan-y; will-change: transform; }
@@ -7492,6 +7537,7 @@ const KW_TOOLS = {
         return;
       }
       if (key === 'websites') { kwfsOpenWebsites(); return; }
+      if (key === 'music') { kwMuOpen(); return; }
       kwfsOpenCategory(key);
     }
 
@@ -8043,6 +8089,299 @@ const KW_TOOLS = {
       if (ip) ip.textContent = total;
       const tp = document.getElementById('kwshopTotal');
       if (tp) tp.textContent = total;
+    }
+
+    // ---------------------------------------------------------
+    // MUSIC SECTION — two-band hybrid (owner mockups, 2026-12-20).
+    // PREVIEW DESIGN DATA: the owner ordered the mockups' full
+    // details filled in for design review ("add fake details so
+    // I can see how it will look — I will give the real details
+    // first"). Prices, rates and copy below are the mockups' —
+    // they get replaced with his real details before anything
+    // goes live. Checkout / request buttons are preview-only:
+    // they show an on-screen note, nothing is charged or sent.
+    // ---------------------------------------------------------
+    const KWMU_FILTERS = ['All Music', 'Audio Gear', 'Keyboards & Instruments', 'Recording Studios', 'Live Event Performers'];
+    const KWMU_GEAR = [
+      { name: 'Pro Studio Monitors (Pair)', price: 120, group: 'Audio Gear', img: 'assets/items/music/qsc-k12-2.jpg',
+        desc: 'Premium studio sound monitors with acoustic tuning, balanced XLR inputs, and magnetic shielding.',
+        specs: [['Type', '5-inch powered reference speakers (pair)'], ['Inputs', 'Balanced XLR / TRS combo'], ['Tuning', 'Acoustic space tuning controls'], ['Shielding', 'Magnetically shielded']] },
+      { name: '61-Key Digital Keyboard', price: 150, group: 'Keyboards & Instruments', img: 'assets/items/music/yamaha-p145.jpg',
+        desc: '61 touch-responsive keys with built-in voices, accompaniment styles and lesson functions.',
+        specs: [['Keys', '61 touch-responsive keys'], ['Voices', 'Hundreds of built-in voices & styles'], ['Lessons', 'Built-in lesson function'], ['Outputs', 'USB MIDI + headphone out']] },
+      { name: '8-Channel Audio Mixer', price: 95, group: 'Audio Gear', img: 'assets/items/music/yamaha-mg10xu.jpg',
+        desc: 'Compact 8-channel mixing console with studio-grade preamps, built-in effects and USB recording.',
+        specs: [['Channels', '8 channels, 4 mic/line preamps'], ['Effects', 'Built-in digital effects'], ['Recording', 'USB audio interface'], ['Power', 'Phantom power +48V']] },
+      { name: 'Acoustic Guitar Kit', price: 110, group: 'Keyboards & Instruments', img: 'assets/items/music/yamaha-fg800.jpg',
+        desc: 'Full-size acoustic guitar kit with gig bag, tuner, strap, picks and spare strings included.',
+        specs: [['Body', 'Full-size dreadnought'], ['Top', 'Solid spruce top'], ['Included', 'Gig bag, tuner, strap, picks, spare strings'], ['Finish', 'Natural gloss']] },
+      { name: 'Pro Studio Headphones', price: 45, group: 'Audio Gear', img: 'assets/items/music/audio-technica-ath-m50x.jpg',
+        desc: 'Closed-back studio headphones with clear, detailed sound for mixing, tracking and everyday listening.',
+        specs: [['Type', 'Closed-back, over-ear'], ['Drivers', '45mm large-aperture drivers'], ['Design', 'Collapsible, swiveling earcups'], ['Cables', 'Detachable coiled + straight cables']] },
+      { name: 'Condenser Studio Microphone', price: 60, group: 'Audio Gear', img: 'assets/items/music/audio-technica-pro-37.jpg',
+        desc: 'Studio condenser microphone with shock mount — a clear, detailed pick for vocals and instruments.',
+        specs: [['Type', 'Cardioid condenser'], ['Mount', 'Shock mount included'], ['Use', 'Vocals, instruments, overheads'], ['Power', 'Phantom power 11-52V']] },
+      { name: 'Desktop Speaker Stands (Pair)', price: 25, group: 'Audio Gear', img: 'assets/items/music/km-210-9.jpg',
+        desc: 'Height-adjustable desktop stands that lift your studio monitors to ear level for a truer mix.',
+        specs: [['Height', 'Adjustable height'], ['Top plate', 'Padded, tilt-adjustable plate'], ['Base', 'Stable weighted base'], ['Sold as', 'Pair']] }
+    ];
+    const KWMU_SERVICES = [
+      { name: 'Pro Recording Studio — Session A', sub: 'Kosher Shop · Studio', img: 'assets/items/music/focusrite-scarlett-2i2.jpg',
+        text: 'State-of-the-art control room with acoustic treatment and an empty recording booth behind glass.',
+        cta: 'Book Session', rateType: 'hour', rate: 75, rateLabel: '$75/hr',
+        details: 'Pro control room with acoustic wall treatment, recording booth behind glass, studio monitors, microphones and engineer setup included. Setup time is part of the session.' },
+      { name: 'Live Event Sound & Stage Setup', sub: 'Kosher Shop · Live Event', img: 'assets/items/music/qsc-k12-2.jpg',
+        text: 'Full sound and stage setup with PA speakers, stage lighting and microphones, ready for your event.',
+        cta: 'Inquire', rateType: 'flat', rate: 350, rateLabel: 'From $350',
+        details: 'PA speakers, mixing console, stage lighting and microphones included, with delivery, setup and sound check before the event.' },
+      { name: 'Live Event Music Package (Duo/Trio)', sub: 'Kosher Shop · Event Music', img: 'assets/items/music/ludwig-breakbeats.jpg',
+        text: 'Duo or trio live music package with piano, guitar and event speakers, ready for live playing.',
+        cta: 'Inquire', rateType: 'flat', rate: 450, rateLabel: 'From $450',
+        details: 'Duo or trio of live musicians with instruments and event speakers included. Program and setup are arranged with you before the event.' }
+    ];
+    let kwMuState = { filter: 'All Music', query: '', sel: 0, svcSel: 0, qty: 1 };
+
+    function kwMuFmt(n) { return '$' + Number(n).toFixed(2); }
+    function kwMuGearList() {
+      return KWMU_GEAR.map((p, idx) => ({ p, idx })).filter(x => kwMuState.filter === 'All Music' || kwMuState.filter === x.p.group);
+    }
+    function kwMuShowBandA() { return ['All Music', 'Audio Gear', 'Keyboards & Instruments'].includes(kwMuState.filter); }
+    function kwMuShowBandB() { return ['All Music', 'Recording Studios', 'Live Event Performers'].includes(kwMuState.filter); }
+    function kwMuShowStarcat() {
+      switchMainView('starcat');
+      const cat = kwfsCat('music');
+      if (cat) { document.body.classList.add('kwfs-tint'); document.body.style.setProperty('--kwfs-tint', cat.tint); }
+      try { document.getElementById('view-starcat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
+    }
+    function kwMuHead(sub) {
+      return `
+        <div class="kwfs-vhead">
+          <div class="kwmu-icon">${KWFS_ICONS.music}</div>
+          <div><h3 class="kwfs-vtitle">Music</h3><p class="kwfs-vsubtitle">${kwfsEsc(sub)}</p></div>
+        </div>`;
+    }
+    function kwMuGearCardHtml(x) {
+      const { p, idx } = x;
+      return `
+          <article class="kwmu-card" role="button" tabindex="0" aria-label="${kwfsEsc(p.name)}" onclick="kwMuOpenGear(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwMuOpenGear(${idx});}">
+            <div class="kwmu-card-img"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
+            <h4 class="kwmu-card-name">${kwfsEsc(p.name)}</h4>
+            <p class="kwmu-card-price">${kwMuFmt(p.price)}</p>
+            <button type="button" class="kwmu-viewbtn" onclick="event.stopPropagation(); kwMuOpenGear(${idx})">View Item</button>
+          </article>`;
+    }
+    function kwMuSvcCardHtml(s, i, btnLabel) {
+      return `
+          <article class="kwmu-svccard${kwMuState.svcSel === i ? ' active' : ''}" data-kwmu-svc="${i}" role="button" tabindex="0" aria-label="${kwfsEsc(s.name)}" onclick="kwMuOpenSvc(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwMuOpenSvc(${i});}">
+            <div class="kwmu-svcimg"><img src="${kwfsEsc(s.img)}" alt="${kwfsEsc(s.name)}" loading="lazy"></div>
+            <div class="kwmu-svcbody">
+              <h4 class="kwmu-svcname">${kwfsEsc(s.name)}</h4>
+              <p class="kwmu-svcsub">${kwfsEsc(s.sub)}</p>
+              <p class="kwmu-svcsub" style="margin-top:6px">${kwfsEsc(s.text)}</p>
+              <p class="kwmu-svcprice">${kwfsEsc(s.rateLabel)} · ${kwfsEsc(s.cta)}</p>
+              <button type="button" class="kwmu-viewbtn" onclick="event.stopPropagation(); kwMuOpenSvc(${i})">${kwfsEsc(btnLabel || 'Request Availability')}</button>
+            </div>
+          </article>`;
+    }
+    function kwMuRenderGearRow() {
+      const row = document.getElementById('kwMuGearRow');
+      if (!row) return;
+      const q = kwMuState.query.trim().toLowerCase();
+      const list = kwMuGearList().filter(x => !q || (x.p.name + ' ' + x.p.group).toLowerCase().includes(q));
+      row.innerHTML = list.map(kwMuGearCardHtml).join('');
+      const empty = document.getElementById('kwMuGearEmpty');
+      if (empty) empty.classList.toggle('hidden', list.length > 0);
+    }
+    function kwMuSearch(q) { kwMuState.query = q || ''; kwMuRenderGearRow(); }
+    function kwMuSetFilter(f) { kwMuState.filter = f; kwMuOpen(); }
+
+    function kwMuOpen() {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      const bandA = kwMuShowBandA() ? `
+        <div class="kwmu-bandhead"><h3 class="kwmu-bandtitle">Music Equipment &amp; Sound Gear</h3><button type="button" class="kwmu-seeall" onclick="kwMuOpenGear()">See All</button></div>
+        <p class="kwmu-bandnote">Band A · Direct purchase — sold by Kosher Shop</p>
+        <div class="kwmu-row" id="kwMuGearRow"></div>
+        <p class="kwfs-empty hidden" id="kwMuGearEmpty">No gear matches — try another search.</p>` : '';
+      const bandB = kwMuShowBandB() ? `
+        <div class="kwmu-bandhead"><h3 class="kwmu-bandtitle">Recording Studios &amp; Live Event Musicians</h3><button type="button" class="kwmu-seeall" onclick="kwMuOpenSvc(0)">See All</button></div>
+        <p class="kwmu-bandnote">Band B · Booking &amp; inquiry — pick a service to request availability</p>
+        <div class="kwmu-row">${KWMU_SERVICES.map((s, i) => kwMuSvcCardHtml(s, i)).join('')}</div>` : '';
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwfsBackToSections()">${KWFS_BACK_SVG}<span>Back to Sections</span></button>
+        ${kwMuHead('Kosher Shop · Music Equipment, Recording Studios & Live Event Services')}
+        <div class="kwfs-shopsearch">${KWFS_MAG_SVG}<input type="text" id="kwMuSearch" placeholder="Search instruments, audio gear, studios, performers..." value="${kwfsEsc(kwMuState.query)}" oninput="kwMuSearch(this.value)" autocomplete="off"></div>
+        <div class="kwmu-filterbar">${KWMU_FILTERS.map(f => `<button type="button" class="kwmu-filter${kwMuState.filter === f ? ' active' : ''}" onclick="kwMuSetFilter('${kwfsEsc(f)}')">${kwfsEsc(f)}</button>`).join('')}</div>
+        ${bandA}
+        ${bandB}`;
+      kwMuRenderGearRow();
+      kwMuShowStarcat();
+      document.body.classList.remove('kw-nodock');
+    }
+
+    function kwMuDetailHtml(idx) {
+      const p = KWMU_GEAR[idx];
+      if (!p) return '';
+      const total = kwMuFmt(p.price * kwMuState.qty);
+      return `
+            <div class="kwshop-mainimg"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div>
+            <div class="kwshop-thumbs"><div class="kwshop-thumb"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div></div>
+            <div class="kwshop-store" style="margin-top:16px">
+              <div class="kwshop-store-logo">K</div>
+              <div style="flex:1;min-width:0"><div class="kwshop-store-name">Kosher Shop · Verified Store</div><div class="kwshop-store-sub">Sold by Kosher Shop</div></div>
+              <span class="kwmu-stock">✓ In Stock · Ships Direct</span>
+            </div>
+            <h1 class="kwshop-title">${kwfsEsc(p.name)}</h1>
+            <div class="kwshop-price">${kwMuFmt(p.price)}</div>
+            <p class="kwshop-desc">${kwfsEsc(p.desc)}</p>
+            <div class="kwshop-box">
+              <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwMuQtyChange(-1)" aria-label="Decrease quantity">−</button><span class="kwshop-qtyval" id="kwMuQtyVal">${kwMuState.qty}</span><button type="button" class="kwshop-qtybtn" onclick="kwMuQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
+              <div class="kwshop-row"><span>Item</span><span id="kwMuItemPrice">${total}</span></div>
+              <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+              <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
+              <div class="kwshop-divider"></div>
+              <div class="kwshop-total"><span>Total</span><span id="kwMuTotal">${total}</span></div>
+              <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
+              <button type="button" class="kwshop-buy" style="border:none;cursor:pointer;font-family:inherit" onclick="kwMuPreviewNote('kwMuBuyNote')">Buy Direct &amp; Checkout — <span id="kwMuBuyPrice">${total}</span></button>
+              <a class="kwshop-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>
+              <div class="kwshop-secure">Secure checkout via Kosher Web • Free local pickup available</div>
+              <p class="kwmu-reqnote" id="kwMuBuyNote"></p>
+            </div>
+            <div class="kwshop-details" id="kwMuDetails">
+              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwMuDetails').classList.toggle('open')">Product Details <span class="chev">▾</span></button>
+              <div class="kwshop-details-body">
+                ${p.specs.map(s => `<div class="kwshop-drow"><span>${kwfsEsc(s[0])}</span><span>${kwfsEsc(s[1])}</span></div>`).join('')}
+                <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
+                <div class="kwshop-drow"><span>Listed price</span><span>${kwMuFmt(p.price)} (before tax &amp; shipping)</span></div>
+              </div>
+            </div>`;
+    }
+    function kwMuSelectGear(idx) {
+      kwMuState.sel = idx; kwMuState.qty = 1;
+      const panel = document.getElementById('kwMuPanel');
+      if (panel) { panel.innerHTML = kwMuDetailHtml(idx); try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ } }
+      document.querySelectorAll('[data-kwmu-card]').forEach(c => c.classList.toggle('active', Number(c.getAttribute('data-kwmu-card')) === idx));
+    }
+    function kwMuQtyChange(d) {
+      kwMuState.qty = Math.max(1, (kwMuState.qty || 1) + d);
+      const p = KWMU_GEAR[kwMuState.sel];
+      if (!p) return;
+      const total = kwMuFmt(p.price * kwMuState.qty);
+      const q = document.getElementById('kwMuQtyVal'); if (q) q.textContent = kwMuState.qty;
+      const ip = document.getElementById('kwMuItemPrice'); if (ip) ip.textContent = total;
+      const tp = document.getElementById('kwMuTotal'); if (tp) tp.textContent = total;
+      const bp = document.getElementById('kwMuBuyPrice'); if (bp) bp.textContent = total;
+    }
+    function kwMuFilterGear(q) {
+      const grid = document.getElementById('kwMuGrid');
+      if (!grid) return;
+      const query = (q || '').trim().toLowerCase();
+      const list = kwMuGearList().filter(x => !query || x.p.name.toLowerCase().includes(query));
+      grid.innerHTML = list.map(x => `
+          <article class="kwfs-prod kwfs-item${kwMuState.sel === x.idx ? ' active' : ''}" data-kwmu-card="${x.idx}" role="button" tabindex="0" aria-label="${kwfsEsc(x.p.name)}" onclick="kwMuSelectGear(${x.idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwMuSelectGear(${x.idx});}">
+            <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(x.p.img)}" alt="${kwfsEsc(x.p.name)}" loading="lazy"></div>
+            <h4 class="kwfs-item-name">${kwfsEsc(x.p.name)}</h4>
+            <p class="kwfs-item-price">${kwMuFmt(x.p.price)}</p>
+          </article>`).join('');
+      const empty = document.getElementById('kwMuGridEmpty');
+      if (empty) empty.classList.toggle('hidden', list.length > 0);
+    }
+    function kwMuOpenGear(selIdx) {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      const list = kwMuGearList();
+      const sel = (typeof selIdx === 'number' && KWMU_GEAR[selIdx] && list.some(x => x.idx === selIdx)) ? selIdx : (list.length ? list[0].idx : 0);
+      kwMuState.sel = sel; kwMuState.qty = 1;
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwMuOpen()">${KWFS_BACK_SVG}<span>Back to Music</span></button>
+        ${kwMuHead('Kosher Shop · Music Equipment & Sound Gear')}
+        <div class="kwfs-shopsearch">${KWFS_MAG_SVG}<input type="text" id="kwMuGearSearch" placeholder="Search music gear, items..." oninput="kwMuFilterGear(this.value)" autocomplete="off"></div>
+        <div class="kwshop-split">
+          <div class="kwfs-items-grid kwshop-grid" id="kwMuGrid"></div>
+          <aside class="kwshop-panel" id="kwMuPanel">${kwMuDetailHtml(sel)}</aside>
+        </div>
+        <p class="kwfs-empty hidden" id="kwMuGridEmpty">No items match — try another search.</p>`;
+      kwMuFilterGear('');
+      kwMuShowStarcat();
+      document.body.classList.add('kw-nodock');
+    }
+
+    function kwMuSvcHtml(i) {
+      const s = KWMU_SERVICES[i];
+      if (!s) return '';
+      const totalLine = s.rateType === 'hour' ? kwMuFmt(s.rate * 3) : s.rateLabel;
+      return `
+            <div class="kwshop-mainimg"><img src="${kwfsEsc(s.img)}" alt="${kwfsEsc(s.name)}"></div>
+            <div class="kwshop-store" style="margin-top:16px">
+              <div class="kwshop-store-logo">K</div>
+              <div><div class="kwshop-store-name">Kosher Shop · Book Studio / Live Event</div><div class="kwshop-store-sub">${kwfsEsc(s.sub)}</div></div>
+            </div>
+            <h1 class="kwshop-title">${kwfsEsc(s.name)}</h1>
+            <p class="kwshop-desc">${kwfsEsc(s.text)}</p>
+            <div class="kwshop-box">
+              <div class="kwmu-field"><label for="kwMuDate">Date</label><input type="date" id="kwMuDate" value="2026-12-24" onchange="kwMuSvcTotals()"></div>
+              <div class="kwmu-field"><label for="kwMuDur">Duration</label><select id="kwMuDur" onchange="kwMuSvcTotals()">
+                ${[1, 2, 3, 4, 5, 6, 7, 8].map(h => `<option value="${h}"${h === 3 ? ' selected' : ''}>${h} Hour${h === 1 ? '' : 's'}</option>`).join('')}
+              </select></div>
+              <div class="kwshop-row"><span>Rate</span><span>${kwfsEsc(s.rateLabel)}${s.rateType === 'hour' ? '' : ' · per event'}</span></div>
+              <div class="kwshop-divider"></div>
+              <div class="kwshop-total"><span>Total</span><span id="kwMuSvcTotal">${totalLine}</span></div>
+              <div class="kwshop-totalnote">(final quote confirmed on request)</div>
+              <button type="button" class="kwmu-bookbtn" onclick="kwMuRequest()">Request Availability</button>
+              <p class="kwmu-reqnote" id="kwMuReqNote"></p>
+            </div>
+            <div class="kwshop-details" id="kwMuSvcDetails">
+              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwMuSvcDetails').classList.toggle('open')">Service Details <span class="chev">▾</span></button>
+              <div class="kwshop-details-body">
+                <p style="font-size:13.5px;color:#334155;line-height:1.55">${kwfsEsc(s.details)}</p>
+                <div class="kwshop-drow"><span>Pricing</span><span>${kwfsEsc(s.rateLabel)}${s.rateType === 'hour' ? ' per hour' : ' per event'}</span></div>
+                <div class="kwshop-drow"><span>Booked through</span><span>Kosher Shop</span></div>
+              </div>
+            </div>`;
+    }
+    function kwMuSelectSvc(i) {
+      kwMuState.svcSel = i;
+      const panel = document.getElementById('kwMuSvcPanel');
+      if (panel) { panel.innerHTML = kwMuSvcHtml(i); try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ } }
+      document.querySelectorAll('[data-kwmu-svc]').forEach(c => c.classList.toggle('active', Number(c.getAttribute('data-kwmu-svc')) === i));
+    }
+    function kwMuSvcTotals() {
+      const s = KWMU_SERVICES[kwMuState.svcSel];
+      const el = document.getElementById('kwMuSvcTotal');
+      if (!s || !el) return;
+      if (s.rateType === 'hour') {
+        const dur = document.getElementById('kwMuDur');
+        const hrs = dur ? Number(dur.value) || 1 : 1;
+        el.textContent = kwMuFmt(s.rate * hrs);
+      } else {
+        el.textContent = s.rateLabel;
+      }
+    }
+    function kwMuOpenSvc(selIdx) {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      const sel = (typeof selIdx === 'number' && KWMU_SERVICES[selIdx]) ? selIdx : 0;
+      kwMuState.svcSel = sel;
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwMuOpen()">${KWFS_BACK_SVG}<span>Back to Music</span></button>
+        ${kwMuHead('Kosher Shop · Recording Studios & Live Event Services')}
+        <div class="kwshop-split">
+          <div class="kwmu-svcgrid">${KWMU_SERVICES.map((s, i) => kwMuSvcCardHtml(s, i, 'Select')).join('')}</div>
+          <aside class="kwshop-panel" id="kwMuSvcPanel">${kwMuSvcHtml(sel)}</aside>
+        </div>`;
+      kwMuShowStarcat();
+      document.body.classList.add('kw-nodock');
+    }
+    function kwMuPreviewNote(id) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = 'Design preview — checkout opens when the real details are added.';
+    }
+    function kwMuRequest() {
+      const note = document.getElementById('kwMuReqNote');
+      const dateEl = document.getElementById('kwMuDate');
+      if (!note) return;
+      if (dateEl && !dateEl.value) { note.textContent = 'Pick a date first — then send the request.'; return; }
+      note.textContent = 'Design preview — your request will be sent when the real details are added.';
     }
 
     // ---------------------------------------------------------
