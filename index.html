@@ -2137,6 +2137,70 @@
   .o5-card .s { font-size:12px; color:#64748b; margin-top:2px; }
   .o5-card .go { margin-left:auto; flex:none; color:#94a3b8; font-size:17px; font-weight:700; }
   .o5-ext { font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#0369a1; background:#e0f2fe; border-radius:999px; padding:3px 8px; margin-left:8px; vertical-align:2px; }
+  /* ---------- Option 5 mockup rebuild (owner-approved tablet mockup, Dec 20) ---------- */
+  .o5-head { flex-wrap:wrap; }
+  .o5-searchwrap { flex:1 1 250px; min-width:190px; order:2; }
+  .o5-brand { order:1; }
+  .o5-headbtns { order:3; }
+  @media (max-width:680px){
+    .o5-searchwrap { order:3; flex:1 1 100%; }
+    .o5-headbtns { order:2; margin-left:auto; }
+    .o5-sub { font-size:11px; }
+    .o5-title { font-size:21px; }
+    .o5-logo { width:44px; height:44px; border-radius:13px; }
+  }
+  .o5-badge.o5-badge-hide { display:none; }
+  /* Sliding category pill */
+  .o5-strip { position:relative; }
+  .o5-pill { position:absolute; left:0; top:0; z-index:0; background:#0f172a; border-radius:999px; box-shadow:0 6px 16px rgba(15,23,42,.22); opacity:0; transition:transform .2s cubic-bezier(0.22,1,0.36,1), width .2s cubic-bezier(0.22,1,0.36,1), height .2s cubic-bezier(0.22,1,0.36,1), opacity .15s ease; pointer-events:none; }
+  .o5-cat { position:relative; z-index:1; -webkit-tap-highlight-color:transparent; }
+  .o5-cat.active { background:transparent; box-shadow:none; color:#fff; }
+  /* Recent Selections — slim row, only when real recents exist */
+  .o5-recentwrap[hidden] { display:none; }
+  /* Showcase cards */
+  .o5-show-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:760px){ .o5-show-grid { grid-template-columns:1fr 1fr; } }
+  .o5-show-card { position:relative; display:flex; flex-direction:column; text-align:left; border:none; cursor:pointer; font-family:inherit; width:100%;
+    background:radial-gradient(130% 140% at 88% -10%, var(--g1) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 130% at -10% 110%, var(--g2) 0%, rgba(255,255,255,0) 52%), rgba(255,255,255,.74);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-radius:22px; padding:20px 20px 16px; box-shadow:0 12px 30px rgba(15,23,42,.07);
+    transition:transform .2s cubic-bezier(0.22,1,0.36,1), box-shadow .2s cubic-bezier(0.22,1,0.36,1); overflow:hidden; -webkit-tap-highlight-color:transparent; }
+  .o5-show-card:hover { transform:translateY(-3px) scale(1.01); box-shadow:0 22px 44px rgba(15,23,42,.13); }
+  .o5-show-card:active { transform:scale(.975); transition-duration:.11s; }
+  .o5-show-top { display:flex; gap:16px; flex:1; min-height:0; }
+  .o5-show-txt { flex:1; min-width:0; padding-top:2px; }
+  .o5-show-title { font-size:19px; font-weight:800; letter-spacing:.01em; color:#0f172a; line-height:1.18; }
+  @media (min-width:760px){ .o5-show-title { font-size:20px; } }
+  .o5-show-sub { font-size:12.5px; color:#64748b; font-weight:600; margin-top:5px; }
+  .o5-show-photo { width:44%; flex:none; border-radius:16px; overflow:hidden; box-shadow:0 8px 20px rgba(15,23,42,.10); background:#f1f5f9; align-self:stretch; min-height:118px; }
+  .o5-show-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .2s cubic-bezier(0.22,1,0.36,1); }
+  .o5-show-card:hover .o5-show-photo img { transform:scale(1.04); }
+  .o5-show-photo.trio { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; background:transparent; box-shadow:none; overflow:visible; }
+  .o5-show-photo.trio img { border-radius:12px; box-shadow:0 8px 20px rgba(15,23,42,.10); min-width:0; }
+  .o5-show-foot { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-top:14px; }
+  .o5-show-desc { font-size:13px; color:#475569; line-height:1.45; }
+  .o5-show-desc b { color:#0f172a; font-weight:800; }
+  .o5-show-seeall { flex:none; font-size:13.5px; font-weight:800; color:#0f172a; white-space:nowrap; }
+  @media (max-width:480px){ .o5-show-photo { min-height:104px; } .o5-show-title { font-size:17px; } }
+  /* ס Websites directory strip */
+  .o5-dirstrip { position:relative; display:block; width:100%; text-align:left; border:none; cursor:pointer; font-family:inherit;
+    background:radial-gradient(120% 150% at 90% -20%, #E3F0FF 0%, rgba(255,255,255,0) 55%), radial-gradient(110% 130% at -10% 120%, #FDEBD2 0%, rgba(255,255,255,0) 55%), rgba(255,255,255,.74);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-radius:22px; padding:20px 20px 16px; box-shadow:0 12px 30px rgba(15,23,42,.07);
+    transition:transform .2s cubic-bezier(0.22,1,0.36,1), box-shadow .2s cubic-bezier(0.22,1,0.36,1); overflow:hidden; -webkit-tap-highlight-color:transparent; }
+  .o5-dirstrip:hover { transform:translateY(-3px) scale(1.005); box-shadow:0 22px 44px rgba(15,23,42,.12); }
+  .o5-dirstrip:active { transform:scale(.985); transition-duration:.11s; }
+  .o5-dir-tiles { display:flex; gap:10px; overflow-x:auto; padding:14px 2px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .o5-dir-tiles::-webkit-scrollbar { display:none; }
+  .o5-dir-tile { flex:none; width:46px; height:46px; border-radius:13px; background:#fff; box-shadow:0 4px 12px rgba(15,23,42,.10); display:grid; place-items:center; overflow:hidden; }
+  .o5-dir-tile img { width:100%; height:100%; object-fit:contain; padding:5px; box-sizing:border-box; display:block; }
+  .o5-dir-tile .ltr { font-size:15px; font-weight:800; }
+  .o5-dir-hint { position:absolute; right:16px; top:64px; z-index:2; pointer-events:none; display:inline-flex; align-items:center; gap:6px;
+    font-size:10.5px; font-weight:700; color:#334155; background:rgba(255,255,255,.88); backdrop-filter:blur(8px);
+    padding:6px 10px; border-radius:999px; box-shadow:0 6px 16px rgba(15,23,42,.12); white-space:nowrap; }
+  @media (max-width:560px){ .o5-dir-hint { display:none; } }
+  /* Section entry: fast cross-fade + slight upward settle */
+  @keyframes kwViewIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+  .kw-enter { animation:kwViewIn .19s cubic-bezier(0.22,1,0.36,1); }
 </style>
 
     <!-- =======================================================
@@ -2150,8 +2214,15 @@
             <div class="o5-logo"><img src="assets/kosher-web-logo-clean.jpg" alt="KosherWeb"></div>
             <div>
               <div class="o5-title">KosherWeb</div>
-              <div class="o5-sub">New Square Community Directory</div>
+              <div class="o5-sub">New Square &amp; Skverer Community Commercial Directory</div>
             </div>
+          </div>
+          <div class="o5-searchwrap">
+            <div class="o5-search">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="o5SearchInput" type="text" placeholder="Search products, services, shops, directory..." autocomplete="off" oninput="o5SearchTyped(this.value)" onfocus="o5SearchTyped(this.value)">
+            </div>
+            <div class="o5-results" id="o5SearchResults"></div>
           </div>
           <div class="o5-headbtns">
             <button type="button" class="o5-iconbtn" onclick="o5BagTap()" aria-label="Your recent selections" title="Your recent selections">
@@ -2164,38 +2235,9 @@
           </div>
         </div>
 
-        <div class="o5-searchwrap">
-          <div class="o5-search">
-            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="o5SearchInput" type="text" placeholder="Search products, businesses, sections..." autocomplete="off" oninput="o5Search(this.value)" onfocus="o5Search(this.value)">
-          </div>
-          <div class="o5-results" id="o5SearchResults"></div>
-        </div>
+        <div class="o5-strip" id="o5CatStrip" role="tablist" aria-label="Categories"><span class="o5-pill" id="o5Pill" aria-hidden="true"></span></div>
 
-        <div class="o5-strip" id="o5CatStrip" role="tablist" aria-label="Categories"></div>
-
-        <div class="o5-heropair">
-          <button type="button" class="o5-hero" onclick="o5HeroCookies()">
-            <span class="o5-hero-txt">
-              <span class="o5-hero-badge">Kosher Shop &middot; Featured Seasonal</span>
-              <span class="o5-hero-title">Fresh Jumbo Cookie Box</span>
-              <span class="o5-hero-desc">Crisp edges, soft chewy centers &mdash; small-batch baked and boxed fresh.</span>
-              <span class="o5-hero-foot"><span class="o5-hero-price">From $12.00</span><span class="o5-hero-link">Order Direct &rarr;</span></span>
-            </span>
-            <img class="o5-hero-img" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=70" alt="Chocolate chip cookie box">
-          </button>
-          <button type="button" class="o5-hero" onclick="o5HeroCatering()">
-            <span class="o5-hero-txt">
-              <span class="o5-hero-badge">Kosher Shop &middot; Featured Seasonal</span>
-              <span class="o5-hero-title">Chef-Crafted Catering Platter</span>
-              <span class="o5-hero-desc">Party trays and platters arranged fresh for your event, ready to serve.</span>
-              <span class="o5-hero-foot"><span class="o5-hero-price">From $59.95</span><span class="o5-hero-link">Order Direct &rarr;</span></span>
-            </span>
-            <img class="o5-hero-img" src="assets/items/gifts/broadway-royal-heights-gift-tower.jpg" alt="Catering gift tower">
-          </button>
-        </div>
-
-        <div>
+        <div class="o5-recentwrap" id="o5RecentWrap" hidden>
           <div class="o5-bandhead">
             <span class="o5-bandtitle">Recent Selections &middot; Fast Resume</span>
             <span class="o5-bandsub">Pick up where you left off &middot; Kosher Shop</span>
@@ -2203,12 +2245,124 @@
           <div class="o5-recent" id="o5RecentRow"></div>
         </div>
 
-        <div>
-          <div class="o5-bandhead">
-            <span class="o5-bandtitle">Explore Categories</span>
-            <span class="o5-bandsub">Every section, one tap away</span>
-          </div>
-          <div class="o5-grid" id="o5Grid" style="margin-top:12px"></div>
+        <div class="o5-show-grid" id="o5ShowGrid">
+          <button type="button" class="o5-show-card" style="--g1:#FDEBD3;--g2:#FBE0E6" onclick="o5ShowGo('cookies')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">COOKIES &amp; BAKERY</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop &middot; Fresh Daily</span>
+              </span>
+              <span class="o5-show-photo"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=70" alt="Fresh bakery cookies on trays"></span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Bakery style jumbo cookies, boxes &amp; treats &middot; <b>From $10.00</b></span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+
+          <button type="button" class="o5-show-card" style="--g1:#F7E7BC;--g2:#DFEAC6" onclick="o5ShowGo('catering')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">CHEF-CRAFTED CATERING</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop</span>
+              </span>
+              <span class="o5-show-photo"><img src="assets/home5/catering.webp" alt="Catering trays and platters"></span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Event trays, platters &amp; buffet packages</span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+
+          <button type="button" class="o5-show-card" style="--g1:#D8EBFF;--g2:#E4F2FD" onclick="o5ShowGo('car')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">CAR LEASES &amp; AUTO SPECIALS</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop &middot; Auto Leases</span>
+              </span>
+              <span class="o5-show-photo"><img src="assets/home5/minivan.jpg" alt="White minivan"></span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Community lease specials, minivans &amp; SUVs &middot; <b>From $459/mo</b></span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+
+          <button type="button" class="o5-show-card" style="--g1:#E7E1F8;--g2:#F4E9F6" onclick="o5ShowGo('baby')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">BABY PRODUCTS &amp; GEAR</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop</span>
+              </span>
+              <span class="o5-show-photo"><img src="assets/home5/stroller.jpg" alt="Baby stroller"></span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Top strollers, car seats &amp; nursery gear &middot; <b>From $10.00</b></span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+
+          <button type="button" class="o5-show-card" style="--g1:#FBE0E7;--g2:#FDE9E2" onclick="o5ShowGo('exercise')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">EXERCISE EQUIPMENT</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop</span>
+              </span>
+              <span class="o5-show-photo"><img src="assets/home5/exercise.webp" alt="Dumbbells, yoga mat and resistance bands"></span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Home workout gear &amp; fitness accessories &middot; <b>All items $10.00</b></span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+
+          <button type="button" class="o5-show-card" style="--g1:#D9F3E6;--g2:#DFF0FA" onclick="o5ShowGo('music')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">MUSIC &amp; AUDIO GEAR</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop</span>
+              </span>
+              <span class="o5-show-photo trio">
+                <img src="assets/items/music/qsc-k12-2.jpg" alt="Powered speaker">
+                <img src="assets/items/music/yamaha-p145.jpg" alt="Digital keyboard">
+                <img src="assets/items/music/yamaha-fg800.jpg" alt="Acoustic guitar">
+              </span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Audio gear, instruments &amp; recording setups &middot; <b>From $45.00</b></span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+        </div>
+
+        <button type="button" class="o5-dirstrip" onclick="o5ShowGo('websites')">
+          <span class="o5-show-title">&#1505; WEBSITES DIRECTORY</span>
+          <span class="o5-show-sub" style="display:block">Kosher Web Certified Websites</span>
+          <span class="o5-dir-tiles" aria-hidden="true">
+            <span class="o5-dir-tile"><img src="assets/logos/rockland-kosher.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/newday-market.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/mottys.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/supreme-health.jpg" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/medwiz.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/pineapple.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/little-caesars.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/elevate-jewels.png" alt=""></span>
+            <span class="o5-dir-tile"><img src="assets/logos/webflowai.png" alt=""></span>
+            <span class="o5-dir-tile" style="background:#E8F0FE"><span class="ltr" style="color:#1A73E8">PP</span></span>
+            <span class="o5-dir-tile" style="background:#FEF7E0"><span class="ltr" style="color:#B06000">TE</span></span>
+            <span class="o5-dir-tile" style="background:#E6F4EA"><span class="ltr" style="color:#188038">SM</span></span>
+            <span class="o5-dir-tile" style="background:#FCE8E6"><span class="ltr" style="color:#C5221F">GD</span></span>
+          </span>
+          <span class="o5-dir-hint">2-Finger Pinch to Zoom &amp; Pan Bento Canvas</span>
+          <span class="o5-show-foot">
+            <span class="o5-show-desc">Browse certified kosher community websites and online services</span>
+            <span class="o5-show-seeall">Open Directory &rarr;</span>
+          </span>
+        </button>
+
+        <div class="ck-spin ck-spin-hide" id="o5Spin" aria-hidden="true">
+          <svg class="g-spinner" viewBox="25 25 50 50"><circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="4" stroke-miterlimit="10"/></svg>
+          <span class="ck-spin-label">Loading KosherWeb&hellip;</span>
         </div>
       </div>
     </section>
@@ -10002,28 +10156,37 @@ updateCaret();
   }
   function o5RenderRecent() {
     var row = document.getElementById('o5RecentRow');
+    var wrap = document.getElementById('o5RecentWrap');
     var badge = document.getElementById('o5CartCount');
     var list = o5Load();
-    if (badge) badge.textContent = list.length;
+    if (badge) {
+      badge.textContent = list.length;
+      badge.classList.toggle('o5-badge-hide', !list.length);
+    }
     if (!row) return;
-    var show = list.length ? list : o5Starters();
-    row.innerHTML = show.map(function (r, i) {
+    /* Mockup rule: the strip renders ONLY after a real item was viewed;
+       on a fresh visit it takes no space at all. */
+    if (wrap) wrap.hidden = !list.length;
+    if (!list.length) { row.innerHTML = ''; row._o5show = []; return; }
+    row.innerHTML = list.map(function (r, i) {
       return '<div class="o5-mini"><img src="' + o5Esc(r.img) + '" alt="">' +
         '<div style="min-width:0"><div class="t">' + o5Esc(r.title) + '</div><div class="s">Kosher Shop</div>' +
         (r.price ? '<div class="p">' + o5Esc(r.price) + '</div>' : '') + '</div>' +
         '<button type="button" class="o5-view" onclick="o5Resume(' + i + ')">View</button></div>';
     }).join('');
-    row._o5show = show;
+    row._o5show = list;
   }
   window.o5Resume = function (i) {
     var row = document.getElementById('o5RecentRow');
-    var show = (row && row._o5show) || o5Starters();
+    var show = (row && row._o5show) || o5Load();
     var r = show[i];
     if (r) o5GoRoute(r.route);
   };
   window.o5BagTap = function () {
-    var row = document.getElementById('o5RecentRow');
-    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var wrap = document.getElementById('o5RecentWrap');
+    var grid = document.getElementById('o5ShowGrid');
+    if (wrap && !wrap.hidden) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   function o5GoRoute(rt) {
     if (!rt) return;
@@ -10078,20 +10241,38 @@ updateCaret();
   o5Wrap('kwMuSelectSvc', o5SvcRec);
 
   /* ---------- Category strip ---------- */
-  var O5_CATS = ['All Categories', 'Bakery & Food', 'Catering', 'Baby & Strollers', 'Car Leases', 'Exercise Equipment', 'Music', 'ס Websites'];
+  var O5_CATS = ['All Categories', 'Cookies & Bakery', 'Catering', 'Car Leases', 'Baby & Strollers', 'Exercise Equipment', 'Music', 'ס Websites'];
   var o5ActiveCat = 'All Categories';
   function o5RenderStrip() {
     var el = document.getElementById('o5CatStrip');
     if (!el) return;
-    el.innerHTML = O5_CATS.map(function (c) {
+    el.innerHTML = '<span class="o5-pill" id="o5Pill" aria-hidden="true"></span>' + O5_CATS.map(function (c) {
       return '<button type="button" role="tab" class="o5-cat' + (c === o5ActiveCat ? ' active' : '') + '" onclick="o5CatTap(this)" data-o5cat="' + o5Esc(c) + '">' + o5Esc(c) + '</button>';
     }).join('');
+    requestAnimationFrame(o5MovePill);
   }
+  function o5MovePill() {
+    var el = document.getElementById('o5CatStrip');
+    var pill = document.getElementById('o5Pill');
+    if (!el || !pill) return;
+    var btn = el.querySelector('.o5-cat.active');
+    if (!btn) { pill.style.opacity = '0'; return; }
+    pill.style.width = btn.offsetWidth + 'px';
+    pill.style.height = btn.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + btn.offsetLeft + 'px,' + btn.offsetTop + 'px)';
+    pill.style.opacity = '1';
+    /* keep the active label visible inside the strip */
+    var target = btn.offsetLeft - (el.clientWidth - btn.offsetWidth) / 2;
+    if (Math.abs(el.scrollLeft - target) > 4) el.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  }
+  window.addEventListener('resize', function () { requestAnimationFrame(o5MovePill); });
+  window.addEventListener('load', function () { requestAnimationFrame(o5MovePill); });
   window.o5CatTap = function (btn) {
     var c = btn.getAttribute('data-o5cat');
     o5ActiveCat = c;
     o5RenderStrip();
-    if (c === 'All Categories') { var g = document.getElementById('o5Grid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (c === 'All Categories') { var g = document.getElementById('o5ShowGrid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    o5Spin(520);
     o5RouteCat(c);
   };
   function o5OpenDir(reList) {
@@ -10104,12 +10285,31 @@ updateCaret();
     switchMainView('skver');
   }
   function o5RouteCat(c) {
-    if (c === 'Bakery & Food') o5OpenDir([/bakery/i]);
+    if (c === 'Cookies & Bakery' || c === 'Bakery & Food') { try { openCookieShop(); } catch (e) {} }
     else if (c === 'Catering') o5OpenDir([/catering/i, /bakery/i, /food/i]);
     else if (c === 'Baby & Strollers' || c === 'Car Leases') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
     else if (c === 'Exercise Equipment') kwfsOpenShopSection('exercise');
     else if (c === 'Music') kwMuOpen();
     else if (c === 'ס Websites') kwfsOpenWebsites();
+  }
+  /* Showcase card routing (mockup homepage) */
+  window.o5ShowGo = function (k) {
+    o5Spin(520);
+    if (k === 'cookies') { try { openCookieShop(); } catch (e) {} }
+    else if (k === 'catering') o5HeroCatering();
+    else if (k === 'car' || k === 'baby') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (k === 'exercise') kwfsOpenShopSection('exercise');
+    else if (k === 'music') kwMuOpen();
+    else if (k === 'websites') kwfsOpenWebsites();
+  };
+  /* Google-style multicolor spinner (same as the cookie shop) */
+  var o5SpinTimer = null;
+  function o5Spin(ms) {
+    var el = document.getElementById('o5Spin');
+    if (!el) return;
+    el.classList.remove('ck-spin-hide');
+    clearTimeout(o5SpinTimer);
+    o5SpinTimer = setTimeout(function () { el.classList.add('ck-spin-hide'); }, ms || 520);
   }
 
   /* ---------- Explore Categories grid ---------- */
@@ -10191,6 +10391,12 @@ updateCaret();
     } catch (e) {}
     return items;
   }
+  var o5SearchTimer = null;
+  window.o5SearchTyped = function (q) {
+    clearTimeout(o5SearchTimer);
+    if ((q || '').trim().length >= 2) o5Spin(430);
+    o5SearchTimer = setTimeout(function () { window.o5Search(q); }, 240);
+  };
   window.o5Search = function (q) {
     var box = document.getElementById('o5SearchResults');
     if (!box) return;
@@ -10229,7 +10435,14 @@ updateCaret();
     o5PrevSwitch(viewName);
     var h = document.getElementById('view-home5');
     if (h) h.classList.toggle('hidden', viewName !== 'home5');
-    if (viewName === 'home5') o5RenderRecent();
+    if (viewName === 'home5') { o5RenderRecent(); requestAnimationFrame(o5MovePill); }
+    /* fast cross-fade + slight upward settle into the opened view (<=200ms) */
+    var v = document.getElementById('view-' + viewName);
+    if (v && !v.classList.contains('hidden')) {
+      v.classList.remove('kw-enter');
+      void v.offsetWidth;
+      v.classList.add('kw-enter');
+    }
   };
 
   o5RenderStrip();
