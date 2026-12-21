@@ -823,7 +823,7 @@
     /* =========================================================
        FEATURED CATEGORIES — STAR SECTION (additive, 2026-12-15)
        ========================================================= */
-    body.kwfs-tint main { background: var(--kwfs-tint, transparent); border-radius: 28px; transition: background 0.5s ease; }
+    body.kwfs-tint main { background: var(--kwfs-tint, transparent); border-radius: 28px; transition: background 0.2s ease; }
     #kwfsSection { margin-bottom: 20px; }
     .kwfs-head { display: flex; align-items: center; gap: 12px; margin: 4px 2px 14px; }
     .kwfs-star-badge { width: 42px; height: 42px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center;
@@ -840,7 +840,7 @@
       display: flex; flex-direction: column; min-height: 218px;
       backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 12px 28px rgba(45,62,130,0.18);
-      transition: transform 0.25s ease, box-shadow 0.25s ease; }
+      transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .kwfs-card:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 16px 32px rgba(45,62,130,0.22); }
     .kwfs-card-hero { min-height: 250px; }
     .kwfs-icon-wrap { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; perspective: 800px; padding: 8px 0 4px; }
@@ -883,10 +883,10 @@
       color: #1F2937; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
     .kwfs-spill-btn:hover { background: rgba(255,255,255,0.65); }
     .kwfs-spill-btn svg { width: 17px; height: 17px; }
-    .kwfs-spill-mag { overflow: hidden; transition: opacity 0.25s ease, width 0.4s var(--smooth-ease), padding 0.4s var(--smooth-ease); }
+    .kwfs-spill-mag { overflow: hidden; transition: opacity 0.2s ease, width 0.2s ease, padding 0.2s ease; }
     .kwfs-spill.open .kwfs-spill-mag { opacity: 0; width: 0; padding: 0; pointer-events: none; }
     .kwfs-spill-field { display: flex; align-items: center; gap: 6px; max-width: 0; opacity: 0; overflow: hidden;
-      transition: max-width 0.5s var(--smooth-ease), opacity 0.35s ease; }
+      transition: max-width 0.2s ease, opacity 0.2s ease; }
     .kwfs-spill.open .kwfs-spill-field { max-width: 320px; opacity: 1; }
     .kwfs-spill-input { width: 172px; border: none; background: transparent; font-size: 13.5px; color: #111827; padding: 6px 0; }
     .kwfs-spill-input:focus { outline: none; }
@@ -895,7 +895,7 @@
     .kwfs-rot { flex: none; display: flex; color: #6B7280; }
     .kwfs-rot svg { width: 14px; height: 14px; animation: kwfsRotSpin 5s linear infinite; }
     @keyframes kwfsRotSpin { to { transform: rotate(360deg); } }
-    .kwfs-spill-chev { transition: transform 0.3s var(--smooth-ease); }
+    .kwfs-spill-chev { transition: transform 0.2s ease; }
     .kwfs-spill-chev.menu-open { transform: rotate(180deg); }
     .kwfs-spill-dot { width: 7px; height: 7px; border-radius: 50%; background: #2563EB; margin: 0 6px 0 2px; display: none; flex: none; }
     .kwfs-spill-dot.on { display: block; }
@@ -1036,6 +1036,8 @@
     .kwshop-totalnote { font-size: 12px; color: #64748b; text-align: right; margin-bottom: 14px; }
     .kwshop-buy { display: block; width: 100%; text-align: center; background: #22c55e; color: #fff; font-size: 16px; font-weight: 700; padding: 15px 16px; border-radius: 12px; text-decoration: none; }
     .kwshop-buy:hover { background: #16a34a; }
+    .kwshop-call { display: block; width: 100%; text-align: center; background: #f8fafc; color: #0f172a; font-size: 15px; font-weight: 700; padding: 13px 16px; border: 1px solid rgba(15,23,42,0.14); border-radius: 12px; text-decoration: none; margin-top: 10px; }
+    .kwshop-call:hover { background: #eef2f7; }
     .kwshop-secure { font-size: 12.5px; color: #64748b; text-align: center; margin-top: 12px; }
     .kwshop-details { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); margin-top: 18px; overflow: hidden; }
     .kwshop-details-head { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: none; padding: 18px 20px; font-size: 15.5px; font-weight: 700; color: #0f172a; cursor: pointer; font-family: inherit; }
@@ -1536,6 +1538,12 @@
     .kwdock-imgbtn { padding: 0 !important; overflow: hidden; background: #111827; }
     .kwdock-imgbtn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    /* ---- Dock never covers a detail/product view (owner spec,
+       2026-12-20): while the shop split view or a directory product
+       page is open, the dock slides away; it returns on list views. ---- */
+    #kwDock { transition: opacity .2s ease, transform .2s ease; }
+    body.kw-nodock #kwDock { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+
     /* ---- Dock panels (Our Apps / Google-style apps) ---- */
     .kw-panel-backdrop { position: fixed; inset: 0; z-index: 44; background: rgba(15,23,42,0.16); }
     .kw-panel { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 46;
@@ -1543,7 +1551,7 @@
       background: rgba(255,255,255,0.95); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid rgba(255,255,255,0.9); border-radius: 26px;
       box-shadow: 0 24px 50px rgba(15,23,42,0.22); padding: 18px 18px 14px;
-      animation: kwPanelIn .28s cubic-bezier(.22,1,.36,1); }
+      animation: kwPanelIn .2s ease; }
     @keyframes kwPanelIn { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
     .kw-panel-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
     .kw-panel-head h3 { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.2; }
@@ -1648,7 +1656,7 @@
     .dd-titlewrap h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 600; letter-spacing: .01em; line-height: 1.15; }
     .dd-titlewrap p { font-size: 12px; opacity: .92; margin-top: 3px; }
     .dd-dots { display: flex; justify-content: center; gap: 7px; margin: 12px 0 2px; }
-    .dd-dot { width: 6px; height: 6px; border-radius: 999px; border: none; background: rgba(15,23,42,.18); cursor: pointer; padding: 0; transition: width .25s ease, background .25s ease; }
+    .dd-dot { width: 6px; height: 6px; border-radius: 999px; border: none; background: rgba(15,23,42,.18); cursor: pointer; padding: 0; transition: width .2s ease, background .2s ease; }
     .dd-dot.active { width: 22px; background: #0f172a; }
     .dd-featured { display: grid; grid-template-columns: 1fr; margin-top: 16px; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 10px 24px rgba(15,23,42,.07); }
     @media (min-width: 640px) { .dd-featured { grid-template-columns: 1fr 1fr; } }
@@ -2837,7 +2845,7 @@
        Homepage (four dots) | ס Websites (his pinwheel) |
        Our Apps (his hexagon ring) | Google-style apps (his "G")
        ========================================================= -->
-  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
+  <nav id="kwDock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
     <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-[26px] px-3.5 py-2.5 flex items-center gap-3 shadow-[0_14px_36px_rgba(15,23,42,0.12)]">
 
       <!-- 1. Homepage — four dots -->
@@ -7454,6 +7462,7 @@ const KW_TOOLS = {
       kwfsView = { key, strip: 'All', query: '', searchOpen: false, phIdx: 0 };
       renderKwfsView();
       switchMainView('starcat');
+      document.body.classList.remove('kw-nodock');
       const cat = kwfsCat(key);
       document.body.classList.add('kwfs-tint');
       document.body.style.setProperty('--kwfs-tint', cat.tint);
@@ -7798,6 +7807,7 @@ const KW_TOOLS = {
       kwfsView = { key: 'websites', strip: 'All', query: '', searchOpen: false, phIdx: 0 };
       renderKwfsWebsitesView();
       switchMainView('starcat');
+      document.body.classList.remove('kw-nodock');
       const cat = kwfsCat('websites');
       document.body.classList.add('kwfs-tint');
       document.body.style.setProperty('--kwfs-tint', cat.tint);
@@ -7922,6 +7932,7 @@ const KW_TOOLS = {
               <div class="kwshop-total"><span>Total</span><span id="kwshopTotal">$10.00</span></div>
               <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
               <a class="kwshop-buy" href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Buy Direct &amp; Checkout</a>
+              <a class="kwshop-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>
               <div class="kwshop-secure">🔒 Secure checkout · Sold by Kosher Shop</div>
             </div>
             <div class="kwshop-details" id="kwshopDetails">
@@ -7976,6 +7987,7 @@ const KW_TOOLS = {
         </div>
         <p class="kwfs-empty hidden" id="kwshopEmptyNote">No items match — try another search.</p>`;
       kwshopShowStarcat();
+      document.body.classList.add('kw-nodock');
     }
 
     function kwfsOpenShopProduct(key, idx) {
@@ -8057,7 +8069,7 @@ const KW_TOOLS = {
       if (scEl && viewName !== 'starcat') scEl.classList.add('hidden');
       const star = document.getElementById('kwfsSection');
       if (star) star.classList.toggle('hidden', viewName !== 'realestate');
-      if (viewName !== 'starcat') { document.body.classList.remove('kwfs-tint'); document.body.style.removeProperty('--kwfs-tint'); kwfsStopPh(); kwfsCloseItem(); }
+      if (viewName !== 'starcat') { document.body.classList.remove('kwfs-tint'); document.body.style.removeProperty('--kwfs-tint'); kwfsStopPh(); kwfsCloseItem(); document.body.classList.remove('kw-nodock'); }
     };
 
     renderKwfsCards();
@@ -8709,6 +8721,7 @@ updateCaret();
           clearInterval(dirDetail.timer);
         }
         origSwitch(viewName);
+        document.body.classList.toggle('kw-nodock', viewName === 'dirdetail');
         if (viewName === 'dirdetail') {
           const dd = document.getElementById('view-dirdetail');
           if (dd) dd.classList.remove('hidden');
