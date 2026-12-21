@@ -1687,6 +1687,36 @@
       .kwmu-svccard { width: 218px; }
       .kwmu-svcgrid .kwmu-svccard { width: auto; }
     }
+    /* Appliances section: Ovens, Fridges & Freezers (owner spec + mockup, 2026-12-20).
+       Same locked light frosted language and 2-step flow as the other shop
+       sections; cool silver/ice-blue tint; cashback pill + wallet line at the
+       owner's 3% appliances cashback rate. No phone button in this section. */
+    .kwap-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+    @media (min-width: 760px) { .kwap-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    .kwap-card { background: rgba(255,255,255,0.94); border: 1px solid rgba(226,232,240,0.95); border-radius: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); padding: 14px; cursor: pointer; text-align: left; font-family: inherit; width: 100%; transition: transform .2s cubic-bezier(0.22,1,0.36,1), box-shadow .2s cubic-bezier(0.22,1,0.36,1); }
+    .kwap-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15,23,42,0.10); }
+    .kwap-card:active { transform: scale(.975); transition-duration: .11s; }
+    .kwap-card-img { background: #fbfcfe; border-radius: 14px; height: 168px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 12px; }
+    .kwap-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s cubic-bezier(0.22,1,0.36,1); }
+    .kwap-card:hover .kwap-card-img img { transform: scale(1.04); }
+    .kwap-card-name { font-size: 15.5px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .kwap-card-tag { font-size: 12px; color: #64748b; margin-top: 3px; line-height: 1.4; }
+    .kwap-card-label { font-size: 12px; color: #64748b; margin-top: 8px; }
+    .kwap-card-pricerow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .kwap-card-price { font-size: 17px; font-weight: 800; color: #030712; }
+    .kwap-cb { display: inline-block; background: #E6F4EA; color: #1f9d63; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .kwap-seeallbar { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 16px; border: none; background: #1f2a37; color: #fff; font-size: 14.5px; font-weight: 700; padding: 14px 18px; border-radius: 14px; cursor: pointer; font-family: inherit; transition: transform .2s cubic-bezier(0.22,1,0.36,1), background .15s ease; }
+    .kwap-seeallbar:hover { background: #111827; }
+    .kwap-seeallbar:active { transform: scale(.975); transition-duration: .11s; }
+    .kwap-cashline { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 14px; color: #334155; }
+    .kwap-cashline b { color: #1f9d63; font-weight: 800; }
+    .kwap-cashcap { font-size: 11px; color: #94a3b8; margin-top: 3px; line-height: 1.45; }
+    @media (max-width: 640px) {
+      .kwap-split { grid-template-columns: 1fr; }
+      .kwap-split .kwshop-panel { position: sticky; top: auto; bottom: 8px; max-height: 64vh; overflow-y: auto; border-radius: 22px; box-shadow: 0 -10px 30px rgba(15,23,42,0.13); }
+      .kwap-card-img { height: 190px; }
+    }
+
     /* Draggable chip tickers: JS-driven marquee with drag + momentum
        (the CSS marquee above stays as the no-JS fallback). */
     .ticker-track.kw-tick { animation: none; cursor: grab; touch-action: pan-y; will-change: transform; }
@@ -2330,6 +2360,23 @@
             </span>
             <span class="o5-show-foot">
               <span class="o5-show-desc">Audio gear, instruments &amp; recording setups &middot; <b>From $45.00</b></span>
+              <span class="o5-show-seeall">See All &rarr;</span>
+            </span>
+          </button>
+          <button type="button" class="o5-show-card" style="--g1:#DCE9F2;--g2:#EAF3FA" onclick="o5ShowGo('appliances')">
+            <span class="o5-show-top">
+              <span class="o5-show-txt">
+                <span class="o5-show-title">APPLIANCES &middot; OVENS, FRIDGES &amp; FREEZERS</span>
+                <span class="o5-show-sub" style="display:block">Kosher Shop</span>
+              </span>
+              <span class="o5-show-photo trio">
+                <img src="assets/appliances/double-wall-oven.jpg" alt="Stainless double wall oven">
+                <img src="assets/appliances/french-door-fridge.jpg" alt="French-door refrigerator">
+                <img src="assets/appliances/upright-freezer.jpg" alt="Upright freezer">
+              </span>
+            </span>
+            <span class="o5-show-foot">
+              <span class="o5-show-desc">Ovens, fridges &amp; freezers for every kitchen &middot; <b>3% cashback</b></span>
               <span class="o5-show-seeall">See All &rarr;</span>
             </span>
           </button>
@@ -8815,6 +8862,226 @@ const KW_TOOLS = {
     }
 
     // ---------------------------------------------------------
+    // APPLIANCES SECTION — Ovens, Fridges & Freezers (owner spec
+    // + tablet mockup, 2026-12-20). Same locked light frosted
+    // language and 2-step See All split flow as Car Leases, Baby
+    // and Exercise. PREVIEW DESIGN DATA: the owner ordered the
+    // mockup's full details filled in for design review ("add fake
+    // details so I can see how it will look — I will give the real
+    // details first"). Prices and specs below are the mockup's
+    // look-details; the live section gets real verified prices
+    // (real price + 20%) before anything goes live. Cashback is
+    // the owner's appliances rule: 3% back, shown as an exact
+    // computed pill on cards and a "Cashback Earned" line in the
+    // rail. This section has NO phone-order button — the owner's
+    // appliances spec says one green checkout button only.
+    // Checkout shows the honest preview note; nothing is charged.
+    // ---------------------------------------------------------
+    const KWAP_FILTERS = ['All Appliances', 'Ovens & Ranges', 'Refrigerators', 'Freezers', 'Shabbos-Ready'];
+    const KWAP_ITEMS = [
+      { name: '30" Double Wall Oven', tag: '30" Double Wall Oven · Stainless', price: 2499, cat: 'ovens', shabbos: true,
+        img: 'assets/appliances/double-wall-oven.jpg',
+        desc: 'Two full-size oven cavities with convection cooking, self-clean and a Sabbath mode — sized for a standard 30-inch cabinet cutout.',
+        dims: '29.8" W × 51.2" H × 24.4" D', cap: '10.0 cu. ft. total (5.0 per oven)', fuel: 'Electric · 240V', shab: 'Yes — Sabbath mode' },
+      { name: '36" French-Door Refrigerator', tag: '36" Counter-Depth French Door', price: 1899, cat: 'fridges', shabbos: true,
+        img: 'assets/appliances/french-door-fridge.jpg',
+        desc: 'Counter-depth French-door refrigerator with a bottom freezer drawer, adjustable glass shelves and a Sabbath mode.',
+        dims: '35.8" W × 70.1" H × 29.0" D', cap: '22.5 cu. ft.', fuel: 'Electric · 115V', shab: 'Yes — Sabbath mode' },
+      { name: '16 Cu. Ft. Upright Freezer', tag: '16 Cu. Ft. Upright Freezer', price: 849, cat: 'freezers', shabbos: false,
+        img: 'assets/appliances/upright-freezer.jpg',
+        desc: 'Frost-free upright freezer with adjustable shelves and drawers, a door alarm and an easy-read temperature display.',
+        dims: '28.0" W × 66.6" H × 29.5" D', cap: '16.0 cu. ft.', fuel: 'Electric · 115V', shab: 'Not applicable' },
+      { name: '30" Gas Range & Oven', tag: '30" Freestanding Gas Range', price: 1199, cat: 'ovens', shabbos: false,
+        img: 'assets/appliances/gas-range.jpg',
+        desc: 'Freestanding gas range with sealed burners, continuous cast-iron grates and a large convection oven.',
+        dims: '30.0" W × 46.5" H × 28.6" D', cap: '5.0 cu. ft. oven', fuel: 'Natural gas · LP conversion kit included', shab: 'No' },
+      { name: '7 Cu. Ft. Chest Freezer', tag: '7 Cu. Ft. Chest Freezer', price: 329, cat: 'freezers', shabbos: false,
+        img: 'assets/appliances/chest-freezer.jpg',
+        desc: 'Compact chest freezer with a removable storage basket, adjustable temperature control and a power-on light.',
+        dims: '37.4" W × 33.3" H × 21.5" D', cap: '7.0 cu. ft.', fuel: 'Electric · 115V', shab: 'Not applicable' },
+      { name: '36" Built-In Induction Cooktop', tag: '36" Built-In Induction Cooktop', price: 799, cat: 'ovens', shabbos: false,
+        img: 'assets/appliances/induction-cooktop.jpg',
+        desc: 'Built-in induction cooktop with four cooking zones, touch controls, a boost function and a child lock.',
+        dims: '36.0" W × 2.4" H × 21.5" D', cap: '4 cooking zones', fuel: 'Electric induction · 240V', shab: 'No' }
+    ];
+    let kwApState = { filter: 'All Appliances', query: '', sel: 0, qty: 1 };
+    var kwApSpinTimer = null;
+
+    function kwApFmt(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function kwApCb(n) { return Math.round(Number(n) * 3) / 100; }
+    function kwApSpin(ms) {
+      const el = document.getElementById('kwApSpin');
+      if (!el) return;
+      el.classList.remove('ck-spin-hide');
+      clearTimeout(kwApSpinTimer);
+      kwApSpinTimer = setTimeout(() => { const e2 = document.getElementById('kwApSpin'); if (e2) e2.classList.add('ck-spin-hide'); }, ms || 650);
+    }
+    function kwApShowStarcat() {
+      switchMainView('starcat');
+      const cat = kwfsCat('appliances');
+      if (cat) { document.body.classList.add('kwfs-tint'); document.body.style.setProperty('--kwfs-tint', cat.tint); }
+      try { document.getElementById('view-starcat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
+    }
+    function kwApHeadHtml() {
+      return `
+        <div class="kwfs-vhead">
+          <img class="kwfs-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
+          <div><h3 class="kwfs-vtitle">KosherWeb • Appliances</h3><p class="kwfs-vsubtitle">Ovens, Fridges &amp; Freezers • Verified Kosher Shop</p></div>
+        </div>`;
+    }
+    function kwApSpinHtml() {
+      return `
+        <div class="ck-spin ck-spin-hide" id="kwApSpin" aria-hidden="true">
+          <svg class="g-spinner" viewBox="25 25 50 50"><circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="4" stroke-miterlimit="10"/></svg>
+          <span class="ck-spin-label">Loading Kosher Shop items…</span>
+        </div>`;
+    }
+    function kwApList() {
+      const q = kwApState.query.trim().toLowerCase();
+      return KWAP_ITEMS.map((p, idx) => ({ p, idx })).filter(x => {
+        if (kwApState.filter === 'Ovens & Ranges' && x.p.cat !== 'ovens') return false;
+        if (kwApState.filter === 'Refrigerators' && x.p.cat !== 'fridges') return false;
+        if (kwApState.filter === 'Freezers' && x.p.cat !== 'freezers') return false;
+        if (kwApState.filter === 'Shabbos-Ready' && !x.p.shabbos) return false;
+        if (q && (x.p.name + ' ' + x.p.tag).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+    }
+    function kwApCardHtml(x) {
+      const p = x.p;
+      return `
+          <button type="button" class="kwap-card" onclick="kwApOpenAll(${x.idx})" aria-label="${kwfsEsc(p.name)}">
+            <span class="kwap-card-img"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></span>
+            <span class="kwap-card-name" style="display:block">${kwfsEsc(p.name)}</span>
+            <span class="kwap-card-tag" style="display:block">${kwfsEsc(p.tag)}</span>
+            <span class="kwap-card-label" style="display:block">Kosher Shop</span>
+            <span class="kwap-card-pricerow"><span class="kwap-card-price">${kwApFmt(p.price)}</span><span class="kwap-cb">+${kwApFmt(kwApCb(p.price))} cashback</span></span>
+          </button>`;
+    }
+    function kwApRenderGrid() {
+      const grid = document.getElementById('kwApGrid');
+      if (!grid) return;
+      const list = kwApList();
+      grid.innerHTML = list.map(kwApCardHtml).join('');
+      const empty = document.getElementById('kwApEmpty');
+      if (empty) empty.classList.toggle('hidden', list.length > 0);
+    }
+    function kwApOpen() {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="switchMainView('home5')">${KWFS_BACK_SVG}<span>Back to Home</span></button>
+        ${kwApHeadHtml()}
+        <div class="kwfs-shopsearch">${KWFS_MAG_SVG}<input type="text" id="kwApSearch" placeholder="Search ovens, fridges, freezers, appliances..." value="${kwfsEsc(kwApState.query)}" oninput="kwApSearch(this.value)" autocomplete="off"></div>
+        <div class="kwmu-filterbar">${KWAP_FILTERS.map(f => `<button type="button" class="kwmu-filter${kwApState.filter === f ? ' active' : ''}" onclick="kwApSetFilter('${f}')">${f}</button>`).join('')}</div>
+        ${kwApSpinHtml()}
+        <div class="kwap-grid" id="kwApGrid"></div>
+        <p class="kwfs-empty hidden" id="kwApEmpty">No appliances match — try another search.</p>
+        <button type="button" class="kwap-seeallbar" onclick="kwApOpenAll()">See All &rarr;</button>`;
+      kwApRenderGrid();
+      kwApShowStarcat();
+      document.body.classList.remove('kw-nodock');
+      kwApSpin(650);
+    }
+    function kwApSetFilter(f) { kwApState.filter = f; kwApOpen(); kwApSpin(450); }
+    function kwApSearch(q) { kwApState.query = q || ''; kwApSpin(450); kwApRenderGrid(); }
+
+    function kwApDetailHtml(idx) {
+      const p = KWAP_ITEMS[idx];
+      if (!p) return '';
+      const total = p.price * kwApState.qty;
+      return `
+            <div class="kwshop-mainimg"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div>
+            <div class="kwshop-store" style="margin-top:16px">
+              <div class="kwshop-store-logo">K</div>
+              <div style="flex:1;min-width:0"><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop</div></div>
+            </div>
+            <h1 class="kwshop-title">${kwfsEsc(p.name)}</h1>
+            <div class="kwshop-price" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>${kwApFmt(p.price)}</span><span class="kwap-cb">+${kwApFmt(kwApCb(p.price))} cashback</span></div>
+            <p class="kwshop-desc">${kwfsEsc(p.desc)}</p>
+            <div class="kwshop-box">
+              <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwApQtyChange(-1)" aria-label="Decrease quantity">−</button><span class="kwshop-qtyval" id="kwApQtyVal">${kwApState.qty}</span><button type="button" class="kwshop-qtybtn" onclick="kwApQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
+              <div class="kwshop-row"><span>Item</span><span id="kwApItemPrice">${kwApFmt(total)}</span></div>
+              <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+              <div class="kwshop-divider"></div>
+              <div class="kwshop-total"><span>Total</span><span id="kwApTotal">${kwApFmt(total)}</span></div>
+              <div class="kwap-cashline"><span>Cashback Earned</span><b id="kwApCash">+${kwApFmt(kwApCb(total))}</b></div>
+              <p class="kwap-cashcap">Credited to your KosherWeb Wallet after order confirmation.</p>
+              <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
+              <button type="button" class="kwshop-buy" style="border:none;cursor:pointer;font-family:inherit" onclick="kwApPreviewNote()">Buy Direct &amp; Checkout — <span id="kwApBuyPrice">${kwApFmt(total)}</span></button>
+              <div class="kwshop-secure">Secure checkout · Sold by Kosher Shop</div>
+              <p class="kwmu-reqnote" id="kwApBuyNote"></p>
+            </div>
+            <div class="kwshop-details" id="kwApDetails">
+              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwApDetails').classList.toggle('open')">Product Details <span class="chev">▾</span></button>
+              <div class="kwshop-details-body">
+                <div class="kwshop-drow"><span>Dimensions</span><span>${kwfsEsc(p.dims)}</span></div>
+                <div class="kwshop-drow"><span>Capacity</span><span>${kwfsEsc(p.cap)}</span></div>
+                <div class="kwshop-drow"><span>Fuel / Power</span><span>${kwfsEsc(p.fuel)}</span></div>
+                <div class="kwshop-drow"><span>Shabbos Mode</span><span>${kwfsEsc(p.shab)}</span></div>
+                <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
+                <div class="kwshop-drow"><span>Listed price</span><span>${kwApFmt(p.price)} (before tax &amp; shipping)</span></div>
+              </div>
+            </div>`;
+    }
+    function kwApOpenAll(selIdx) {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      const sel = (typeof selIdx === 'number' && KWAP_ITEMS[selIdx]) ? selIdx : (KWAP_ITEMS[kwApState.sel] ? kwApState.sel : 0);
+      kwApState.sel = sel; kwApState.qty = 1;
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwApOpen()">${KWFS_BACK_SVG}<span>Back to Appliances</span></button>
+        ${kwApHeadHtml()}
+        <div class="kwfs-shopsearch">${KWFS_MAG_SVG}<input type="text" id="kwApSplitSearch" placeholder="Search ovens, fridges, freezers, appliances..." oninput="kwApFilterSplit(this.value)" autocomplete="off"></div>
+        ${kwApSpinHtml()}
+        <div class="kwshop-split kwap-split">
+          <div class="kwfs-items-grid kwshop-grid" id="kwApGrid2"></div>
+          <aside class="kwshop-panel" id="kwApPanel">${kwApDetailHtml(sel)}</aside>
+        </div>
+        <p class="kwfs-empty hidden" id="kwApGrid2Empty">No items match — try another search.</p>`;
+      kwApFilterSplit('');
+      kwApShowStarcat();
+      document.body.classList.add('kw-nodock');
+      kwApSpin(650);
+    }
+    function kwApFilterSplit(q) {
+      const grid = document.getElementById('kwApGrid2');
+      if (!grid) return;
+      const query = (q || '').trim().toLowerCase();
+      const list = KWAP_ITEMS.map((p, idx) => ({ p, idx })).filter(x => !query || (x.p.name + ' ' + x.p.tag).toLowerCase().indexOf(query) > -1);
+      grid.innerHTML = list.map(x => `
+          <article class="kwfs-prod kwfs-item${kwApState.sel === x.idx ? ' active' : ''}" data-kwap-card="${x.idx}" role="button" tabindex="0" aria-label="${kwfsEsc(x.p.name)}" onclick="kwApSelect(${x.idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwApSelect(${x.idx});}">
+            <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(x.p.img)}" alt="${kwfsEsc(x.p.name)}" loading="lazy"></div>
+            <h4 class="kwfs-item-name">${kwfsEsc(x.p.name)}</h4>
+            <p class="kwfs-item-price">${kwApFmt(x.p.price)}</p>
+            <span class="kwap-cb">+${kwApFmt(kwApCb(x.p.price))} cashback</span>
+          </article>`).join('');
+      const empty = document.getElementById('kwApGrid2Empty');
+      if (empty) empty.classList.toggle('hidden', list.length > 0);
+    }
+    function kwApSelect(idx) {
+      kwApState.sel = idx; kwApState.qty = 1;
+      const panel = document.getElementById('kwApPanel');
+      if (panel) { panel.innerHTML = kwApDetailHtml(idx); try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ } }
+      document.querySelectorAll('[data-kwap-card]').forEach(c => c.classList.toggle('active', Number(c.getAttribute('data-kwap-card')) === idx));
+    }
+    function kwApQtyChange(d) {
+      kwApState.qty = Math.max(1, (kwApState.qty || 1) + d);
+      const p = KWAP_ITEMS[kwApState.sel];
+      if (!p) return;
+      const total = p.price * kwApState.qty;
+      const q = document.getElementById('kwApQtyVal'); if (q) q.textContent = kwApState.qty;
+      const ip = document.getElementById('kwApItemPrice'); if (ip) ip.textContent = kwApFmt(total);
+      const tp = document.getElementById('kwApTotal'); if (tp) tp.textContent = kwApFmt(total);
+      const bp = document.getElementById('kwApBuyPrice'); if (bp) bp.textContent = kwApFmt(total);
+      const cb = document.getElementById('kwApCash'); if (cb) cb.textContent = '+' + kwApFmt(kwApCb(total));
+    }
+    function kwApPreviewNote() {
+      const el = document.getElementById('kwApBuyNote');
+      if (el) el.textContent = 'Design preview — checkout opens when the real details are added.';
+    }
+
+    // ---------------------------------------------------------
     // STAR SECTION — VENDOR PANEL & ISOLATED DEMO BAG
     // ---------------------------------------------------------
     function kwfsOfferings(catKey, idx) {
@@ -10196,6 +10463,7 @@ updateCaret();
       else if (rt.t === 'gear') kwMuOpenGear(rt.idx);
       else if (rt.t === 'cookie') { openCookieShop(); ckOpenItem(rt.idx); }
       else if (rt.t === 'svc') kwMuOpenSvc(rt.idx);
+      else if (rt.t === 'appl') kwApOpenAll(rt.idx);
       else if (rt.t === 'dir') { switchMainView('skver'); if (typeof openDirByName === 'function') openDirByName(rt.name); }
     } catch (e) {}
   }
@@ -10238,10 +10506,14 @@ updateCaret();
     return { id: 'svc:' + i, title: s.name, price: s.rateLabel || '', img: s.img || '', route: { t: 'svc', idx: i } };
   }
   o5Wrap('kwMuOpenSvc', o5SvcRec);
+  o5Wrap('kwApSelect', function (i) {
+    var p = (typeof KWAP_ITEMS !== 'undefined') && KWAP_ITEMS[i]; if (!p) return null;
+    return { id: 'appl:' + i, title: p.name, price: '$' + Number(p.price).toFixed(2), img: p.img || '', route: { t: 'appl', idx: i } };
+  });
   o5Wrap('kwMuSelectSvc', o5SvcRec);
 
   /* ---------- Category strip ---------- */
-  var O5_CATS = ['All Categories', 'Cookies & Bakery', 'Catering', 'Car Leases', 'Baby & Strollers', 'Exercise Equipment', 'Music', 'ס Websites'];
+  var O5_CATS = ['All Categories', 'Cookies & Bakery', 'Catering', 'Car Leases', 'Baby & Strollers', 'Exercise Equipment', 'Music', 'Appliances', 'ס Websites'];
   var o5ActiveCat = 'All Categories';
   function o5RenderStrip() {
     var el = document.getElementById('o5CatStrip');
@@ -10290,6 +10562,7 @@ updateCaret();
     else if (c === 'Baby & Strollers' || c === 'Car Leases') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
     else if (c === 'Exercise Equipment') kwfsOpenShopSection('exercise');
     else if (c === 'Music') kwMuOpen();
+    else if (c === 'Appliances') kwApOpen();
     else if (c === 'ס Websites') kwfsOpenWebsites();
   }
   /* Showcase card routing (mockup homepage) */
@@ -10300,6 +10573,7 @@ updateCaret();
     else if (k === 'car' || k === 'baby') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
     else if (k === 'exercise') kwfsOpenShopSection('exercise');
     else if (k === 'music') kwMuOpen();
+    else if (k === 'appliances') kwApOpen();
     else if (k === 'websites') kwfsOpenWebsites();
   };
   /* Google-style multicolor spinner (same as the cookie shop) */
@@ -10359,6 +10633,11 @@ updateCaret();
         KWSHOP_ITEMS[key].forEach(function (p, idx) {
           items.push({ label: p.name, sub: 'Kosher Shop', price: '$10.00', img: p.img, kw: (p.name + ' kosher shop').toLowerCase(), route: { t: 'shop', key: key, idx: idx } });
         });
+      });
+    } catch (e) {}
+    try {
+      (KWAP_ITEMS || []).forEach(function (p, idx) {
+        items.push({ label: p.name, sub: 'Kosher Shop · Appliances', price: '$' + Number(p.price).toFixed(2), img: p.img, kw: (p.name + ' ' + p.tag + ' appliances oven fridge freezer kosher shop').toLowerCase(), route: { t: 'appl', idx: idx } });
       });
     } catch (e) {}
     try {
