@@ -1711,6 +1711,64 @@
     .kwap-cashline { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 14px; color: #334155; }
     .kwap-cashline b { color: #1f9d63; font-weight: 800; }
     .kwap-cashcap { font-size: 11px; color: #94a3b8; margin-top: 3px; line-height: 1.45; }
+
+    /* ============================================================
+       CASHBACK & REWARDS WALLET (owner spec + tablet mockup,
+       2026-12-20 21:36 EST). Locked light frosted, no divider
+       lines, everything labeled Kosher Shop. PREVIEW DESIGN DATA
+       under the owner's fake-details-for-look order — balances and
+       activity below are the mockup's; the live wallet goes live
+       with real orders only. Emerald #1f9d63 is used exclusively
+       for positive cashback amounts and confirmed badges. */
+    .kww-back { display: inline-flex; align-items: center; gap: 7px; border: none; background: none; color: #0f172a; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 4px 2px; margin-bottom: 14px; transition: transform .15s ease, color .15s ease; }
+    .kww-back:hover { color: #1f9d63; }
+    .kww-back:active { transform: scale(.97); }
+    .kww-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .kww-headlogo { width: 52px; height: 52px; border-radius: 16px; object-fit: cover; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,0.08); flex: none; }
+    .kww-title { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; line-height: 1.2; }
+    @media (min-width: 640px) { .kww-title { font-size: 26px; } }
+    .kww-sub { font-size: 12.5px; color: #64748b; margin-top: 2px; }
+    .kww-search { position: relative; flex: 1 1 220px; max-width: 340px; margin-left: auto; }
+    .kww-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94a3b8; pointer-events: none; }
+    .kww-search input { width: 100%; border: 1px solid rgba(226,232,240,0.95); background: rgba(255,255,255,0.92); border-radius: 999px; padding: 10px 14px 10px 37px; font-size: 13.5px; color: #0f172a; outline: none; font-family: inherit; transition: border-color .15s ease, box-shadow .15s ease; }
+    .kww-search input:focus { border-color: #4285f4; box-shadow: 0 0 0 3px rgba(66,133,244,0.14); }
+    @media (max-width: 639px) { .kww-search { margin-left: 0; max-width: none; flex-basis: 100%; order: 3; } }
+    .kww-tiles { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+    @media (min-width: 720px) { .kww-tiles { grid-template-columns: repeat(3, 1fr); } }
+    .kww-tile { background: rgba(255,255,255,0.88); border-radius: 20px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); padding: 18px 20px; }
+    .kww-tile-label { font-size: 13px; font-weight: 600; color: #334155; }
+    .kww-tile-amt { font-size: 30px; font-weight: 800; color: #0f172a; margin-top: 5px; letter-spacing: -0.01em; }
+    .kww-tile-amt.green { color: #1f9d63; }
+    .kww-tile-cap { font-size: 12.5px; color: #64748b; margin-top: 3px; }
+    .kww-tile-chip { display: inline-block; margin-top: 11px; background: rgba(31,157,99,0.10); color: #1f9d63; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .kww-tile-chip.muted { background: rgba(100,116,139,0.10); color: #64748b; }
+    .kww-panel { background: rgba(255,255,255,0.72); border-radius: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.05); padding: 18px; margin-top: 18px; }
+    @media (min-width: 640px) { .kww-panel { padding: 22px; } }
+    .kww-panelhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .kww-paneltitle { font-size: 17px; font-weight: 800; color: #0f172a; }
+    .kww-filters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; background: rgba(241,245,249,0.85); border-radius: 999px; padding: 3px; }
+    .kww-filter { border: none; background: none; color: #475569; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: background .15s ease, color .15s ease, transform .11s ease; }
+    .kww-filter:active { transform: scale(.96); }
+    .kww-filter.active { background: #18181b; color: #fff; }
+    .kww-row { display: flex; align-items: center; gap: 13px; background: rgba(255,255,255,0.94); border-radius: 16px; box-shadow: 0 3px 10px rgba(15,23,42,0.04); padding: 12px 14px; margin-top: 10px; }
+    .kww-row:first-child { margin-top: 0; }
+    .kww-thumb { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; background: #f8fafc; flex: none; display: flex; align-items: center; justify-content: center; }
+    .kww-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kww-rowmain { flex: 1; min-width: 0; }
+    .kww-rowname { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kww-rowsub { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .kww-status { flex: none; font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+    .kww-status.pending { background: rgba(245,158,11,0.15); color: #B45309; }
+    .kww-status.confirmed { background: rgba(31,157,99,0.12); color: #1f9d63; }
+    .kww-status.redeemed { background: rgba(100,116,139,0.12); color: #64748b; }
+    .kww-amt { flex: none; font-size: 15px; font-weight: 800; color: #1f9d63; min-width: 74px; text-align: right; }
+    .kww-amt.redeemed { color: #334155; }
+    @media (max-width: 480px) { .kww-amt { min-width: 0; font-size: 14px; } .kww-rowname { white-space: normal; } }
+    .kww-empty { font-size: 13.5px; color: #64748b; text-align: center; padding: 18px 0 6px; }
+    .kww-apply { display: block; margin: 22px auto 0; border: none; background: #1f9d63; color: #fff; font-size: 15px; font-weight: 700; padding: 13px 34px; border-radius: 999px; cursor: pointer; font-family: inherit; box-shadow: 0 8px 20px rgba(31,157,99,0.32); transition: transform .18s cubic-bezier(0.22,1,0.36,1), background .15s ease; }
+    .kww-apply:hover { background: #178a55; }
+    .kww-apply:active { transform: scale(.975); transition-duration: .11s; }
+    .kww-note { font-size: 12.5px; color: #64748b; text-align: center; margin-top: 10px; min-height: 16px; }
     @media (max-width: 640px) {
       .kwap-split { grid-template-columns: 1fr; }
       .kwap-split .kwshop-panel { position: sticky; top: auto; bottom: 8px; max-height: 64vh; overflow-y: auto; border-radius: 22px; box-shadow: 0 -10px 30px rgba(15,23,42,0.13); }
@@ -2255,6 +2313,9 @@
             <div class="o5-results" id="o5SearchResults"></div>
           </div>
           <div class="o5-headbtns">
+            <button type="button" class="o5-iconbtn" onclick="switchMainView('wallet')" aria-label="Rewards Wallet" title="Rewards Wallet — your cashback">
+              <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12a1 1 0 0 1 1 1v1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5v9A2.5 2.5 0 0 0 6 19h13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 9H6a2.5 2.5 0 0 1-2.5-1.5Z"/><circle cx="16.6" cy="14" r="1.15" fill="currentColor" stroke="none"/></svg>
+            </button>
             <button type="button" class="o5-iconbtn" onclick="o5BagTap()" aria-label="Your recent selections" title="Your recent selections">
               <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h15l-1.5 9.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.7L4.5 4.5A1 1 0 0 0 3.5 4H2"/><circle cx="9.5" cy="21" r="1" fill="currentColor"/><circle cx="17" cy="21" r="1" fill="currentColor"/></svg>
               <span class="o5-badge" id="o5CartCount">0</span>
@@ -3313,6 +3374,70 @@
     ======================================================= -->
     <section id="view-starcat" class="hidden glass-card rounded-[28px] p-5 sm:p-7">
       <div id="kwfsViewRoot"></div>
+    </section>
+
+    <!-- =======================================================
+         VIEW: CASHBACK & REWARDS WALLET (owner spec + tablet
+         mockup, 2026-12-20 21:36 EST). PREVIEW DESIGN DATA under
+         the owner's fake-details-for-look order: balances and
+         activity are the mockup's, shown so he can see the look.
+         The live wallet goes live with real orders only — the
+         Apply button shows the honest preview note.
+    ======================================================= -->
+    <section id="view-wallet" class="hidden glass-card rounded-[28px] p-5 sm:p-7" aria-label="Cashback and Rewards Wallet">
+      <div class="kww-head">
+        <img class="kww-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
+        <div>
+          <h3 class="kww-title">KosherWeb &bull; Rewards Wallet</h3>
+          <p class="kww-sub">Kosher Shop &bull; Your Cashback &amp; Community Rewards</p>
+        </div>
+        <div class="kww-search">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.8-3.8"/></svg>
+          <input type="text" id="kwwSearchInput" placeholder="Search rewards history..." autocomplete="off" oninput="kwwSearch(this.value)" aria-label="Search rewards history">
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <button type="button" class="kww-back" style="margin-bottom:0" onclick="switchMainView('home5')"><span aria-hidden="true">&larr;</span><span>Back to Home Directory</span></button>
+        <p style="font-size:12px;color:#94a3b8;margin-top:2px">Home / My Wallet / Cashback Details</p>
+      </div>
+
+      <div class="kww-tiles">
+        <div class="kww-tile">
+          <div class="kww-tile-label">Available Balance</div>
+          <div class="kww-tile-amt green">$142.50</div>
+          <div class="kww-tile-cap">Ready to apply or withdraw</div>
+          <span class="kww-tile-chip">&#10003; Verified &bull; Kosher Shop</span>
+        </div>
+        <div class="kww-tile">
+          <div class="kww-tile-label">Pending Balance</div>
+          <div class="kww-tile-amt">$75.00</div>
+          <div class="kww-tile-cap">Awaiting order confirmation</div>
+          <span class="kww-tile-chip muted">&#8987; Processing</span>
+        </div>
+        <div class="kww-tile">
+          <div class="kww-tile-label">Lifetime Earned</div>
+          <div class="kww-tile-amt">$418.00</div>
+          <div class="kww-tile-cap">Total cashback accumulated</div>
+          <span class="kww-tile-chip muted">&#9733; Lifetime rewards</span>
+        </div>
+      </div>
+
+      <div class="kww-panel">
+        <div class="kww-panelhead">
+          <h4 class="kww-paneltitle">Cashback Activity History</h4>
+          <div class="kww-filters" role="tablist" aria-label="Filter activity">
+            <button type="button" class="kww-filter active" data-kww-filter="all" onclick="kwwSetFilter('all')">All Activity</button>
+            <button type="button" class="kww-filter" data-kww-filter="Pending" onclick="kwwSetFilter('Pending')">Pending</button>
+            <button type="button" class="kww-filter" data-kww-filter="Confirmed" onclick="kwwSetFilter('Confirmed')">Confirmed</button>
+            <button type="button" class="kww-filter" data-kww-filter="Redeemed" onclick="kwwSetFilter('Redeemed')">Redeemed</button>
+          </div>
+        </div>
+        <div id="kwwRows"></div>
+        <p class="kww-empty hidden" id="kwwEmpty">No activity matches — try another filter or search.</p>
+      </div>
+
+      <button type="button" class="kww-apply" onclick="kwwApplyNote()">Apply to Next Order</button>
+      <p class="kww-note" id="kwwNote"></p>
     </section>
   </main>
 
@@ -8469,6 +8594,7 @@ const KW_TOOLS = {
             <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
             <h4 class="kwfs-item-name">${kwfsEsc(p.name)}</h4>
             <p class="kwfs-item-price">$10.00</p>
+            <span class="kwap-cb">+$0.20 cashback</span>
           </article>`;
     }
 
@@ -8493,6 +8619,8 @@ const KW_TOOLS = {
               <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
               <div class="kwshop-divider"></div>
               <div class="kwshop-total"><span>Total</span><span id="kwshopTotal">$10.00</span></div>
+              <div class="kwap-cashline"><span>Cashback Earned</span><b id="kwshopCash">+$0.20</b></div>
+              <p class="kwap-cashcap">Credited to your KosherWeb Wallet after order confirmation.</p>
               <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
               <a class="kwshop-buy" href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Buy Direct &amp; Checkout</a>
               <a class="kwshop-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>
@@ -8566,6 +8694,8 @@ const KW_TOOLS = {
       if (ip) ip.textContent = total;
       const tp = document.getElementById('kwshopTotal');
       if (tp) tp.textContent = total;
+      const cb = document.getElementById('kwshopCash');
+      if (cb) cb.textContent = '+$' + (10 * kwshopState.qty * 0.02).toFixed(2);
     }
 
     // ---------------------------------------------------------
@@ -8644,6 +8774,7 @@ const KW_TOOLS = {
             <div class="kwmu-card-img"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
             <h4 class="kwmu-card-name">${kwfsEsc(p.name)}</h4>
             <p class="kwmu-card-price">${kwMuFmt(p.price)}</p>
+            <span class="kwap-cb" style="margin-bottom:10px">+${kwMuFmt(p.price * 0.02)} cashback</span>
             <button type="button" class="kwmu-viewbtn" onclick="event.stopPropagation(); kwMuOpenGear(${idx})">View Item</button>
           </article>`;
     }
@@ -8718,6 +8849,8 @@ const KW_TOOLS = {
               <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
               <div class="kwshop-divider"></div>
               <div class="kwshop-total"><span>Total</span><span id="kwMuTotal">${total}</span></div>
+              <div class="kwap-cashline"><span>Cashback Earned</span><b id="kwMuCash">+${kwMuFmt(p.price * kwMuState.qty * 0.02)}</b></div>
+              <p class="kwap-cashcap">Credited to your KosherWeb Wallet after order confirmation.</p>
               <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
               <button type="button" class="kwshop-buy" style="border:none;cursor:pointer;font-family:inherit" onclick="kwMuPreviewNote('kwMuBuyNote')">Buy Direct &amp; Checkout — <span id="kwMuBuyPrice">${total}</span></button>
               <a class="kwshop-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>
@@ -8748,6 +8881,7 @@ const KW_TOOLS = {
       const ip = document.getElementById('kwMuItemPrice'); if (ip) ip.textContent = total;
       const tp = document.getElementById('kwMuTotal'); if (tp) tp.textContent = total;
       const bp = document.getElementById('kwMuBuyPrice'); if (bp) bp.textContent = total;
+      const cb = document.getElementById('kwMuCash'); if (cb) cb.textContent = '+' + kwMuFmt(p.price * kwMuState.qty * 0.02);
     }
     function kwMuFilterGear(q) {
       const grid = document.getElementById('kwMuGrid');
@@ -8759,6 +8893,7 @@ const KW_TOOLS = {
             <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(x.p.img)}" alt="${kwfsEsc(x.p.name)}" loading="lazy"></div>
             <h4 class="kwfs-item-name">${kwfsEsc(x.p.name)}</h4>
             <p class="kwfs-item-price">${kwMuFmt(x.p.price)}</p>
+            <span class="kwap-cb">+${kwMuFmt(x.p.price * 0.02)} cashback</span>
           </article>`).join('');
       const empty = document.getElementById('kwMuGridEmpty');
       if (empty) empty.classList.toggle('hidden', list.length > 0);
@@ -9913,7 +10048,7 @@ updateCaret();
             <span class="bk-tag">${it.tag}</span>
             <span class="bk-name">${it.name}</span>
             <span class="bk-desc">${it.desc}</span>
-            <span class="ck-hero-price">${ckMoney(it.price)} &middot; <span class="ck-open-link">Open Selection &rarr;</span></span>
+            <span class="ck-hero-price">${ckMoney(it.price)} <span class="kwap-cb">+${ckMoney(it.price * 0.02)} cashback</span> &middot; <span class="ck-open-link">Open Selection &rarr;</span></span>
           </span>
         </button>`;
     }
@@ -9927,6 +10062,7 @@ updateCaret();
             <span class="bk-name">${it.name}</span>
             <span class="bk-desc">${it.desc}</span>
             <span class="ck-price">${ckMoney(it.price)}</span>
+            <span class="kwap-cb" style="margin-top:7px">+${ckMoney(it.price * 0.02)} cashback</span>
           </span>
         </button>`;
     }
@@ -10020,6 +10156,8 @@ updateCaret();
             <div class="ck-row"><span>Item</span><span id="ckItemPrice"></span></div>
             <div class="ck-row"><span>Delivery</span><span>Calculated at checkout</span></div>
             <div class="ck-total"><span>Total</span><span id="ckTotal"></span></div>
+            <div class="kwap-cashline"><span>Cashback Earned</span><b id="ckCash"></b></div>
+            <p class="kwap-cashcap">Credited to your KosherWeb Wallet after order confirmation.</p>
             <div class="kwshop-details" id="ckDetails">
               <button type="button" class="kwshop-details-head" onclick="document.getElementById('ckDetails').classList.toggle('open')">Product Details <span class="chev">&#9662;</span></button>
               <div class="kwshop-details-body"><p style="font-size:13px;color:#475569;line-height:1.55;margin:0">Small-yield bakery batch &middot; Sold as Kosher Shop &middot; Ingredients &amp; allergen info shown at checkout.</p></div>
@@ -10077,6 +10215,8 @@ updateCaret();
       document.getElementById('ckQtyVal').textContent = ckState.qty;
       document.getElementById('ckItemPrice').textContent = ckMoney(it.price);
       document.getElementById('ckTotal').textContent = ckMoney(it.price * ckState.qty);
+      const ckCb = document.getElementById('ckCash');
+      if (ckCb) ckCb.textContent = '+' + ckMoney(it.price * ckState.qty * 0.02);
       document.getElementById('ckBuy').textContent = 'Buy Direct & Checkout — ' + ckMoney(it.price * ckState.qty);
     }
     function ckQty(d) { ckState.qty = Math.max(1, ckState.qty + d); ckRenderTotals(); }
@@ -10727,6 +10867,69 @@ updateCaret();
   o5RenderStrip();
   o5RenderGrid();
   o5RenderRecent();
+})();
+</script>
+<script>
+/* ============================================================
+   CASHBACK & REWARDS WALLET — logic + view integration.
+   Design data is the owner's approved mockup (see view-wallet).
+   ============================================================ */
+(function () {
+  'use strict';
+  var KWW_ROWS = [
+    { name: '30" Double Wall Oven', date: 'Dec 20', status: 'Pending', amt: 75.00, img: 'assets/appliances/double-wall-oven.jpg' },
+    { name: 'Fresh Jumbo Cookie Box', date: 'Dec 18', status: 'Confirmed', amt: 4.50, img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=70' },
+    { name: 'Premium Stroller & Gear', date: 'Dec 15', status: 'Confirmed', amt: 18.00, img: 'assets/home5/stroller.jpg' },
+    { name: 'Family Minivan Lease', date: 'Dec 10', status: 'Redeemed', amt: 45.00, img: 'assets/home5/minivan.jpg' }
+  ];
+  var kwwState = { filter: 'all', query: '' };
+  function kwwEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function kwwMoney(n) { return '$' + Number(n).toFixed(2); }
+  function kwwRender() {
+    var box = document.getElementById('kwwRows');
+    if (!box) return;
+    var q = kwwState.query.trim().toLowerCase();
+    var list = KWW_ROWS.filter(function (r) {
+      if (kwwState.filter !== 'all' && r.status !== kwwState.filter) return false;
+      if (q && r.name.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    box.innerHTML = list.map(function (r) {
+      var st = r.status.toLowerCase();
+      return '<div class="kww-row">' +
+        '<span class="kww-thumb"><img src="' + kwwEsc(r.img) + '" alt="' + kwwEsc(r.name) + '" loading="lazy"></span>' +
+        '<span class="kww-rowmain"><span class="kww-rowname" style="display:block">' + kwwEsc(r.name) + '</span>' +
+        '<span class="kww-rowsub" style="display:block">Kosher Shop &bull; ' + kwwEsc(r.date) + '</span></span>' +
+        '<span class="kww-status ' + st + '">' + kwwEsc(r.status) + '</span>' +
+        '<span class="kww-amt' + (st === 'redeemed' ? ' redeemed' : '') + '">+' + kwwMoney(r.amt) + '</span>' +
+        '</div>';
+    }).join('');
+    var empty = document.getElementById('kwwEmpty');
+    if (empty) empty.classList.toggle('hidden', list.length > 0);
+  }
+  window.kwwSetFilter = function (f) {
+    kwwState.filter = f;
+    document.querySelectorAll('[data-kww-filter]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-kww-filter') === f); });
+    kwwRender();
+  };
+  window.kwwSearch = function (v) { kwwState.query = v || ''; kwwRender(); };
+  window.kwwApplyNote = function () {
+    var el = document.getElementById('kwwNote');
+    if (el) el.textContent = 'Design preview — the wallet goes live with real orders.';
+  };
+  kwwRender();
+
+  /* view-wallet is not in switchMainView's built-in list — integrate it here.
+     The wallet is a list view: the dock stays visible (the starcat wrapper
+     already clears kw-nodock for non-starcat views, and the body's dock
+     clearance keeps the Apply button clear of the dock). */
+  var kwwPrevSwitch = switchMainView;
+  switchMainView = function (viewName) {
+    kwwPrevSwitch(viewName);
+    var w = document.getElementById('view-wallet');
+    if (w) w.classList.toggle('hidden', viewName !== 'wallet');
+    if (viewName === 'wallet') kwwRender();
+  };
 })();
 </script>
 </body>
