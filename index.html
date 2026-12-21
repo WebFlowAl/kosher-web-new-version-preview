@@ -1731,7 +1731,7 @@
     .bk-welcome { position: relative; overflow: hidden; border-radius: 22px; min-height: 158px; margin-bottom: 14px; background: rgba(255,255,255,.88); border: 1px solid rgba(226,232,240,.95); box-shadow: 0 12px 28px rgba(15,23,42,.08); animation: bkWelcomeIn .2s ease-out both; display: flex; }
     .bk-welcome-bg { position: absolute; inset: 0; }
     .bk-welcome-bg img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kb2 16s ease-in-out infinite alternate; will-change: transform; }
-    .bk-welcome-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,255,255,.97) 30%, rgba(255,255,255,.72) 62%, rgba(255,255,255,.25) 88%); }
+    .bk-welcome-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,250,236,.97) 30%, rgba(255,250,236,.74) 62%, rgba(255,250,236,.28) 88%); }
     .bk-welcome-body { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 20px; width: 100%; }
     .bk-welcome-title { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 600; color: #0f172a; line-height: 1.15; margin-top: 8px; }
     .bk-welcome-text { font-size: 13.5px; color: #334155; line-height: 1.55; margin-top: 5px; max-width: 560px; }
@@ -1841,6 +1841,48 @@
     .ck-call { display: block; width: 100%; text-align: center; background: #f8fafc; color: #0f172a; font-size: 15px; font-weight: 700; padding: 13px 16px; border: 1px solid rgba(15,23,42,.14); border-radius: 12px; text-decoration: none; margin-top: 10px; box-sizing: border-box; }
     .ck-call:hover { background: #eef2f7; }
     .ck-secure { font-size: 12.5px; color: #64748b; text-align: center; margin: 12px 0 0; }
+
+    /* ---- Cookies & Bakery v2 (owner's Aurora-based refinement, 2026-12-20) ---- */
+    /* Frosted welcome banner at the top of the cookie shop, every open */
+    .ck-banner { background: rgba(255,255,255,.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 22px; padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(15,23,42,.06); animation: bkWelcomeIn .2s ease-out both; }
+    .ck-banner-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #B45309; margin-bottom: 6px; }
+    .ck-banner-title { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 600; color: #0f172a; line-height: 1.15; margin: 0 0 5px; }
+    .ck-banner-text { font-size: 14px; color: #475569; line-height: 1.55; max-width: 720px; margin: 0; }
+    /* Search pill (cookie shop) */
+    .ck-search { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 11px 18px; box-shadow: 0 6px 16px rgba(15,23,42,.05); margin-bottom: 16px; }
+    .ck-search svg { flex: none; color: #64748b; }
+    .ck-search input { border: none; outline: none; background: transparent; width: 100%; font-size: 14px; color: #0f172a; font-family: inherit; }
+    /* Google-style multicolor spinner (loading indicator — animation exempt from the 200ms UI rule) */
+    .ck-spin { position: fixed; left: 50%; top: 86px; transform: translateX(-50%); z-index: 96; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.94); border-radius: 999px; padding: 10px 18px 10px 12px; box-shadow: 0 12px 30px rgba(15,23,42,.14); transition: opacity .18s ease; }
+    .ck-spin.ck-spin-hide { opacity: 0; pointer-events: none; }
+    .ck-spin-label { font-size: 13px; color: #475569; font-weight: 500; white-space: nowrap; }
+    .g-spinner { width: 30px; height: 30px; flex: none; animation: g-rotate 2s linear infinite; }
+    .g-spinner .path { stroke-linecap: round; animation: g-dash 1.5s ease-in-out infinite, g-colors 6s ease-in-out infinite; }
+    @keyframes g-rotate { 100% { transform: rotate(360deg); } }
+    @keyframes g-dash { 0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; } 50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; } 100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; } }
+    @keyframes g-colors { 0% { stroke: #4285F4; } 25% { stroke: #EA4335; } 50% { stroke: #FBBC05; } 75% { stroke: #34A853; } 100% { stroke: #4285F4; } }
+    /* 3-column item detail view (wide) collapsing to a stack (phone) */
+    .ck-detail { display: none; grid-template-columns: 1fr; gap: 16px; animation: bkWelcomeIn .2s ease-out both; }
+    .ck-detail.open { display: grid; }
+    @media (min-width: 1024px) { .ck-detail { grid-template-columns: 232px 1fr 318px; align-items: start; } }
+    .ck-dpanel { background: rgba(255,255,255,.9); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-radius: 22px; padding: 18px; box-shadow: 0 10px 30px rgba(15,23,42,.06); }
+    .ck-dback { display: inline-flex; align-items: center; gap: 4px; border: none; background: none; font-family: inherit; font-size: 13.5px; font-weight: 600; color: #334155; cursor: pointer; padding: 6px 4px; margin-bottom: 10px; }
+    .ck-dnav-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 12px; border: none; border-radius: 12px; background: none; font-family: inherit; font-size: 13.5px; color: #475569; cursor: pointer; margin-bottom: 4px; transition: background .16s ease, color .16s ease; box-sizing: border-box; }
+    .ck-dnav-item:hover { background: rgba(255,255,255,.7); }
+    .ck-dnav-item.active { background: #ffffff; color: #0f172a; font-weight: 700; box-shadow: 0 4px 12px rgba(15,23,42,.06); }
+    .ck-dnav-price { font-size: 12px; font-weight: 700; color: #64748b; flex: none; }
+    .ck-dnav-item.active .ck-dnav-price { color: #0f172a; }
+    @media (max-width: 1023px) { .ck-dnav-list { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; } .ck-dnav-item { width: auto; white-space: nowrap; margin-bottom: 0; } .ck-dnav-price { display: none; } }
+    .ck-dimg { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; display: block; margin-bottom: 14px; background: #f1f5f9; }
+    .ck-dtitle { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 600; color: #0f172a; line-height: 1.2; margin: 8px 0 6px; }
+    .ck-ddesc { font-size: 14px; color: #475569; line-height: 1.55; margin: 0; }
+    .ck-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .ck-metric { background: #F5EFE9; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #334155; }
+    .ck-dprice-label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+    .ck-dprice { font-size: 23px; font-weight: 800; color: #0f172a; }
+    .ck-dpanel .kwshop-details { background: #f8fafc; box-shadow: none; margin-top: 14px; }
+    .ck-dpanel .kwshop-details-head { padding: 12px 14px; font-size: 14px; }
+    .ck-dpanel .kwshop-details-body { padding: 0 14px 13px; }
 
     /* ---- Featured Categories: zoomable glass field ---- */
     .kwfield-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 2px 10px; }
@@ -9310,8 +9352,7 @@ updateCaret();
       const tallA = greens || all[1];
       const wide = taam || all[2];
       const miniVendors = [skvere, greens].filter(Boolean);
-      const bkNames = all.map(v => v.p.name);
-      const bkNameLine = bkNames.length > 1 ? bkNames.slice(0, -1).join(', ') + ' & ' + bkNames[bkNames.length - 1] : (bkNames[0] || '');
+
       root.innerHTML = `
         <button class="kw-back-btn" onclick="switchMainView('skver')" aria-label="Back to &#1505; Websites">
           <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
@@ -9320,10 +9361,9 @@ updateCaret();
           <span class="bk-welcome-bg"><img src="${slides[0] || sec.headerImg}" alt=""></span>
           <span class="bk-welcome-shade"></span>
           <div class="bk-welcome-body">
-            <span class="bk-tag">Bakery &middot; Welcome</span>
-            <h3 class="bk-welcome-title">Welcome to Our Bakery</h3>
-            <p class="bk-welcome-text">Come in — the ovens are warm and the shelves are full. Fresh cookies, pastries, and baked goods from our own local bakeries are waiting for you.</p>
-            ${bkNameLine ? `<p class="bk-welcome-text bk-welcome-vendors">With <strong>${bkNameLine}</strong> — tap any bakery below for details &amp; direct contact.</p>` : ''}
+            <span class="bk-tag">Kosher Shop &middot; Bakery</span>
+            <h3 class="bk-welcome-title">Welcome into our bakery</h3>
+            <p class="bk-welcome-text">Freshly baked jumbo cookies, signature pastry boxes, and event-ready platters — browse cleanly at your own pace with simple direct checkout.</p>
           </div>
         </div>
         <div class="bk-heroes">
@@ -9422,12 +9462,12 @@ updateCaret();
       { name: 'Cinnamon Rugelach', price: 10, cat: 'pastries', slot: 'row2', desc: 'Rolled pastry swirls with a cinnamon filling.', img: CK_U('1555507036-ab1f4038808a') },
       { name: 'Fresh Cookie Trays', price: 24, cat: 'trays', slot: 'row2', desc: 'Assorted fresh cookies, arranged and ready to serve.', img: CK_U('1608198093002-ad4e005484ec') }
     ];
-    var ckState = { cat: 'all', idx: -1, qty: 1 };
+    var ckState = { cat: 'all', idx: -1, qty: 1, q: '' };
     function ckMoney(n) { return '$' + Number(n).toFixed(2); }
     function ckHeroHtml(it) {
       const i = CK_ITEMS.indexOf(it);
       return `
-        <button type="button" class="ck-hero" data-ckcat="${it.cat}" onclick="ckOpenItem(${i})">
+        <button type="button" class="ck-hero" data-ckcat="${it.cat}" data-ckname="${it.name.toLowerCase()}" onclick="ckOpenItem(${i})">
           <img src="${it.img}" alt="${it.name}">
           <span class="ck-hero-shade"></span>
           <span class="ck-hero-body">
@@ -9441,7 +9481,7 @@ updateCaret();
     function ckCardHtml(it, cls) {
       const i = CK_ITEMS.indexOf(it);
       return `
-        <button type="button" class="ck-card ${cls}" data-ckcat="${it.cat}" onclick="ckOpenItem(${i})">
+        <button type="button" class="ck-card ${cls}" data-ckcat="${it.cat}" data-ckname="${it.name.toLowerCase()}" onclick="ckOpenItem(${i})">
           <img src="${it.img}" alt="${it.name}" loading="lazy">
           <span class="ck-card-body">
             <span class="bk-tag plain">Kosher Shop</span>
@@ -9454,8 +9494,23 @@ updateCaret();
     function openCookieShop() {
       clearInterval(dirDetail.timer);
       ckState.cat = 'all';
+      ckState.q = '';
       renderCookieShop();
       switchMainView('dirdetail');
+      ckSpin(650);
+    }
+    var ckSpinTimer = null;
+    function ckSpin(ms) {
+      const el = document.getElementById('ckSpin');
+      if (!el) return;
+      el.classList.remove('ck-spin-hide');
+      clearTimeout(ckSpinTimer);
+      ckSpinTimer = setTimeout(() => el.classList.add('ck-spin-hide'), ms || 650);
+    }
+    function ckSearch(v) {
+      ckState.q = v || '';
+      ckSpin(650);
+      ckApplyFilter();
     }
     function renderCookieShop() {
       const root = document.getElementById('dirDetailRoot');
@@ -9476,7 +9531,20 @@ updateCaret();
             <span class="ck-store-sub">Kosher Shop &middot; Fresh Cookies, Pastries &amp; Baked Goods</span>
           </span>
         </div>
-        <div class="ck-welcome"><strong>Welcome in!</strong> Fresh cookies, pastries &amp; baked goods are waiting — pick your favorites and make yourself at home.</div>
+        <section class="ck-banner">
+          <div class="ck-banner-badge">Kosher Shop &middot; Bakery</div>
+          <h3 class="ck-banner-title">Welcome into our bakery</h3>
+          <p class="ck-banner-text">Freshly baked jumbo cookies, signature pastry boxes, and event-ready platters — browse cleanly at your own pace with simple direct checkout.</p>
+        </section>
+        <div class="ck-search">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.8-3.8"/></svg>
+          <input type="text" id="ckSearchInput" placeholder="Search cookies, cakes, platters..." oninput="ckSearch(this.value)" aria-label="Search cookies and bakery items">
+        </div>
+        <div class="ck-spin ck-spin-hide" id="ckSpin" aria-hidden="true">
+          <svg class="g-spinner" viewBox="25 25 50 50"><circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="4" stroke-miterlimit="10"/></svg>
+          <span class="ck-spin-label">Loading fresh Kosher Shop items...</span>
+        </div>
+        <div id="ckGrid">
         <div class="ck-pills">
           ${CK_CATS.map(c => `<button type="button" class="ck-pill${ckState.cat === c.id ? ' active' : ''}" onclick="ckSetCat('${c.id}')">${c.label}</button>`).join('')}
         </div>
@@ -9489,14 +9557,24 @@ updateCaret();
           </div>
         </div>
         <div class="ck-row2">${row2.map(it => ckCardHtml(it, '')).join('')}</div>
-        <div class="ck-drawer" id="ckDrawer" onclick="if(event.target===this) ckCloseDrawer()">
-          <div class="ck-sheet" role="dialog" aria-modal="true" aria-label="Item details">
-            <div class="ck-sheet-top">
-              <span class="bk-tag plain">Kosher Shop</span>
-              <button type="button" class="ck-x" onclick="ckCloseDrawer()" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="ck-detail" id="ckDetail">
+          <aside class="ck-dpanel">
+            <button type="button" class="ck-dback" onclick="ckCloseDetail()">&#8592; Back to Bakery</button>
+            <div class="ck-dnav-list">
+              ${CK_ITEMS.map((n, ni) => `<button type="button" class="ck-dnav-item" data-cknav="${ni}" onclick="ckOpenItem(${ni})"><span>${n.name}</span><span class="ck-dnav-price">${ckMoney(n.price)}</span></button>`).join('')}
             </div>
-            <img class="ck-sheet-img" id="ckImg" src="" alt="">
-            <h3 class="ck-sheet-title" id="ckTitle"></h3>
+          </aside>
+          <article class="ck-dpanel">
+            <img class="ck-dimg" id="ckImg" src="" alt="">
+            <span class="bk-tag" id="ckDTag">Kosher Shop</span>
+            <h3 class="ck-dtitle" id="ckTitle"></h3>
+            <p class="ck-ddesc" id="ckDDesc"></p>
+            <div class="ck-metrics" id="ckMetrics"></div>
+          </article>
+          <aside class="ck-dpanel">
+            <div class="ck-dprice-label">Kosher Shop &middot; Direct Checkout</div>
+            <div class="ck-dprice" id="ckDPrice"></div>
             <div class="ck-qtyrow"><span>Qty</span>
               <span class="ck-qtyctrl"><button type="button" class="ck-qtybtn" onclick="ckQty(-1)" aria-label="Less">&minus;</button><span class="ck-qtyval" id="ckQtyVal">1</span><button type="button" class="ck-qtybtn" onclick="ckQty(1)" aria-label="More">+</button></span>
             </div>
@@ -9510,18 +9588,22 @@ updateCaret();
             <button type="button" class="ck-buy" id="ckBuy"></button>
             <a class="ck-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>
             <p class="ck-secure">&#128274; Secure checkout &middot; Sold by Kosher Shop</p>
-          </div>
+          </aside>
         </div>`;
       ckApplyFilter();
     }
     function ckSetCat(id) {
       ckState.cat = id;
       document.querySelectorAll('.ck-pill').forEach((el, i) => el.classList.toggle('active', CK_CATS[i].id === id));
+      ckSpin(650);
       ckApplyFilter();
     }
     function ckApplyFilter() {
+      const q = (ckState.q || '').trim().toLowerCase();
       document.querySelectorAll('#dirDetailRoot [data-ckcat]').forEach(el => {
-        el.classList.toggle('ck-hide', ckState.cat !== 'all' && el.getAttribute('data-ckcat') !== ckState.cat);
+        const catOk = ckState.cat === 'all' || el.getAttribute('data-ckcat') === ckState.cat;
+        const qOk = !q || (el.getAttribute('data-ckname') || '').includes(q);
+        el.classList.toggle('ck-hide', !(catOk && qOk));
       });
     }
     function ckOpenItem(i) {
@@ -9529,14 +9611,25 @@ updateCaret();
       if (!it) return;
       ckState.idx = i;
       ckState.qty = 1;
+      ckSpin(650);
       const img = document.getElementById('ckImg');
       img.src = it.img;
       img.alt = it.name;
       document.getElementById('ckTitle').textContent = it.name;
+      document.getElementById('ckDTag').textContent = it.tag || 'Kosher Shop';
+      document.getElementById('ckDDesc').textContent = it.desc || '';
+      document.getElementById('ckDPrice').textContent = ckMoney(it.price);
+      const catLabel = (CK_CATS.find(c => c.id === it.cat) || {}).label || '';
+      const tagPart = it.tag ? it.tag.replace('Kosher Shop · ', '') : 'Fresh Daily';
+      document.getElementById('ckMetrics').innerHTML = [catLabel, tagPart, 'Small-Batch Bakery', 'Sold by Kosher Shop'].filter(Boolean).map(p => `<span class="ck-metric">${p}</span>`).join('');
+      document.querySelectorAll('[data-cknav]').forEach(el => el.classList.toggle('active', Number(el.getAttribute('data-cknav')) === i));
       const det = document.getElementById('ckDetails');
       if (det) det.classList.remove('open');
       ckRenderTotals();
-      document.getElementById('ckDrawer').classList.add('open');
+      const grid = document.getElementById('ckGrid');
+      if (grid) grid.style.display = 'none';
+      const dv = document.getElementById('ckDetail');
+      if (dv) dv.classList.add('open');
       document.body.classList.add('kw-nodock');
     }
     function ckRenderTotals() {
@@ -9548,11 +9641,14 @@ updateCaret();
       document.getElementById('ckBuy').textContent = 'Buy Direct & Checkout — ' + ckMoney(it.price * ckState.qty);
     }
     function ckQty(d) { ckState.qty = Math.max(1, ckState.qty + d); ckRenderTotals(); }
-    function ckCloseDrawer() {
-      const dr = document.getElementById('ckDrawer');
-      if (dr) dr.classList.remove('open');
+    function ckCloseDetail() {
+      const dv = document.getElementById('ckDetail');
+      if (dv) dv.classList.remove('open');
+      const grid = document.getElementById('ckGrid');
+      if (grid) grid.style.display = '';
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') ckCloseDrawer(); });
+    function ckCloseDrawer() { ckCloseDetail(); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') ckCloseDetail(); });
 
     function ddInitSwipe() {
       var heroEl = document.querySelector('#dirDetailRoot .dd-hero');
