@@ -1775,6 +1775,41 @@
       .kwap-card-img { height: 190px; }
     }
 
+    /* ============================================================
+       SELECTED ITEMS (owner tablet mockup "Selection • KosherWeb",
+       2026-12-20 21:37 EST). The visitor's own Recent Selections
+       as a card grid + Product Detail rail; on a fresh visit the
+       mockup's three look items seed the page under the owner's
+       fake-details-for-look order. Locked light frosted, no
+       divider lines, no people. Cashback at the item's section
+       rate (appliances 3%, everything else 2%). On phones the
+       rail becomes a bottom sheet (same pattern as Appliances)
+       and the dock slides away while this view is open; on
+       tablet the dock stays with the standard 124px clearance. */
+    .kwsel-h { font-size: 21px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; margin-top: 20px; }
+    .kwsel-sub { font-size: 12.5px; color: #64748b; margin-top: 2px; }
+    .kwsel-split { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); margin-top: 16px; }
+    .kwsel-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; align-items: start; }
+    @media (max-width: 1100px) { .kwsel-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .kwsel-card { background: rgba(255,255,255,0.94); border: 1px solid rgba(226,232,240,0.95); border-radius: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); padding: 14px; cursor: pointer; text-align: left; font-family: inherit; width: 100%; transition: transform .2s cubic-bezier(0.22,1,0.36,1), box-shadow .2s cubic-bezier(0.22,1,0.36,1), border-color .15s ease; }
+    .kwsel-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15,23,42,0.10); }
+    .kwsel-card:active { transform: scale(.975); transition-duration: .11s; }
+    .kwsel-card.active { border-color: #2563eb; box-shadow: 0 6px 18px rgba(37,99,235,0.14); }
+    .kwsel-card-img { background: #fbfcfe; border-radius: 14px; height: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 12px; }
+    .kwsel-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kwsel-card-name { font-size: 15px; font-weight: 700; color: #0f172a; line-height: 1.3; display: block; }
+    .kwsel-card-label { font-size: 12px; color: #64748b; margin-top: 3px; display: block; }
+    .kwsel-card-pricerow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .kwsel-card-price { font-size: 16.5px; font-weight: 800; color: #030712; }
+    .kwsel-railhead { font-size: 13.5px; font-weight: 800; color: #0f172a; margin-bottom: 14px; }
+    @media (max-width: 640px) {
+      .kwsel-split { grid-template-columns: 1fr; }
+      .kwsel-grid { grid-template-columns: 1fr; }
+      .kwsel-card-img { height: 170px; }
+      .kwsel-split .kwshop-panel { position: sticky; top: auto; bottom: 8px; max-height: 64vh; overflow-y: auto; border-radius: 22px; box-shadow: 0 -10px 30px rgba(15,23,42,0.13); }
+      body.kw-selview #kwDock { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+    }
+
     /* Draggable chip tickers: JS-driven marquee with drag + momentum
        (the CSS marquee above stays as the no-JS fallback). */
     .ticker-track.kw-tick { animation: none; cursor: grab; touch-action: pan-y; will-change: transform; }
@@ -3438,6 +3473,37 @@
 
       <button type="button" class="kww-apply" onclick="kwwApplyNote()">Apply to Next Order</button>
       <p class="kww-note" id="kwwNote"></p>
+    </section>
+
+    <!-- =======================================================
+         VIEW: SELECTED ITEMS (owner tablet mockup "Selection •
+         KosherWeb", 2026-12-20 21:37 EST). Fed by the REAL Recent
+         Selections state (localStorage kwO5RecentV1) that the
+         homepage already records across the shop sections; on a
+         fresh visit it seeds with the mockup's three look items
+         under the owner's fake-details-for-look order, and real
+         selections replace the seeds. Design data — Buy buttons
+         show the honest preview note, except items whose own
+         section links out to a real listing (the $10 shop items
+         and the directory products), which keep that behavior.
+    ======================================================= -->
+    <section id="view-selected" class="hidden glass-card rounded-[28px] p-5 sm:p-7" aria-label="Selected Items">
+      <button type="button" class="kww-back" onclick="switchMainView('home5')"><span aria-hidden="true">&larr;</span><span>Back to Home</span></button>
+      <div class="kwfs-vhead">
+        <img class="kwfs-headlogo" src="assets/kosher-web-logo-clean.jpg" alt="Kosher Web">
+        <div><h3 class="kwfs-vtitle">KosherWeb</h3><p class="kwfs-vsubtitle">New Square &amp; Skverer Community Commercial Directory &bull; Kosher Shop</p></div>
+      </div>
+      <div class="kwfs-shopsearch">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="kwSelSearch" placeholder="Search products, gear, catering..." oninput="kwSelSearch(this.value)" autocomplete="off" aria-label="Search your selected items">
+      </div>
+      <h3 class="kwsel-h">Selected Items</h3>
+      <p class="kwsel-sub">Browse your current selection &bull; Kosher Shop</p>
+      <div class="kwshop-split kwsel-split">
+        <div class="kwsel-grid" id="kwSelGrid"></div>
+        <aside class="kwshop-panel" id="kwSelPanel" aria-label="Product detail"></aside>
+      </div>
+      <p class="kwfs-empty hidden" id="kwSelEmpty">No items match — try another search.</p>
     </section>
   </main>
 
@@ -10929,6 +10995,224 @@ updateCaret();
     var w = document.getElementById('view-wallet');
     if (w) w.classList.toggle('hidden', viewName !== 'wallet');
     if (viewName === 'wallet') kwwRender();
+  };
+})();
+</script>
+<script>
+/* ============================================================
+   SELECTED ITEMS — logic + view integration (owner tablet
+   mockup "Selection • KosherWeb", 2026-12-20 21:37 EST).
+   Reads the SAME Recent Selections state the homepage records
+   (localStorage kwO5RecentV1: id/title/price/img/route).
+   Product records (shop, cookies, music gear, appliances,
+   directory products) are shown; music service bookings and
+   directory entries are not products and are left out. On a
+   fresh visit (no product selections yet) the mockup's three
+   look items seed the page under the owner's
+   fake-details-for-look order; once real selections exist they
+   replace the seeds entirely. Cashback follows the owner's
+   rates: appliances 3%, everything else 2%.
+   ============================================================ */
+(function () {
+  'use strict';
+  var LS_KEY = 'kwO5RecentV1';
+  var CALL_HTML = '<a class="kwshop-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>';
+  var kwSelState = { selId: null, qty: 1, query: '' };
+  var kwSelItems = [];
+
+  function esc(s) { return (typeof kwfsEsc === 'function') ? kwfsEsc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fmt(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function parsePrice(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+  function cbOf(price, pct) { return Math.round(price * pct) / 100; }
+  function finishRows(it) {
+    it.rows.push(['Sold by', 'Kosher Shop']);
+    it.rows.push(['Listed price', fmt(it.price) + ' (before tax & shipping)']);
+    return it;
+  }
+
+  /* ---------- Fresh-visit seeds: the mockup's three look items ---------- */
+  function kwSelSeeds() {
+    var oven = null, ckImg = '';
+    try { oven = (typeof KWAP_ITEMS !== 'undefined' && KWAP_ITEMS[0]) || null; } catch (e) {}
+    try { ckImg = (typeof CK_ITEMS !== 'undefined' && CK_ITEMS[1] && CK_ITEMS[1].img) || ''; } catch (e) {}
+    return [
+      finishRows({ id: 'seed:oven', title: '30" Double Wall Oven', price: 2499, img: 'assets/appliances/double-wall-oven.jpg', pct: 3, phone: false, buyUrl: '',
+        desc: oven ? (oven.desc || '') : '',
+        rows: oven ? [['Dimensions', oven.dims], ['Capacity', oven.cap], ['Fuel / Power', oven.fuel], ['Shabbos Mode', oven.shab]] : [] }),
+      finishRows({ id: 'seed:cookiebox', title: 'Fresh Jumbo Cookie Box', price: 50, img: ckImg, pct: 2, phone: true, buyUrl: '',
+        desc: 'A gift box of fresh jumbo cookies — chocolate chip and sprinkle-topped — baked in small batches and packed ready to give or serve.',
+        rows: [['Box', 'Assorted jumbo cookies, gift-ready']] }),
+      finishRows({ id: 'seed:stroller', title: 'Premium Baby Stroller', price: 650, img: 'assets/home5/stroller.jpg', pct: 2, phone: false, buyUrl: '',
+        desc: 'A premium full-size stroller with a reversible seat, a large storage basket and an easy one-hand fold.',
+        rows: [['Type', 'Full-size stroller']] })
+    ];
+  }
+
+  /* ---------- Resolve one stored Recent Selections record ---------- */
+  function kwSelResolve(rec) {
+    if (!rec || !rec.route) return null;
+    var rt = rec.route;
+    var price = parsePrice(rec.price);
+    if (!price) return null;
+    var it = { id: rec.id, title: rec.title || 'Selected item', price: price, img: rec.img || '', pct: 2, phone: false, buyUrl: '', desc: '', rows: [] };
+    try {
+      if (rt.t === 'appl') {
+        var ap = (typeof KWAP_ITEMS !== 'undefined') && KWAP_ITEMS[rt.idx];
+        it.pct = 3; /* appliances: owner's 3% rule, and no phone button in that section */
+        if (ap) { it.desc = ap.desc || ''; it.rows = [['Dimensions', ap.dims], ['Capacity', ap.cap], ['Fuel / Power', ap.fuel], ['Shabbos Mode', ap.shab]]; }
+      } else if (rt.t === 'shop') {
+        var sp = (typeof KWSHOP_ITEMS !== 'undefined' && KWSHOP_ITEMS[rt.key] || [])[rt.idx];
+        it.phone = true;
+        if (sp) {
+          it.desc = sp.desc || ''; it.buyUrl = sp.url || '';
+          var sec = null;
+          try { sec = (typeof KWSHOP_SECTIONS !== 'undefined') ? KWSHOP_SECTIONS.find(function (s) { return s.key === rt.key; }) : null; } catch (e) {}
+          it.rows = [['Section', sec ? sec.name : 'Kosher Shop']];
+        }
+      } else if (rt.t === 'cookie') {
+        var ck = (typeof CK_ITEMS !== 'undefined') && CK_ITEMS[rt.idx];
+        it.phone = true;
+        if (ck) it.desc = ck.desc || '';
+      } else if (rt.t === 'gear') {
+        var gr = (typeof KWMU_GEAR !== 'undefined') && KWMU_GEAR[rt.idx];
+        it.phone = true;
+        if (gr) { it.desc = gr.desc || ''; it.rows = (gr.specs || []).map(function (s) { return [s[0], s[1]]; }); }
+      } else if (rt.t === 'item') {
+        var blk = (typeof KWFS_PRODUCTS !== 'undefined') && KWFS_PRODUCTS[rt.key];
+        var ip = blk && blk.items && blk.items[rt.idx];
+        if (ip) {
+          it.desc = ip.summary || ''; it.buyUrl = ip.sourceUrl || '';
+          it.rows = [['Type', ip.type || '']].concat((ip.specs || []).map(function (s, i) { return [i === 0 ? 'Highlights' : '', s]; }));
+        }
+      } else {
+        return null; /* svc bookings and dir entries are not products */
+      }
+    } catch (e) {}
+    it.rows = it.rows.filter(function (r) { return r[1]; });
+    return finishRows(it);
+  }
+
+  function kwSelBuild() {
+    var raw = [];
+    try { raw = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { raw = []; }
+    var out = [];
+    (Array.isArray(raw) ? raw : []).forEach(function (rec) { var r = kwSelResolve(rec); if (r) out.push(r); });
+    kwSelItems = out.length ? out : kwSelSeeds();
+    if (!kwSelItems.some(function (x) { return x.id === kwSelState.selId; })) {
+      kwSelState.selId = kwSelItems.length ? kwSelItems[0].id : null;
+      kwSelState.qty = 1;
+    }
+  }
+
+  function kwSelCardHtml(it) {
+    return '<button type="button" class="kwsel-card' + (it.id === kwSelState.selId ? ' active' : '') + '" data-kwsel-card="' + esc(it.id) + '" onclick="kwSelSelect(\'' + esc(it.id) + '\')" aria-label="' + esc(it.title) + '">' +
+      '<span class="kwsel-card-img"><img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy"></span>' +
+      '<span class="kwsel-card-name">' + esc(it.title) + '</span>' +
+      '<span class="kwsel-card-label">Kosher Shop</span>' +
+      '<span class="kwsel-card-pricerow"><span class="kwsel-card-price">' + fmt(it.price) + '</span><span class="kwap-cb">+' + fmt(cbOf(it.price, it.pct)) + ' cashback</span></span></button>';
+  }
+
+  function kwSelDetailHtml(it) {
+    var total = it.price * kwSelState.qty;
+    var buyLabel = 'Buy Direct &amp; Checkout — <span id="kwSelBuyPrice">' + fmt(total) + '</span>';
+    var buy = it.buyUrl
+      ? '<a class="kwshop-buy" href="' + esc(it.buyUrl) + '" target="_blank" rel="noopener">' + buyLabel + '</a>'
+      : '<button type="button" class="kwshop-buy" style="border:none;cursor:pointer;font-family:inherit" onclick="kwSelPreviewNote()">' + buyLabel + '</button>';
+    return '<div class="kwsel-railhead">Kosher Shop &bull; Product Detail</div>' +
+      '<div class="kwshop-mainimg"><img src="' + esc(it.img) + '" alt="' + esc(it.title) + '"></div>' +
+      '<div class="kwshop-store" style="margin-top:16px"><div class="kwshop-store-logo">K</div><div style="flex:1;min-width:0"><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop</div></div></div>' +
+      '<h1 class="kwshop-title">' + esc(it.title) + '</h1>' +
+      '<div class="kwshop-price" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>' + fmt(it.price) + '</span><span class="kwap-cb">+' + fmt(cbOf(it.price, it.pct)) + ' cashback</span></div>' +
+      (it.desc ? '<p class="kwshop-desc">' + esc(it.desc) + '</p>' : '') +
+      '<div class="kwshop-box">' +
+        '<div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwSelQtyChange(-1)" aria-label="Decrease quantity">&minus;</button><span class="kwshop-qtyval" id="kwSelQtyVal">' + kwSelState.qty + '</span><button type="button" class="kwshop-qtybtn" onclick="kwSelQtyChange(1)" aria-label="Increase quantity">+</button></span></div>' +
+        '<div class="kwshop-row"><span>Item</span><span id="kwSelItemPrice">' + fmt(total) + '</span></div>' +
+        '<div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout</span></div>' +
+        '<div class="kwshop-divider"></div>' +
+        '<div class="kwshop-total"><span>Total</span><span id="kwSelTotal">' + fmt(total) + '</span></div>' +
+        '<div class="kwap-cashline"><span>Cashback Earned</span><b id="kwSelCash">+' + fmt(cbOf(total, it.pct)) + '</b></div>' +
+        '<p class="kwap-cashcap">Credited to your KosherWeb Wallet after order confirmation.</p>' +
+        '<div class="kwshop-totalnote">(before tax &amp; shipping)</div>' +
+        buy +
+        (it.phone ? CALL_HTML : '') +
+        '<div class="kwshop-secure">Secure checkout &middot; Sold by Kosher Shop</div>' +
+        '<p class="kwmu-reqnote" id="kwSelBuyNote"></p>' +
+      '</div>' +
+      '<div class="kwshop-details" id="kwSelDetails">' +
+        '<button type="button" class="kwshop-details-head" onclick="document.getElementById(\'kwSelDetails\').classList.toggle(\'open\')">Product Details <span class="chev">&#9662;</span></button>' +
+        '<div class="kwshop-details-body">' + it.rows.map(function (r) { return '<div class="kwshop-drow"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' +
+      '</div>';
+  }
+
+  function kwSelRender() {
+    kwSelBuild();
+    var grid = document.getElementById('kwSelGrid');
+    var panel = document.getElementById('kwSelPanel');
+    if (!grid || !panel) return;
+    var q = kwSelState.query.trim().toLowerCase();
+    var list = kwSelItems.filter(function (it) { return !q || it.title.toLowerCase().indexOf(q) > -1; });
+    grid.innerHTML = list.map(kwSelCardHtml).join('');
+    var empty = document.getElementById('kwSelEmpty');
+    if (empty) empty.classList.toggle('hidden', list.length > 0);
+    var sel = null;
+    for (var i = 0; i < kwSelItems.length; i++) if (kwSelItems[i].id === kwSelState.selId) sel = kwSelItems[i];
+    if (!sel) sel = kwSelItems[0] || null;
+    panel.innerHTML = sel ? kwSelDetailHtml(sel) : '';
+  }
+
+  window.kwSelSelect = function (id) {
+    if (kwSelState.selId !== id) { kwSelState.selId = id; kwSelState.qty = 1; }
+    kwSelRender();
+    if (window.innerWidth <= 640) {
+      var panel = document.getElementById('kwSelPanel');
+      if (panel) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ } }
+    }
+  };
+  window.kwSelQtyChange = function (d) {
+    kwSelState.qty = Math.max(1, (kwSelState.qty || 1) + d);
+    var it = null;
+    for (var i = 0; i < kwSelItems.length; i++) if (kwSelItems[i].id === kwSelState.selId) it = kwSelItems[i];
+    if (!it) return;
+    var total = it.price * kwSelState.qty;
+    var qv = document.getElementById('kwSelQtyVal'); if (qv) qv.textContent = kwSelState.qty;
+    var ip = document.getElementById('kwSelItemPrice'); if (ip) ip.textContent = fmt(total);
+    var tp = document.getElementById('kwSelTotal'); if (tp) tp.textContent = fmt(total);
+    var bp = document.getElementById('kwSelBuyPrice'); if (bp) bp.textContent = fmt(total);
+    var cb = document.getElementById('kwSelCash'); if (cb) cb.textContent = '+' + fmt(cbOf(total, it.pct));
+  };
+  window.kwSelSearch = function (v) { kwSelState.query = v || ''; kwSelRender(); };
+  window.kwSelPreviewNote = function () {
+    var el = document.getElementById('kwSelBuyNote');
+    if (el) el.textContent = 'Design preview — checkout opens when the real details are added.';
+  };
+  window.kwSelOpen = function (id) {
+    if (id) { kwSelState.selId = id; kwSelState.qty = 1; }
+    switchMainView('selected');
+  };
+
+  /* Entry points: the homepage bag button and the Recent strip's
+     View buttons open this page now (the strip itself stays as is
+     on the homepage). */
+  window.o5BagTap = function () { kwSelOpen(null); };
+  window.o5Resume = function (i) {
+    var row = document.getElementById('o5RecentRow');
+    var show = (row && row._o5show) || [];
+    kwSelOpen(show[i] ? show[i].id : null);
+  };
+
+  kwSelRender();
+
+  /* view-selected is not in switchMainView's built-in list — integrate
+     it here, same pattern as the wallet. body.kw-selview hides the
+     dock on phones only (CSS media query); on tablet the dock stays
+     with the standard body clearance. */
+  var kwSelPrevSwitch = switchMainView;
+  switchMainView = function (viewName) {
+    kwSelPrevSwitch(viewName);
+    var s = document.getElementById('view-selected');
+    if (s) s.classList.toggle('hidden', viewName !== 'selected');
+    document.body.classList.toggle('kw-selview', viewName === 'selected');
+    if (viewName === 'selected') kwSelRender();
   };
 })();
 </script>
