@@ -1678,6 +1678,46 @@
     .dd-card-desc { font-size: 11.5px; color: #64748b; line-height: 1.4; }
     .dd-card-btn { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: 4px 11px; }
 
+    /* ---- Bakery: Aurora ladder / bento layout (real directory data only) ---- */
+    .bk-heroes { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 700px) { .bk-heroes { grid-template-columns: 1fr 1fr; } }
+    .bk-hero-card { position: relative; border-radius: 20px; overflow: hidden; min-height: 210px; background: rgba(255,255,255,.88); border: 1px solid rgba(226,232,240,.95); box-shadow: 0 10px 24px rgba(15,23,42,.07); }
+    .bk-carousel { height: 100%; min-height: 210px; border-radius: 0; box-shadow: none; }
+    .bk-dots-in { position: absolute; top: 10px; right: 12px; z-index: 4; margin: 0; }
+    .bk-dots-in .dd-dot { background: rgba(255,255,255,.45); }
+    .bk-dots-in .dd-dot.active { background: #ffffff; }
+    .bk-hero-feat { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: 18px; cursor: pointer; text-align: left; font-family: inherit; width: 100%; transition: transform .18s ease; }
+    button.bk-hero-feat { appearance: none; -webkit-appearance: none; }
+    .bk-hero-feat:active { transform: scale(.985); }
+    .bk-feat-img { position: absolute; inset: 0; }
+    .bk-feat-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bk-feat-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,255,255,.96) 24%, rgba(255,255,255,.55) 58%, rgba(255,255,255,0) 82%); }
+    .bk-hero-feat > *:not(.bk-feat-img):not(.bk-feat-shade) { position: relative; z-index: 2; }
+    .bk-tag { display: inline-block; align-self: flex-start; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #92600A; background: #FEF3C7; border: 1px solid #FDE68A; padding: 3px 9px; border-radius: 999px; }
+    .bk-tag.plain { color: #475569; background: rgba(255,255,255,.88); border-color: rgba(203,213,225,.95); }
+    .bk-name { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 600; color: #0f172a; line-height: 1.2; margin-top: 7px; }
+    .bk-desc { display: block; font-size: 12.5px; color: #475569; line-height: 1.5; margin-top: 3px; }
+    .bk-phone { display: block; font-size: 12px; font-weight: 700; color: #1d4ed8; margin-top: 5px; }
+    .bk-outline-btn { display: inline-block; margin-top: 10px; align-self: flex-start; background: rgba(255,255,255,.92); color: #0f172a; border: 1px solid rgba(15,23,42,.22); border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 700; font-family: inherit; }
+    .bk-bento { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .bk-bento { grid-template-columns: 1fr 1fr 1.35fr; align-items: stretch; } }
+    .bk-tall { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 20px 18px; border-radius: 20px; background: rgba(255,255,255,.88); border: 1px solid rgba(226,232,240,.95); box-shadow: 0 10px 24px rgba(15,23,42,.06); cursor: pointer; font-family: inherit; width: 100%; transition: transform .18s ease; min-height: 230px; appearance: none; -webkit-appearance: none; }
+    .bk-tall:active { transform: scale(.985); }
+    .bk-mark { width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; margin-bottom: auto; overflow: hidden; }
+    .bk-mark img { height: 46px; width: auto; display: block; }
+    .bk-tall .bk-tag, .bk-wide .bk-tag { margin-top: 14px; }
+    .bk-tall .bk-tag:first-of-type { margin-top: 14px; }
+    .bk-stack { display: flex; flex-direction: column; gap: 14px; }
+    .bk-wide { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 18px; border-radius: 20px; background: rgba(255,255,255,.88); border: 1px solid rgba(226,232,240,.95); box-shadow: 0 10px 24px rgba(15,23,42,.06); cursor: pointer; font-family: inherit; width: 100%; transition: transform .18s ease; flex: 1; appearance: none; -webkit-appearance: none; }
+    .bk-wide:active { transform: scale(.985); }
+    .bk-wide .bk-tag { margin-top: 0; }
+    .bk-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bk-mini { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.88); border: 1px solid rgba(226,232,240,.95); box-shadow: 0 6px 16px rgba(15,23,42,.05); text-decoration: none; transition: transform .18s ease; }
+    .bk-mini:active { transform: scale(.97); }
+    .bk-mini-label { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #64748b; }
+    .bk-mini-name { font-size: 12.5px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .bk-mini-num { font-size: 12.5px; font-weight: 800; color: #1d4ed8; }
+
     /* ---- Featured Categories: zoomable glass field ---- */
     .kwfield-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 2px 10px; }
     .kwfield-hint { font-size: 11.5px; color: #64748b; font-weight: 600; }
@@ -8639,6 +8679,7 @@ updateCaret();
       const sec = sections[sIdx];
       const root = document.getElementById('dirDetailRoot');
       if (!sec || !root) return;
+      if (/bakery/i.test(sec.title)) { renderBakeryLadder(sec, sIdx); return; }
       const hero = sec.providers[0];
       const rest = sec.providers.slice(1);
       const pat = (sIdx % 6) + 1;
@@ -8679,6 +8720,98 @@ updateCaret();
               <span class="dd-card-btn">View Details</span>
             </button>`).join('')}
         </div>` : ''}`;
+    }
+    /* Bakery detail: Aurora ladder / bento layout, filled ONLY with the real
+       directory bakery vendors (name, category, address, phone from storesData).
+       No products or prices exist for these vendors, so every card opens the
+       vendor's real detail modal (openSkverProviderDetail) — no checkout. */
+    function bkVendor(name) {
+      for (const s of buildDirSections()) {
+        if (!/bakery/i.test(s.title)) continue;
+        const p = s.providers.find(x => x.name === name);
+        if (p) return { secId: s.id, p };
+      }
+      return null;
+    }
+    function renderBakeryLadder(sec, sIdx) {
+      const root = document.getElementById('dirDetailRoot');
+      if (!root) return;
+      const slides = ddSlidesFor(sIdx);
+      const pat = (sIdx % 6) + 1;
+      const skvere = bkVendor('Skvere Matzah Bakery');
+      const greens = bkVendor('Greens Delights');
+      const taam = bkVendor('Taam Eden Bakery');
+      const all = [skvere, greens, taam].filter(Boolean);
+      const feat = skvere || all[0];
+      const tallA = greens || all[1];
+      const wide = taam || all[2];
+      const miniVendors = [skvere, greens].filter(Boolean);
+      root.innerHTML = `
+        <button class="kw-back-btn" onclick="switchMainView('skver')" aria-label="Back to &#1505; Websites">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="bk-heroes">
+          <div class="bk-hero-card">
+            <div class="dd-hero bk-carousel">
+              ${slides.map((src, i) => `<img src="${src}" alt="Bakery" class="dd-slide dd-kb-${pat}${i === 0 ? ' on' : ''}">`).join('')}
+              <button class="dd-arrow prev" onclick="ddShift(-1)" aria-label="Previous photo">&#8249;</button>
+              <button class="dd-arrow next" onclick="ddShift(1)" aria-label="Next photo">&#8250;</button>
+              <div class="dd-titlewrap">
+                <h3>Bakery</h3>
+                <p>${all.length} local listings &middot; tap a bakery for details &amp; direct contact</p>
+              </div>
+            </div>
+            <div class="dd-dots bk-dots-in">
+              ${slides.map((_, i) => `<button class="dd-dot${i === 0 ? ' active' : ''}" onclick="ddGo(${i})" aria-label="Photo ${i + 1}"></button>`).join('')}
+            </div>
+          </div>
+          ${feat ? `
+          <button class="bk-hero-card bk-hero-feat" onclick="openSkverProviderDetail('${feat.secId}', '${feat.p.id}')">
+            <span class="bk-feat-img"><img src="${sec.headerImg}" alt="${feat.p.name}"></span>
+            <span class="bk-feat-shade"></span>
+            <span class="bk-tag">Featured</span>
+            <span class="bk-name">${feat.p.name}</span>
+            <span class="bk-desc">${feat.p.desc}</span>
+            ${feat.p.phone ? `<span class="bk-phone">${feat.p.phone}</span>` : ''}
+            <span class="bk-outline-btn">View Details &rarr;</span>
+          </button>` : ''}
+        </div>
+        <div class="bk-bento">
+          ${tallA ? `
+          <button class="bk-tall" onclick="openSkverProviderDetail('${tallA.secId}', '${tallA.p.id}')">
+            <span class="bk-mark" style="background:${tallA.p.bg};color:${tallA.p.color}">${tallA.p.initials}</span>
+            <span class="bk-tag plain">Bakery</span>
+            <span class="bk-name">${tallA.p.name}</span>
+            <span class="bk-desc">${tallA.p.desc}</span>
+            ${tallA.p.phone ? `<span class="bk-phone">${tallA.p.phone}</span>` : ''}
+            <span class="bk-outline-btn">View Details</span>
+          </button>` : ''}
+          <button class="bk-tall" onclick="switchMainView('skver')">
+            <span class="bk-mark" style="background:#E8F0FE"><img src="assets/samech-glass.png" alt="&#1505; Websites"></span>
+            <span class="bk-tag plain">&#1505; Websites</span>
+            <span class="bk-name">The Full Directory</span>
+            <span class="bk-desc">${storesData.length} stores &amp; ${directoryPros.length} professionals &mdash; bakeries, groceries, services and more.</span>
+            <span class="bk-outline-btn">Browse Directory &rarr;</span>
+          </button>
+          <div class="bk-stack">
+            ${wide ? `
+            <button class="bk-wide" onclick="openSkverProviderDetail('${wide.secId}', '${wide.p.id}')">
+              <span class="bk-tag plain">Bakery / Food</span>
+              <span class="bk-name">${wide.p.name}</span>
+              <span class="bk-desc">${wide.p.desc}</span>
+              ${wide.p.phone ? `<span class="bk-phone">${wide.p.phone}</span>` : ''}
+              <span class="bk-outline-btn">View Details</span>
+            </button>` : ''}
+            <div class="bk-minis">
+              ${miniVendors.map(v => `
+              <a class="bk-mini" href="tel:+1${v.p.phone.replace(/\D/g, '')}">
+                <span class="bk-mini-label">Call</span>
+                <span class="bk-mini-name">${v.p.name}</span>
+                <span class="bk-mini-num">${v.p.phone}</span>
+              </a>`).join('')}
+            </div>
+          </div>
+        </div>`;
     }
     function ddInitSwipe() {
       var heroEl = document.querySelector('#dirDetailRoot .dd-hero');
